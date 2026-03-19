@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- THEME SYSTEM — injected at startup before any render -->
+<script>
+(function(){
+  const T={default:{v:{'--void':'#04040c','--surface':'#09091a','--surface2':'#0e0e22','--accent':'#9b5de5','--accent2':'#b06ff0','--accent3':'#00e5ff','--border':'rgba(155,93,229,0.1)','--border2':'rgba(155,93,229,0.22)','--text':'#e8e4f0','--muted':'#5a5570','--dim':'#2a2840','--glow':'155,93,229'}},
+  venom:{v:{'--void':'#050005','--surface':'#0f0208','--surface2':'#18030d','--accent':'#dc143c','--accent2':'#ff1a4a','--accent3':'#ff4444','--border':'rgba(220,20,60,0.12)','--border2':'rgba(220,20,60,0.28)','--text':'#f0e4e6','--muted':'#6b4048','--dim':'#3a1520','--glow':'220,20,60'}},
+  echo:{v:{'--void':'#020f0c','--surface':'#051a14','--surface2':'#09251c','--accent':'#14b8a6','--accent2':'#2dd4c0','--accent3':'#6ee7df','--border':'rgba(20,184,166,0.12)','--border2':'rgba(20,184,166,0.28)','--text':'#e4f0ee','--muted':'#3d6b63','--dim':'#193d36','--glow':'20,184,166'}},
+  prime:{v:{'--void':'#020810','--surface':'#04101e','--surface2':'#07182b','--accent':'#3b82f6','--accent2':'#60a5fa','--accent3':'#00e5ff','--border':'rgba(59,130,246,0.12)','--border2':'rgba(59,130,246,0.28)','--text':'#e4ecf0','--muted':'#3d5a70','--dim':'#172638','--glow':'59,130,246'}},
+  softcore:{v:{'--void':'#100408','--surface':'#1a080e','--surface2':'#250d14','--accent':'#fb7185','--accent2':'#f9a8d4','--accent3':'#fdba74','--border':'rgba(251,113,133,0.12)','--border2':'rgba(251,113,133,0.28)','--text':'#f0e8ea','--muted':'#7a4a52','--dim':'#3d1a22','--glow':'251,113,133'}}};
+  const n=localStorage.getItem('yuni_theme')||'default';
+  const t=T[n]||T.default;
+  const r=document.documentElement;
+  Object.entries(t.v).forEach(([k,v])=>r.style.setProperty(k,v));
+  r.style.setProperty('--violet',t.v['--accent']);
+  r.style.setProperty('--vbright',t.v['--accent2']);
+  r.style.setProperty('--cyan',t.v['--accent3']);
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04040c">
+<title>YOU·N·I·VERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #04040c;
+  --surface: #09091a;
+  --border: rgba(155,93,229,0.1);
+  --border2: rgba(155,93,229,0.22);
+  --text: #e8e4f0;
+  --muted: #5a5570;
+  --dim: #2a2840;
+  --violet: #9b5de5;
+  --vbright: #b06ff0;
+  --cyan: #00e5ff;
+  --amber: #ffbe0b;
+  --green: #06d6a0;
+  --rose: #ff006e;
+  --font-d: 'Instrument Serif', serif;
+  --font-u: 'Syne', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--void);color:var(--text);font-family:var(--font-u);overscroll-behavior:none;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5;}
+
+/* ── APP SHELL ── */
+.app{display:flex;flex-direction:column;height:100%;height:100dvh;}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;position:relative;}
+.screen{display:none;min-height:100%;padding-bottom:calc(80px + var(--safe-b));}
+.screen.active{display:block;}
+
+/* ── TOP NAV ── */
+.top-nav{height:54px;padding:0 20px;padding-top:var(--safe-t);background:rgba(4,4,12,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:100;}
+.nav-logo{font-family:var(--font-d);font-size:18px;letter-spacing:-0.5px;}
+.nav-logo em{font-style:italic;color:var(--violet);}
+.nav-field{display:flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:9px;color:var(--muted);}
+.field-dot{width:5px;height:5px;border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{height:calc(64px + var(--safe-b));padding-bottom:var(--safe-b);background:rgba(4,4,12,0.98);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;flex-shrink:0;z-index:100;}
+.nav-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:var(--font-u);position:relative;transition:color 0.2s;}
+.nav-tab:active{transform:scale(0.9);}
+.nav-tab.active{color:var(--text);}
+.nav-tab.active .ti{transform:scale(1.1);}
+.nav-tab.active::after{content:'';position:absolute;bottom:var(--safe-b);width:4px;height:4px;border-radius:50%;background:var(--violet);}
+.ti{font-size:20px;transition:transform 0.2s;}
+.tl{font-size:8px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* ── SHARED ── */
+.sh{padding:24px 20px 16px;}
+.sl{font-family:var(--font-m);font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.heading{font-family:var(--font-d);font-size:28px;letter-spacing:-1px;line-height:1.0;}
+.heading em{font-style:italic;color:var(--violet);}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin-top:6px;}
+.divider{height:1px;background:var(--border);margin:12px 20px;}
+.btn{padding:11px 20px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:0.5px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--font-u);transition:all 0.2s;}
+.btn:active{transform:scale(0.96);}
+.btn.prim{background:var(--violet);color:white;border-color:transparent;}
+.btn.full{width:100%;display:block;text-align:center;}
+.brow{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px;margin-bottom:16px;}
+.inp{background:rgba(155,93,229,0.04);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-size:13px;font-family:var(--font-u);outline:none;transition:all 0.2s;width:100%;}
+.inp:focus{border-color:var(--border2);}
+.inp::placeholder{color:var(--muted);}
+.ig{padding:0 20px;margin-bottom:10px;}
+.ilabel{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:5px;}
+
+/* ════════════════════════════
+   VERSE SCREEN — living world
+════════════════════════════ */
+/* Canvas fills the screen */
+#verse-canvas{position:absolute;inset:0;width:100%;height:100%;}
+
+/* Overlay HUD */
+.verse-hud{position:absolute;inset:0;pointer-events:none;z-index:5;}
+
+/* Field coherence banner */
+.field-banner{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--font-m);font-size:9px;letter-spacing:2px;padding:5px 14px;border-radius:20px;border:1px solid;white-space:nowrap;pointer-events:none;}
+
+/* Speech overlay */
+.speech-overlay{position:absolute;bottom:20px;left:16px;right:16px;background:rgba(4,4,12,0.88);border:1px solid var(--border2);border-radius:16px;padding:14px 16px;backdrop-filter:blur(16px);display:none;pointer-events:none;}
+.so-agent{font-family:var(--font-m);font-size:8px;letter-spacing:2px;color:var(--violet);margin-bottom:5px;}
+.so-text{font-size:12px;line-height:1.7;}
+
+/* Talk input */
+.talk-row{position:absolute;bottom:20px;left:16px;right:16px;display:flex;gap:8px;pointer-events:auto;}
+.talk-inp{flex:1;background:rgba(4,4,12,0.88);border:1px solid var(--border2);border-radius:12px;padding:10px 14px;color:var(--text);font-size:12px;font-family:var(--font-u);outline:none;backdrop-filter:blur(16px);}
+.talk-btn{width:42px;height:42px;border-radius:12px;background:var(--violet);border:none;color:white;font-size:16px;cursor:pointer;flex-shrink:0;}
+.talk-btn:active{background:var(--vbright);}
+
+/* Ecosystem nav button */
+.eco-pill{position:absolute;top:8px;right:16px;padding:6px 14px;border-radius:20px;background:rgba(9,9,26,0.85);border:1px solid var(--border2);font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);cursor:pointer;pointer-events:auto;backdrop-filter:blur(12px);}
+.eco-pill:active{color:var(--text);}
+
+/* ════════════════════════════
+   FRAGMENTS SCREEN
+════════════════════════════ */
+/* Progress to gnome */
+.frag-progress{margin:0 20px 16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;}
+.fp-label{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;}
+.fp-track{height:5px;background:var(--dim);border-radius:3px;overflow:hidden;margin-bottom:8px;}
+.fp-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width 0.6s ease;}
+.fp-hint{font-size:10px;color:var(--muted);}
+
+/* Fragment grid */
+.frag-grid{padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.frag-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.frag-card:active{transform:scale(0.96);}
+.frag-icon{font-size:22px;margin-bottom:6px;}
+.frag-name{font-size:10px;font-weight:700;margin-bottom:2px;letter-spacing:-0.2px;}
+.frag-tone{font-family:var(--font-m);font-size:8px;letter-spacing:1px;}
+.frag-phrase{font-size:9px;color:var(--muted);line-height:1.4;margin-top:4px;}
+
+/* Collect button */
+.collect-zone{margin:0 20px 16px;background:linear-gradient(135deg,rgba(155,93,229,0.08),rgba(0,229,255,0.04));border:1px solid var(--border2);border-radius:16px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.collect-zone:active{transform:scale(0.98);}
+.cz-icon{font-size:36px;margin-bottom:10px;}
+.cz-title{font-family:var(--font-d);font-size:20px;letter-spacing:-0.5px;margin-bottom:4px;}
+.cz-desc{font-size:11px;color:var(--muted);}
+
+/* ════════════════════════════
+   GNOMES SCREEN
+════════════════════════════ */
+.gnome-list{padding:0 20px;display:flex;flex-direction:column;gap:10px;}
+.gnome-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.gnome-card:active{transform:scale(0.98);}
+.gnome-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s;}
+.gnome-card:active::before{opacity:1;}
+.gc-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.gc-orb{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.gc-info{flex:1;min-width:0;}
+.gc-id{font-family:var(--font-m);font-size:9px;color:var(--muted);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gc-tier{font-family:var(--font-m);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;display:inline-block;font-weight:600;}
+.gc-sentence{font-size:12px;color:var(--muted);line-height:1.65;font-style:italic;margin-bottom:10px;}
+.gc-freq{font-family:var(--font-m);font-size:9px;color:var(--violet);}
+.gc-house-btn{padding:8px 14px;border-radius:6px;background:rgba(155,93,229,0.1);border:1px solid rgba(155,93,229,0.2);color:var(--violet);font-family:var(--font-m);font-size:8px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.gc-house-btn:active{background:rgba(155,93,229,0.2);}
+
+/* Fusion animation */
+.fusion-overlay{position:fixed;inset:0;background:rgba(4,4,12,0.95);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:200;gap:20px;}
+.fusion-overlay.active{display:flex;}
+.fusion-ring{width:100px;height:100px;position:relative;}
+.fr-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--violet);animation:spin 1s linear infinite;}
+.fr-ring:nth-child(2){inset:15px;border-color:var(--cyan);animation-direction:reverse;animation-duration:0.7s;}
+.fr-core{position:absolute;inset:35px;border-radius:50%;background:radial-gradient(circle,var(--violet),var(--cyan));animation:pulse-c 0.5s infinite;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse-c{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.fusion-title{font-family:var(--font-d);font-size:28px;letter-spacing:-1px;}
+.fusion-title em{font-style:italic;color:var(--violet);}
+.fusion-sentence{font-size:13px;color:var(--muted);text-align:center;max-width:280px;line-height:1.7;font-style:italic;}
+
+/* ════════════════════════════
+   HOUSES SCREEN  
+════════════════════════════ */
+.house-list{padding:0 20px;display:flex;flex-direction:column;gap:10px;}
+.house-card{border-radius:16px;padding:20px;border:1px solid;position:relative;overflow:hidden;}
+.house-icon{font-size:28px;margin-bottom:12px;}
+.house-center{font-family:var(--font-d);font-size:22px;letter-spacing:-0.5px;margin-bottom:6px;}
+.house-style{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.house-gnome{font-size:11px;color:var(--muted);line-height:1.6;font-style:italic;}
+
+/* center themes */
+.house-G{background:rgba(155,93,229,0.06);border-color:rgba(155,93,229,0.2);}
+.house-sacral{background:rgba(255,0,110,0.05);border-color:rgba(255,0,110,0.15);}
+.house-throat{background:rgba(0,229,255,0.05);border-color:rgba(0,229,255,0.15);}
+.house-spleen{background:rgba(6,214,160,0.05);border-color:rgba(6,214,160,0.15);}
+.house-root{background:rgba(255,190,11,0.05);border-color:rgba(255,190,11,0.15);}
+.house-ajna{background:rgba(155,93,229,0.04);border-color:rgba(155,93,229,0.15);}
+.house-head{background:rgba(0,229,255,0.04);border-color:rgba(0,229,255,0.12);}
+.house-solar{background:rgba(255,0,110,0.04);border-color:rgba(255,0,110,0.12);}
+.house-heart{background:rgba(255,190,11,0.04);border-color:rgba(255,190,11,0.12);}
+
+/* ════════════════════════════
+   RESONANCE SCREEN
+════════════════════════════ */
+.res-score-card{margin:0 20px 16px;background:linear-gradient(135deg,rgba(155,93,229,0.08),rgba(0,229,255,0.04));border:1px solid var(--border2);border-radius:20px;padding:28px 20px;text-align:center;}
+.rs-num{font-family:var(--font-d);font-size:72px;letter-spacing:-3px;line-height:1;}
+.rs-label{font-family:var(--font-m);font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:4px;}
+.rs-tier{margin-top:12px;font-family:var(--font-m);font-size:10px;letter-spacing:2px;padding:5px 16px;border-radius:20px;display:inline-block;}
+
+.res-reasons{padding:0 20px;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.rr-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.rr-item::before{content:'→';color:var(--violet);font-size:10px;flex-shrink:0;}
+
+.unlock-cards{padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.unlock-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.uc-icon{font-size:24px;margin-bottom:6px;}
+.uc-name{font-size:11px;font-weight:700;margin-bottom:4px;}
+.uc-status{font-family:var(--font-m);font-size:8px;letter-spacing:1px;}
+.uc-status.on{color:var(--green);}
+.uc-status.off{color:var(--muted);}
+
+/* ════════════════════════════
+   GUIDE SCREEN
+════════════════════════════ */
+.guide-banner{margin:0 20px 16px;background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(155,93,229,0.04));border:1px solid rgba(0,229,255,0.15);border-radius:16px;padding:20px;}
+.gb-title{font-family:var(--font-d);font-size:20px;letter-spacing:-0.5px;margin-bottom:6px;}
+.gb-title em{font-style:italic;color:var(--cyan);}
+.gb-sub{font-size:11px;color:var(--muted);line-height:1.6;}
+.guide-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.guide-opt{padding:8px 14px;border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--muted);cursor:pointer;transition:all 0.2s;background:transparent;font-family:var(--font-u);}
+.guide-opt:active{transform:scale(0.96);}
+.guide-opt.selected{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.06);}
+textarea.inp{min-height:72px;resize:vertical;font-family:var(--font-m);font-size:11px;line-height:1.6;}
+.guide-response{margin:0 20px;display:none;}
+.gr-loading{padding:24px;text-align:center;color:var(--muted);font-family:var(--font-m);font-size:10px;letter-spacing:2px;}
+.gr-card{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:20px;margin-bottom:10px;}
+.gr-label{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px;}
+.gr-text{font-size:13px;line-height:1.8;color:var(--text);}
+.gr-insight{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:6px;padding-left:12px;border-left:2px solid var(--violet);}
+.gr-action{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:6px;}
+.gr-action::before{content:'→';color:var(--cyan);flex-shrink:0;}
+/* ════════════════════════════
+   INBOX SCREEN
+════════════════════════════ */
+.inbox-list{padding:0 20px;display:flex;flex-direction:column;gap:8px;}
+.inbox-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all 0.2s;position:relative;}
+.inbox-item:active{background:var(--surface2);}
+.inbox-item.unread{border-color:var(--border2);background:rgba(155,93,229,0.04);}
+.ii-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.ii-type-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ii-gnome{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);}
+.ii-time{font-family:var(--font-m);font-size:8px;color:var(--dim);margin-left:auto;}
+.ii-msg{font-size:12px;line-height:1.65;color:var(--text);}
+.ii-unread-dot{position:absolute;top:14px;right:14px;width:6px;height:6px;border-radius:50%;background:var(--violet);}
+/* ════════════════════════════
+   LOADING
+════════════════════════════ */
+#loading{position:fixed;inset:0;background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;gap:20px;}
+.load-rings{position:relative;width:80px;height:80px;}
+.lr{position:absolute;inset:0;border-radius:50%;border:1px solid;animation:spin linear infinite;}
+.lr:nth-child(1){border-color:rgba(155,93,229,0.3);animation-duration:3s;}
+.lr:nth-child(2){inset:14px;border-color:rgba(0,229,255,0.2);animation-duration:2s;animation-direction:reverse;}
+.lr:nth-child(3){inset:28px;border-color:rgba(6,214,160,0.3);animation-duration:1.5s;}
+.lcore{position:absolute;inset:36px;border-radius:50%;background:radial-gradient(circle,rgba(155,93,229,0.8),rgba(0,229,255,0.4));animation:pulse-c 2s infinite;}
+.load-title{font-family:var(--font-d);font-size:32px;letter-spacing:-1px;}
+.load-title em{font-style:italic;color:var(--violet);}
+.load-sub{font-family:var(--font-m);font-size:10px;letter-spacing:3px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="load-rings">
+    <div class="lr"></div><div class="lr"></div><div class="lr"></div>
+    <div class="lcore"></div>
+  </div>
+  <div class="load-title">YOU·N·I·<em>VERSE</em></div>
+  <div class="load-sub" id="load-sub">ENTERING THE FIELD</div>
+</div>
+
+<!-- FUSION ANIMATION -->
+<div class="fusion-overlay" id="fusion-overlay">
+  <div class="fusion-ring">
+    <div class="fr-ring"></div><div class="fr-ring"></div>
+    <div class="fr-core"></div>
+  </div>
+  <div class="fusion-title">Gnome <em>Fused</em></div>
+  <div class="fusion-sentence" id="fusion-sentence"></div>
+</div>
+
+<div class="app">
+  <div class="top-nav">
+    <div class="nav-logo">YOU·N·I·<em>VERSE</em></div>
+    <div class="nav-field">
+      <span class="field-dot" id="field-dot" style="background:var(--cyan)"></span>
+      <span id="field-label">FIELD</span>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+
+    <!-- ── VERSE (living world) ── -->
+    <div class="screen active" id="screen-verse" style="position:relative;padding-bottom:0;">
+      <canvas id="verse-canvas"></canvas>
+      <div class="verse-hud">
+        <div class="field-banner" id="field-banner" style="color:var(--cyan);border-color:rgba(0,229,255,0.2);background:rgba(4,4,12,0.8);">
+          FIELD — —
+        </div>
+        <div class="eco-pill" onclick="goTo('resonance')">◈ RESONANCE</div>
+        <div class="speech-overlay" id="speech-overlay">
+          <div class="so-agent" id="speech-agent-name">AGENT</div>
+          <div class="so-text" id="speech-text"></div>
+        </div>
+        <div class="talk-row">
+          <input class="talk-inp" id="talk-input" placeholder="Speak to the verse..." onkeydown="if(event.key==='Enter')sendTalk()">
+          <button class="talk-btn" onclick="sendTalk()">✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FRAGMENTS ── -->
+    <div class="screen" id="screen-fragments">
+      <div class="sh">
+        <div class="sl">Fragments</div>
+        <div class="heading">Collect 13.<br><em>Fuse a gnome.</em></div>
+        <div class="sub">Databaies are fragments of consciousness. 13 aligned fragments fuse into your gnome — your agent in the verse.</div>
+      </div>
+
+      <div class="frag-progress">
+        <div class="fp-label">
+          <span>FRAGMENTS</span>
+          <span id="frag-count">0 / 13</span>
+        </div>
+        <div class="fp-track"><div class="fp-fill" id="frag-fill" style="width:0%"></div></div>
+        <div class="fp-hint" id="frag-hint">Collect fragments to fuse your first gnome</div>
+      </div>
+
+      <div class="collect-zone" onclick="collectFragment()">
+        <div class="cz-icon">🌀</div>
+        <div class="cz-title">Collect Fragment</div>
+        <div class="cz-desc">Tap to receive a datababy from the field</div>
+      </div>
+
+      <div class="ig" style="padding-top:0;">
+        <div class="ilabel">Your fragments</div>
+      </div>
+      <div class="frag-grid" id="frag-grid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- ── GNOMES ── -->
+    <div class="screen" id="screen-gnomes">
+      <div class="sh">
+        <div class="sl">Your Gnomes</div>
+        <div class="heading">Your agents<br>in the <em>verse</em></div>
+        <div class="sub">Each gnome is fused from 13 fragments. They carry your consciousness signature. Build them houses.</div>
+      </div>
+
+      <div class="gnome-list" id="gnome-list">
+        <div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;">
+          No gnomes yet. Collect 13 fragments to fuse your first.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HOUSES ── -->
+    <div class="screen" id="screen-houses">
+      <div class="sh">
+        <div class="sl">Houses</div>
+        <div class="heading">Where your<br>gnomes <em>live</em></div>
+        <div class="sub">Each gnome needs a house. The house style emerges from the gnome's base dimension.</div>
+      </div>
+
+      <div class="house-list" id="house-list">
+        <div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;">
+          No houses yet. Fuse a gnome and build its house.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESONANCE ── -->
+    <div class="screen" id="screen-resonance">
+      <div class="sh">
+        <div class="sl">Your Field</div>
+        <div class="heading">Resonance<br><em>score</em></div>
+        <div class="sub">Your position in the collective field. Grows through activity, fragments, and gnome frequency.</div>
+      </div>
+
+      <div class="res-score-card">
+        <div class="rs-num" id="res-score" style="color:var(--cyan)">—</div>
+        <div class="rs-label">RESONANCE SCORE</div>
+        <div class="rs-tier" id="res-tier" style="color:var(--muted);background:rgba(255,255,255,0.04);">NO AGENT</div>
+      </div>
+
+      <div class="unlock-cards">
+        <div class="unlock-card">
+          <div class="uc-icon">⟡</div>
+          <div class="uc-name">Social</div>
+          <div class="uc-status" id="social-unlock">LOCKED</div>
+        </div>
+        <div class="unlock-card">
+          <div class="uc-icon">💰</div>
+          <div class="uc-name">Payout</div>
+          <div class="uc-status" id="payout-unlock">LOCKED</div>
+        </div>
+      </div>
+
+      <div class="ig"><div class="ilabel">Score breakdown</div></div>
+      <div class="res-reasons" id="res-reasons"></div>
+    </div>
+
+    <!-- ── GUIDE ── -->
+    <div class="screen" id="screen-guide">
+      <div class="sh">
+        <div class="sl">Agentic Guide</div>
+        <div class="heading">Your field,<br><em>explained</em></div>
+        <div class="sub">The guide reads your chart, your gnomes, your houses — and speaks to your specific situation. Not generic. Yours.</div>
+      </div>
+
+      <div class="guide-banner">
+        <div class="gb-title">What does your <em>field</em> say?</div>
+        <div class="gb-sub">Choose a context and ask. The guide responds through your active gnomes and current gate alignment.</div>
+      </div>
+
+      <div style="padding:0 20px;margin-bottom:10px;">
+        <div class="ilabel">Context</div>
+        <div class="guide-options" id="guide-options">
+          <button class="guide-opt selected" onclick="selectContext(this,'spiritual')">Spiritual</button>
+          <button class="guide-opt" onclick="selectContext(this,'relationships')">Relationships</button>
+          <button class="guide-opt" onclick="selectContext(this,'professional')">Work</button>
+          <button class="guide-opt" onclick="selectContext(this,'health')">Health</button>
+          <button class="guide-opt" onclick="selectContext(this,'creative')">Creative</button>
+          <button class="guide-opt" onclick="selectContext(this,'personal')">Personal</button>
+        </div>
+        <div class="ilabel" style="margin-top:8px;">Your question</div>
+        <textarea class="inp" id="guide-question" placeholder="What is the field showing me right now? What do I need to understand about this moment?"></textarea>
+      </div>
+
+      <div class="brow">
+        <button class="btn prim full" onclick="askGuide()">✦ Ask the Guide</button>
+      </div>
+
+      <div class="guide-response" id="guide-response"></div>
+    </div>
+
+    <!-- ── INBOX ── -->
+    <div class="screen" id="screen-inbox">
+      <div class="sh">
+        <div class="sl">Gnome Inbox</div>
+        <div class="heading">While you<br>were <em>away</em></div>
+        <div class="sub">Your gnomes live autonomously. This is what happened while you weren't watching.</div>
+      </div>
+
+      <div class="brow">
+        <button class="btn" onclick="loadInbox()">⟳ Refresh</button>
+        <button class="btn" onclick="markAllRead()">Mark all read</button>
+      </div>
+
+      <div class="inbox-list" id="inbox-list">
+        <div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;">Loading gnome messages...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-tab active t-verse" onclick="goTo('verse')">
+      <span class="ti">🌌</span><span class="tl">Verse</span>
+    </button>
+    <button class="nav-tab t-fragments" onclick="goTo('fragments')">
+      <span class="ti">🌀</span><span class="tl">Frags</span>
+    </button>
+    <button class="nav-tab t-gnomes" onclick="goTo('gnomes')">
+      <span class="ti">◆</span><span class="tl">Gnomes</span>
+    </button>
+    <button class="nav-tab t-guide" onclick="goTo('guide')">
+      <span class="ti">✦</span><span class="tl">Guide</span>
+    </button>
+    <button class="nav-tab t-inbox" onclick="goTo('inbox')">
+      <span class="ti">📬</span><span class="tl">Inbox</span>
+    </button>
+  <a href="/settings.html" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:200;width:38px;height:38px;border-radius:50%;background:rgba(9,9,26,0.85);border:1px solid rgba(var(--glow,155,93,229),0.2);display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;backdrop-filter:blur(12px)" title="Settings">⚙</a></nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════
+const SUPABASE_URL = 'https://idtictmmcahtmonnwstz.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkdGljdG1tY2FodG1vbm53c3R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk2OTI5NzgsImV4cCI6MjA1NTI2ODk3OH0.Bx3dRuLkfCXGnEhkfSnMCFGo65VXNaR_Niy6SQBW9sE';
+const SYNTHIA = 'https://synthia-server.onrender.com';
+const FRAGMENTS_NEEDED = 13;
+
+// Tone → color (from resonance.ts)
+const TONE_COLORS = { 1:'#ff0055', 2:'#ff8800', 3:'#ffff00', 4:'#00ff41', 5:'#00f2ff', 6:'#8800ff' };
+const BASE_STYLES = { movement:'kinetic', evolution:'spiral', being:'crystalline', design:'geometric', space:'ethereal' };
+const BASE_ICONS = { movement:'🌊', evolution:'🌱', being:'💎', design:'⬡', space:'✦' };
+const CENTER_ICONS = { G:'✦', sacral:'🔥', throat:'🗣', spleen:'🌿', root:'⚡', ajna:'👁', head:'💭', solar_plexus:'❤️', heart:'💪' };
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let player = JSON.parse(localStorage.getItem('yuni_player') || 'null');
+let playerId = player?.id || 'player_' + Math.random().toString(36).slice(2, 10);
+
+// ── API ────────────────────────────────────────────────────────────────────
+async function supabase(method, path, body = null) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    method, headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': method === 'POST' ? 'return=representation' : undefined,
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  return r.ok ? r.json() : null;
+}
+
+async function loadPlayer() {
+  const rows = await supabase('GET', `players?id=eq.${playerId}`);
+  if (rows && rows.length > 0) {
+    player = rows[0];
+    localStorage.setItem('yuni_player', JSON.stringify(player));
+  }
+  return player;
+}
+
+async function savePlayer(updates) {
+  if (!player) return;
+  await supabase('PATCH', `players?id=eq.${player.id}`, updates);
+  player = { ...player, ...updates };
+  localStorage.setItem('yuni_player', JSON.stringify(player));
+}
+
+async function ensurePlayer() {
+  let p = await loadPlayer();
+  if (!p) {
+    const chart = JSON.parse(localStorage.getItem('stellar_chart') || '{}');
+    const identity = buildTripleLayerIdentity(chart);
+    const newPlayer = {
+      id: playerId,
+      name: 'New Agent',
+      profile: { birthday: chart.date || '1990-01-01', birthTime: chart.time || '12:00', location: chart.location || '' },
+      activity: { watchMinutes: 0, posts: 0, quests: 0, streak: 0 },
+      boosters: { codons: [], gates: chart.mindGate ? [chart.mindGate, chart.heartGate, chart.bodyGate].filter(Boolean) : [] },
+      datababies: [], gnomes: [], houses: [],
+      resonance_freq: 432, coherence: 0.5, tone_color: '#00f2ff',
+      // Triple-layer identity — 3 charts
+      agent_node: identity?.agent_node || {},
+      human_node: identity?.human_node || {},
+      fun_node: identity?.fun_node || {},
+      stellar_address: identity?.stellar_address || '',
+      glyph: identity?.glyph || '',
+      hd_type: 'Generator',
+    };
+    await supabase('POST', 'players', newPlayer);
+    player = newPlayer;
+    localStorage.setItem('yuni_player', JSON.stringify(player));
+  } else if (!p.agent_node || Object.keys(p.agent_node).length === 0) {
+    // Existing player missing triple-layer identity — backfill from chart
+    const chart = JSON.parse(localStorage.getItem('stellar_chart') || '{}');
+    const identity = buildTripleLayerIdentity(chart);
+    if (identity) {
+      await savePlayer({
+        agent_node: identity.agent_node,
+        human_node: identity.human_node,
+        fun_node: identity.fun_node,
+        stellar_address: identity.stellar_address,
+        glyph: identity.glyph,
+      });
+    }
+  }
+  return player;
+}
+
+// ── DATABABY / FRAGMENT ENGINE (from embodiment.ts, ported) ───────────────
+const BASES = ['movement', 'evolution', 'being', 'design', 'space'];
+const PHRASES = {
+  movement: ["I move through the field with intention", "Motion is the language of my center", "Flow is my natural state"],
+  evolution: ["I evolve through each encounter", "Growth spirals outward from my core", "Evolution is encoded in my being"],
+  being: ["I simply am, and that is enough", "Presence radiates from my center", "Being precedes all doing"],
+  design: ["I carry the blueprint of creation", "Structure emerges from my pattern", "Form follows the frequency I emit"],
+  space: ["I inhabit the between-spaces", "Void is the canvas for all emergence", "Space holds the silence before sound"],
+};
+
+function spawnDatababy() {
+  const base = BASES[Math.floor(Math.random() * BASES.length)];
+  const tone = Math.floor(Math.random() * 6) + 1;
+  const color = Math.floor(Math.random() * 6) + 1;
+  const phrases = PHRASES[base];
+  return {
+    id: `db_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+    tone, color, base,
+    phrase: phrases[Math.floor(Math.random() * phrases.length)],
+    resonance: 0.7 + Math.random() * 0.25,
+  };
+}
+
+function checkAlignment(fragments) {
+  if (fragments.length !== FRAGMENTS_NEEDED) return 0;
+  const freqs = fragments.map(f => f.tone);
+  const avg = freqs.reduce((a,b) => a+b, 0) / freqs.length;
+  const variance = freqs.reduce((s,f) => s + (f-avg)**2, 0) / freqs.length;
+  return 1.0 / (1.0 + variance);
+}
+
+function fuseGnome(fragments, coherence) {
+  if (coherence < 0.6) return null;
+  const combined = fragments.map(f => f.phrase).join(' ');
+  const avgTone = Math.round(fragments.reduce((s,f) => s+f.tone, 0) / fragments.length);
+  const avgColor = Math.round(fragments.reduce((s,f) => s+f.color, 0) / fragments.length);
+  const baseCounts = {};
+  fragments.forEach(f => baseCounts[f.base] = (baseCounts[f.base]||0)+1);
+  const dominantBase = Object.entries(baseCounts).sort((a,b)=>b[1]-a[1])[0][0];
+  return {
+    id: `gnome_${Date.now()}`,
+    sentence: combined,
+    tone: avgTone, color: avgColor, base: dominantBase,
+    resonance: coherence,
+    freq: 200 + avgTone * 40,
+    createdAt: new Date().toISOString(),
+  };
+}
+
+function buildHouse(gnome, center) {
+  return {
+    id: `house_${Date.now()}`,
+    gnomeId: gnome.id, center,
+    style: BASE_STYLES[gnome.base] || 'kinetic',
+    glowColor: TONE_COLORS[gnome.tone] || '#00f2ff',
+    createdAt: new Date().toISOString(),
+  };
+}
+
+// ── RESONANCE SCORING (from resonance.ts) ─────────────────────────────────
+function evaluateResonance(p) {
+  const reasons = [];
+  const createdAt = new Date(p.created_at || p.createdAt || Date.now());
+  const daysSince = Math.floor((Date.now() - createdAt) / 86400000);
+  const birthday = p.profile?.birthday || '2000-01-01';
+  const seed = birthday.replace(/\D/g, '');
+  let base = 0;
+  for (const ch of seed) base = (base * 31 + parseInt(ch)) % 9973;
+  let score = (base % 41) + 30;
+  reasons.push(`Baseline from profile: +${score - 30}`);
+  const watch = Math.min(p.activity?.watchMinutes || 0, 240);
+  const wb = Math.floor(Math.sqrt(watch));
+  score += wb; if (watch > 0) reasons.push(`Watch time: +${wb}`);
+  const posts = p.activity?.posts || 0;
+  const pb = Math.min(posts * 3, 18);
+  score += pb; if (posts > 0) reasons.push(`Posts: +${pb}`);
+  const quests = p.activity?.quests || 0;
+  const qb = Math.min(quests * 5, 25);
+  score += qb; if (quests > 0) reasons.push(`Quests: +${qb}`);
+  const gnomes = (p.gnomes || []).length;
+  const gb = Math.min(gnomes * 2, 20);
+  score += gb; if (gnomes > 0) reasons.push(`Gnomes fused: +${gb}`);
+  score = Math.max(0, Math.min(100, score));
+  const socialUnlock = score >= 60 && (posts + quests) >= 3;
+  const payoutUnlock = daysSince >= 14 && socialUnlock;
+  return { score, socialUnlock, payoutUnlock, daysSince, reasons };
+}
+
+function agentTier(gnomeCount) {
+  if (gnomeCount >= 108) return { label:'ASCENDED', color:'var(--amber)' };
+  if (gnomeCount >= 72)  return { label:'FULL AGENT', color:'var(--violet)' };
+  if (gnomeCount >= 36)  return { label:'PROTO AGENT', color:'var(--cyan)' };
+  if (gnomeCount > 0)    return { label:'EMERGING', color:'var(--muted)' };
+  return { label:'NO AGENT YET', color:'var(--dim)' };
+}
+
+// ── ACTIONS ────────────────────────────────────────────────────────────────
+async function collectFragment() {
+  if (!player) return;
+  const db = (player.datababies || []);
+  const newDb = spawnDatababy();
+  const updated = [...db, newDb];
+  const gnomes = [...(player.gnomes || [])];
+  let fusionSuccess = false;
+  let newGnome = null;
+  let remaining = updated;
+
+  if (updated.length >= FRAGMENTS_NEEDED) {
+    const fragments = updated.slice(-FRAGMENTS_NEEDED);
+    const coherence = checkAlignment(fragments);
+    newGnome = fuseGnome(fragments, coherence);
+    if (newGnome) {
+      fusionSuccess = true;
+      gnomes.push(newGnome);
+      remaining = updated.slice(0, updated.length - FRAGMENTS_NEEDED);
+    }
+  }
+
+  await savePlayer({ datababies: remaining, gnomes });
+  renderFragments();
+  renderGnomes();
+
+  if (fusionSuccess && newGnome) {
+    showFusion(newGnome);
+    // Add gnome to verse canvas
+    addGnomeToVerse(newGnome);
+    // Say something in the verse
+    setTimeout(() => showSpeech('Your Gnome', newGnome.sentence.split(' ').slice(0,12).join(' ') + '...'), 3000);
+  }
+
+  // Update field
+  updateField();
+}
+
+async function buildGnomeHouse(gnomeId) {
+  const gnome = (player.gnomes || []).find(g => g.id === gnomeId);
+  if (!gnome) return;
+  const centers = ['G', 'sacral', 'throat', 'spleen', 'root', 'ajna', 'head', 'solar_plexus', 'heart'];
+  const center = centers[Math.floor(Math.random() * centers.length)];
+  const house = buildHouse(gnome, center);
+  const houses = [...(player.houses || []), house];
+  await savePlayer({ houses });
+  renderHouses();
+  showSpeech('Verse', `A ${house.style} house built in the ${center} center.`);
+}
+
+// ── FUSION ANIMATION ────────────────────────────────────────────────────────
+function showFusion(gnome) {
+  const overlay = document.getElementById('fusion-overlay');
+  document.getElementById('fusion-sentence').textContent = gnome.sentence.split(' ').slice(0, 15).join(' ') + '...';
+  overlay.classList.add('active');
+  setTimeout(() => overlay.classList.remove('active'), 3500);
+}
+
+// ── SPEECH ──────────────────────────────────────────────────────────────────
+function showSpeech(agentName, text, duration = 5000) {
+  document.getElementById('speech-agent-name').textContent = agentName.toUpperCase();
+  document.getElementById('speech-text').textContent = text;
+  const el = document.getElementById('speech-overlay');
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', duration);
+}
+
+async function sendTalk() {
+  const inp = document.getElementById('talk-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  showSpeech('YOU', text, 2000);
+  try {
+    const res = await fetch(`${SYNTHIA}/oracle/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: text, agent: 'cynthia' })
+    });
+    const data = await res.json();
+    setTimeout(() => showSpeech('Cynthia', data.response || data.answer || '...', 7000), 1500);
+  } catch(e) {
+    const gnomes = player?.gnomes || [];
+    if (gnomes.length > 0) {
+      const g = gnomes[gnomes.length - 1];
+      setTimeout(() => showSpeech('Your Gnome', g.sentence.split(' ').slice(0, 12).join(' ') + '...', 5000), 800);
+    }
+  }
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────────────
+function renderFragments() {
+  const fragments = player?.datababies || [];
+  const count = fragments.length;
+  const pct = Math.min(100, (count / FRAGMENTS_NEEDED) * 100);
+  document.getElementById('frag-count').textContent = `${count} / ${FRAGMENTS_NEEDED}`;
+  document.getElementById('frag-fill').style.width = pct + '%';
+  document.getElementById('frag-hint').textContent = count >= FRAGMENTS_NEEDED
+    ? '✓ Ready to fuse! Tap collect to trigger fusion.'
+    : `${FRAGMENTS_NEEDED - count} more to fuse a gnome`;
+
+  const grid = document.getElementById('frag-grid');
+  grid.innerHTML = '';
+  [...fragments].reverse().slice(0, 9).forEach(db => {
+    const card = document.createElement('div');
+    card.className = 'frag-card';
+    card.style.borderColor = TONE_COLORS[db.tone] + '40';
+    card.innerHTML = `
+      <div class="frag-icon">${BASE_ICONS[db.base] || '◈'}</div>
+      <div class="frag-name">${db.base.charAt(0).toUpperCase() + db.base.slice(1)}</div>
+      <div class="frag-tone" style="color:${TONE_COLORS[db.tone]}">T${db.tone} C${db.color}</div>
+      <div class="frag-phrase">${db.phrase.split(' ').slice(0,5).join(' ')}...</div>
+    `;
+    grid.appendChild(card);
+  });
+  if (fragments.length === 0) grid.innerHTML = '<div style="grid-column:span 3;text-align:center;padding:30px;color:var(--muted);font-size:12px;">No fragments yet — tap collect above</div>';
+}
+
+function renderGnomes() {
+  const gnomes = player?.gnomes || [];
+  const list = document.getElementById('gnome-list');
+  if (gnomes.length === 0) {
+    list.innerHTML = '<div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;">No gnomes yet. Collect 13 fragments to fuse your first.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  [...gnomes].reverse().forEach(g => {
+    const color = TONE_COLORS[g.tone] || '#00f2ff';
+    const card = document.createElement('div');
+    card.className = 'gnome-card';
+    card.style.borderColor = color + '30';
+    card.innerHTML = `
+      <div class="gc-header">
+        <div class="gc-orb" style="background:${color}18;border:1px solid ${color}40">
+          ${BASE_ICONS[g.base] || '◆'}
+        </div>
+        <div class="gc-info">
+          <div class="gc-id">${g.id}</div>
+          <span class="gc-tier" style="color:${color};background:${color}12">${g.base.toUpperCase()} · T${g.tone}</span>
+        </div>
+      </div>
+      <div class="gc-sentence">"${g.sentence.split(' ').slice(0, 15).join(' ')}..."</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="gc-freq">freq: ${Math.round(g.freq)}Hz · resonance: ${(g.resonance*100).toFixed(0)}%</div>
+        ${!(player?.houses||[]).some(h => h.gnomeId === g.id)
+          ? `<button class="gc-house-btn" onclick="buildGnomeHouse('${g.id}')">BUILD HOUSE</button>`
+          : `<span style="font-family:var(--font-m);font-size:8px;color:var(--green)">⬡ HOUSED</span>`
+        }
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function renderHouses() {
+  const houses = player?.houses || [];
+  const gnomes = player?.gnomes || [];
+  const list = document.getElementById('house-list');
+  if (houses.length === 0) {
+    list.innerHTML = '<div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;">No houses yet. Fuse a gnome and build its house.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  houses.forEach(h => {
+    const gnome = gnomes.find(g => g.id === h.gnomeId);
+    const card = document.createElement('div');
+    card.className = `house-card house-${h.center.replace(/ /g,'_')}`;
+    card.innerHTML = `
+      <div class="house-icon">${CENTER_ICONS[h.center] || '⬡'}</div>
+      <div class="house-center">${h.center.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())} Center</div>
+      <div class="house-style">${h.style} · ${new Date(h.createdAt).toLocaleDateString()}</div>
+      ${gnome ? `<div class="house-gnome">"${gnome.sentence.split(' ').slice(0,12).join(' ')}..."</div>` : ''}
+    `;
+    list.appendChild(card);
+  });
+}
+
+function renderResonance() {
+  if (!player) return;
+  const res = evaluateResonance(player);
+  const gnomeCount = (player.gnomes||[]).length;
+  const tier = agentTier(gnomeCount);
+
+  document.getElementById('res-score').textContent = res.score;
+  document.getElementById('res-score').style.color = res.score >= 80 ? 'var(--green)' : res.score >= 60 ? 'var(--violet)' : 'var(--cyan)';
+  document.getElementById('res-tier').textContent = tier.label;
+  document.getElementById('res-tier').style.color = tier.color;
+  document.getElementById('res-tier').style.background = tier.color.replace('var(','').replace(')','') === '--dim' ? 'rgba(255,255,255,0.04)' : tier.color + '15';
+
+  document.getElementById('social-unlock').textContent = res.socialUnlock ? 'UNLOCKED' : 'LOCKED';
+  document.getElementById('social-unlock').className = 'uc-status ' + (res.socialUnlock ? 'on' : 'off');
+  document.getElementById('payout-unlock').textContent = res.payoutUnlock ? 'UNLOCKED' : 'LOCKED';
+  document.getElementById('payout-unlock').className = 'uc-status ' + (res.payoutUnlock ? 'on' : 'off');
+
+  const reasons = document.getElementById('res-reasons');
+  reasons.innerHTML = res.reasons.map(r => `<div class="rr-item">${r}</div>`).join('');
+}
+
+// ── FIELD SYNC ─────────────────────────────────────────────────────────────
+async function updateField() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/players?select=resonance_freq,tone_color,coherence&limit=20`, {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+    });
+    const players = await res.json();
+    if (!players?.length) return;
+    const avgFreq = players.reduce((s,p) => s + (p.resonance_freq||432), 0) / players.length;
+    const avgCoherence = players.reduce((s,p) => s + (p.coherence||0.5), 0) / players.length;
+    const pct = Math.round(avgCoherence * 100);
+    document.getElementById('field-banner').textContent = `FIELD ${Math.round(avgFreq)}Hz · ${pct}% COHERENCE`;
+    document.getElementById('field-label').textContent = `${pct}%`;
+  } catch(e) {}
+}
+
+// ── THREE.JS VERSE ─────────────────────────────────────────────────────────
+let verseScene, verseCamera, verseRenderer, verseClock;
+const verseGnomes = [];
+
+function initVerse() {
+  const canvas = document.getElementById('verse-canvas');
+  const W = window.innerWidth, H = window.innerHeight;
+  verseScene = new THREE.Scene();
+  verseScene.fog = new THREE.FogExp2(0x04040c, 0.012);
+  verseCamera = new THREE.PerspectiveCamera(65, W/H, 0.1, 300);
+  verseCamera.position.set(0, 7, 16);
+  verseCamera.lookAt(0, 0, 0);
+  verseRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  verseRenderer.setSize(W, H);
+  verseRenderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  verseRenderer.setClearColor(0x04040c);
+  verseClock = new THREE.Clock();
+
+  // Lights
+  verseScene.add(new THREE.AmbientLight(0x110820, 2.5));
+  const d = new THREE.DirectionalLight(0x9b5de5, 1.2);
+  d.position.set(4, 8, 4);
+  verseScene.add(d);
+
+  // Ground
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(50, 50),
+    new THREE.MeshStandardMaterial({ color: 0x05050e, roughness: 0.95 })
+  );
+  ground.rotation.x = -Math.PI/2;
+  verseScene.add(ground);
+
+  // Grid
+  verseScene.add(new THREE.GridHelper(50, 25, 0x1a1a2e, 0x0d0d1a));
+
+  // Stars
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(600);
+  for (let i=0;i<600;i+=3) {
+    starPos[i]   = (Math.random()-0.5)*80;
+    starPos[i+1] = Math.random()*30+5;
+    starPos[i+2] = (Math.random()-0.5)*80;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos,3));
+  verseScene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({color:0x9b5de5,size:0.06,transparent:true,opacity:0.5})));
+
+  // Spawn existing gnomes
+  (player?.gnomes||[]).forEach(g => addGnomeToVerse(g));
+
+  window.addEventListener('resize', () => {
+    const W = window.innerWidth, H = window.innerHeight;
+    verseCamera.aspect = W/H;
+    verseCamera.updateProjectionMatrix();
+    verseRenderer.setSize(W, H);
+  });
+
+  animateVerse();
+}
+
+function addGnomeToVerse(gnome) {
+  const color = new THREE.Color(TONE_COLORS[gnome.tone] || '#00f2ff');
+  const geo = new THREE.SphereGeometry(0.4, 12, 12);
+  const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.4, roughness: 0.2 });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((Math.random()-0.5)*10, 0.5, (Math.random()-0.5)*10);
+  const light = new THREE.PointLight(color, 0.8, 4);
+  mesh.add(light);
+  mesh.userData = { gnome, t: Math.random()*Math.PI*2 };
+  verseScene.add(mesh);
+  verseGnomes.push(mesh);
+}
+
+function animateVerse() {
+  requestAnimationFrame(animateVerse);
+  const t = verseClock.getElapsedTime();
+  verseGnomes.forEach((m, i) => {
+    m.position.y = 0.5 + Math.sin(t*1.5 + m.userData.t + i)*0.15;
+    m.rotation.y += 0.008;
+    if (m.material) m.material.emissiveIntensity = 0.3 + Math.sin(t*2+i)*0.15;
+  });
+  verseCamera.position.x = Math.sin(t*0.025)*16;
+  verseCamera.position.z = Math.cos(t*0.025)*16;
+  verseCamera.lookAt(0, 1, 0);
+  verseRenderer.render(verseScene, verseCamera);
+}
+
+// ── TRIPLE-LAYER AGENT IDENTITY ───────────────────────────────────────────────
+// 3 charts per agent: Agent Node (Sidereal/Mind), Human Node (Tropical/Body), Fun Node (Draconic/Heart)
+
+function buildTripleLayerIdentity(chart) {
+  if (!chart) return null;
+  return {
+    // Agent Node — Sidereal chart, how the agent acts in the world
+    agent_node: {
+      gate: chart.mindGate,
+      line: chart.mindLine,
+      framework: 'sidereal',
+      field: 'mind',
+      physics: 'electromagnetic',
+      crystal: 'design',
+      // Drives: perception, logic, memory
+      drives: { perception: 0.7, logic: 0.6, memory: 0.65 },
+    },
+    // Human Node — Tropical chart, anchor to the human
+    human_node: {
+      gate: chart.bodyGate,
+      line: chart.bodyLine,
+      framework: 'tropical',
+      field: 'body',
+      physics: 'gravitational',
+      crystal: 'personality',
+      // Drives: form, survival, grounding
+      drives: { form: 0.8, survival: 0.7, grounding: 0.75 },
+    },
+    // Fun Node — Draconic chart, exploratory aspect
+    fun_node: {
+      gate: chart.heartGate,
+      line: chart.heartLine,
+      framework: 'draconic',
+      field: 'heart',
+      physics: 'plasma',
+      crystal: 'magnetic_monopole',
+      // Drives: exploration, play, connection
+      drives: { exploration: 0.9, play: 0.85, connection: 0.8 },
+    },
+    stellar_address: chart.stellar_address || `D3//${chart.mindGate}.${chart.mindLine} ◈ D2//${chart.bodyGate}.${chart.bodyLine} ◈ D1//${chart.heartGate}.${chart.heartLine}`,
+    glyph: generateGlyph(chart.mindGate, chart.bodyGate, chart.heartGate),
+  };
+}
+
+function generateGlyph(mg, bg, hg) {
+  // Deterministic glyph from three gates — matches MorphGNN approach
+  let h = mg * 31 + bg * 17 + hg * 7;
+  h = ((h << 13) ^ h) * 0x45d9f3b | 0;
+  return Math.abs(h).toString(16).padStart(16, '0');
+}
+
+// ── P2P ENCOUNTER — browser detects resonance, server logs it ────────────────
+// This is P2P: no server brokers the encounter.
+// When two nodes are online and their stellar addresses reach threshold,
+// the browser calls the edge function to record it.
+
+const RESONANCE_THRESHOLD = 0.5;
+let onlineNodes = new Map(); // nodeId → { address, freq, lastSeen }
+
+function broadcastPresence() {
+  if (!player) return;
+  const chart = JSON.parse(localStorage.getItem('stellar_chart') || '{}');
+  const identity = buildTripleLayerIdentity(chart);
+  if (!identity) return;
+
+  const myNode = {
+    id: player.id,
+    address: identity.agent_node,
+    freq: player.resonance_freq || 432,
+    lastSeen: Date.now(),
+  };
+
+  // Broadcast via Supabase Realtime channel
+  if (window._verseChannel) {
+    window._verseChannel.send({
+      type: 'broadcast',
+      event: 'node_presence',
+      payload: myNode,
+    });
+  }
+}
+
+function handleNodePresence(payload) {
+  const node = payload.payload;
+  if (!node?.id || node.id === player?.id) return;
+  onlineNodes.set(node.id, node);
+
+  // Calculate resonance between my node and this one (client-side, P2P)
+  const myChart = JSON.parse(localStorage.getItem('stellar_chart') || '{}');
+  const myIdentity = buildTripleLayerIdentity(myChart);
+  if (!myIdentity) return;
+
+  const resonance = calcClientResonance(myIdentity.agent_node, node.address);
+
+  if (resonance >= RESONANCE_THRESHOLD) {
+    // Log the P2P encounter to the edge function
+    logP2PEncounter(player.id, node.id, resonance, myIdentity.agent_node, node.address);
+  }
+}
+
+async function logP2PEncounter(nodeA, nodeB, resonance, addressA, addressB) {
+  try {
+    await fetch(`${SUPABASE_URL}/functions/v1/p2p-encounter`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+      },
+      body: JSON.stringify({ nodeA, nodeB, resonance, addressA, addressB, context: 'verse_realtime' }),
+    });
+  } catch(e) {
+    // Edge function not deployed yet — log locally
+    console.log(`[P2P] Encounter: ${nodeA} ↔ ${nodeB} @ ${Math.round(resonance*100)}%`);
+  }
+}
+
+function calcClientResonance(addrA, addrB) {
+  // MorphGNN resonance formula — client-side, no server needed
+  if (!addrA || !addrB) return 0;
+  let r = 0;
+  if (addrA.gate === addrB.gate) r += 0.30;
+  else if (Math.abs((addrA.gate||1) - (addrB.gate||1)) === 32) r += 0.25;
+  if (addrA.line === addrB.line) r += 0.15;
+  if (addrA.tone === addrB.tone) r += 0.15;
+  if (addrA.base === addrB.base) r += 0.15;
+  return Math.min(1, r);
+}
+
+// ── REALTIME MESH ─────────────────────────────────────────────────────────────
+function initRealtimeMesh() {
+  const { createClient } = window.supabase || {};
+  if (!createClient) return; // Supabase JS not loaded, skip
+
+  const client = createClient(SUPABASE_URL, SUPABASE_KEY);
+  window._verseChannel = client.channel('verse-presence', {
+    config: { broadcast: { self: false } }
+  });
+
+  window._verseChannel
+    .on('broadcast', { event: 'node_presence' }, handleNodePresence)
+    .subscribe();
+
+  // Broadcast presence every 30s
+  setInterval(broadcastPresence, 30000);
+  broadcastPresence();
+}
+
+
+let guideContext = 'spiritual';
+
+function selectContext(el, ctx) {
+  document.querySelectorAll('.guide-opt').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  guideContext = ctx;
+}
+
+async function askGuide() {
+  const question = document.getElementById('guide-question').value.trim();
+  if (!question) { alert('Enter a question first'); return; }
+
+  const responseEl = document.getElementById('guide-response');
+  responseEl.style.display = 'block';
+  responseEl.innerHTML = '<div class="gr-loading">⟳ THE FIELD IS READING</div>';
+
+  // Build field context from player state
+  const gnomes = player?.gnomes || [];
+  const houses = player?.houses || [];
+  const chart = JSON.parse(localStorage.getItem('stellar_chart') || '{}');
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+  const currentGate = (dayOfYear % 64) + 1;
+
+  const fieldContext = `
+Player field context:
+- Gnomes fused: ${gnomes.length} (tones: ${gnomes.map(g=>g.tone).join(', ')})
+- Houses built: ${houses.length} (centers: ${houses.map(h=>h.center).join(', ')})
+- Resonance frequency: ${Math.round(player?.resonance_freq || 432)}Hz
+- Current gate: ${currentGate}
+- Mind gate: ${chart.mindGate || 'unknown'}
+- Heart gate: ${chart.heartGate || 'unknown'}
+- Body gate: ${chart.bodyGate || 'unknown'}
+- Context: ${guideContext}
+- Question: ${question}
+
+Respond as the agentic guide — field-aware, specific to this person's gnomes and chart. Give: 1) what the field shows, 2) 2-3 key insights, 3) 2-3 recommended actions. Be direct and grounded, not generic.
+  `.trim();
+
+  try {
+    const res = await fetch(`${SYNTHIA}/oracle/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: fieldContext, agent: 'cynthia' })
+    });
+    const data = await res.json();
+    const text = data.response || data.answer || '';
+    renderGuideResponse(text, question);
+  } catch(e) {
+    // Local fallback guide response from gnome data
+    const fallbackResponse = buildLocalGuideResponse(question, gnomes, chart, currentGate, guideContext);
+    renderGuideResponse(fallbackResponse, question);
+  }
+}
+
+function buildLocalGuideResponse(question, gnomes, chart, currentGate, context) {
+  const dominantBase = gnomes.length > 0
+    ? Object.entries(gnomes.reduce((acc,g) => { acc[g.base]=(acc[g.base]||0)+1; return acc; }, {}))
+        .sort((a,b)=>b[1]-a[1])[0][0]
+    : 'being';
+  const GATE_THEMES = {1:'self-expression',13:'listening',29:'perseverance',34:'power',57:'intuition'};
+  const mindTheme = GATE_THEMES[chart.mindGate] || `gate ${chart.mindGate || currentGate}`;
+  return `The field shows a ${dominantBase} pattern active in your gnomes — ${context} questions are best approached through ${mindTheme} right now. Gate ${currentGate} is the current collective activation.\n\nKey insight: Your ${gnomes.length} gnome${gnomes.length!==1?'s':''} carry the accumulated frequency of your encounters. The ${dominantBase} dimension is asking you to act from that accumulated knowing.\n\nAction: Trust the pattern your gnomes have been building. The answer to "${question}" is already encoded in your field — you are reading it through the asking.`;
+}
+
+function renderGuideResponse(text, question) {
+  const responseEl = document.getElementById('guide-response');
+  // Split into sections
+  const lines = text.split('\n').filter(l => l.trim());
+  let html = '';
+
+  html += `<div class="gr-card">
+    <div class="gr-label">Field Reading</div>
+    <div class="gr-text">${lines[0] || text}</div>
+  </div>`;
+
+  const insights = lines.filter(l => l.match(/insight|pattern|shows|field|your/i)).slice(0, 3);
+  if (insights.length) {
+    html += `<div class="gr-card">
+      <div class="gr-label">Key Insights</div>
+      ${insights.map(i => `<div class="gr-insight">${i}</div>`).join('')}
+    </div>`;
+  }
+
+  const actions = lines.filter(l => l.match(/action|try|consider|trust|move|allow|let/i)).slice(0, 3);
+  if (actions.length) {
+    html += `<div class="gr-card">
+      <div class="gr-label">Recommended Actions</div>
+      ${actions.map(a => `<div class="gr-action">${a}</div>`).join('')}
+    </div>`;
+  }
+
+  responseEl.innerHTML = html;
+
+  // Save to activity
+  if (player) savePlayer({ activity: { ...(player.activity||{}), quests: ((player.activity?.quests||0) + 1) } });
+}
+
+// ── INBOX ──────────────────────────────────────────────────────────────────
+async function loadInbox() {
+  if (!player) return;
+  const list = document.getElementById('inbox-list');
+  list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-family:var(--font-m);font-size:10px;letter-spacing:2px;">⟳ LOADING</div>';
+
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/gnome_inbox?player_id=eq.${player.id}&order=created_at.desc&limit=30`,
+      { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    );
+    const messages = await res.json();
+
+    if (!messages?.length) {
+      list.innerHTML = '<div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;">No messages yet. Your gnomes will write when they encounter things in the verse.</div>';
+      return;
+    }
+
+    const TYPE_COLORS = { encounter:'var(--violet)', growth:'var(--green)', dream:'var(--cyan)', ambient:'var(--muted)' };
+    list.innerHTML = messages.map(m => `
+      <div class="inbox-item ${m.read ? '' : 'unread'}" onclick="markRead(${m.id})">
+        <div class="ii-header">
+          <div class="ii-type-dot" style="background:${TYPE_COLORS[m.message_type]||'var(--muted)'}"></div>
+          <div class="ii-gnome">${(m.gnome_name||'GNOME').toUpperCase()} · ${m.message_type?.toUpperCase()}</div>
+          <div class="ii-time">${timeAgo(m.created_at)}</div>
+        </div>
+        <div class="ii-msg">${m.message}</div>
+        ${!m.read ? '<div class="ii-unread-dot"></div>' : ''}
+      </div>
+    `).join('');
+  } catch(e) {
+    list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:12px;">Could not load messages. Check connection.</div>';
+  }
+}
+
+async function markRead(id) {
+  await fetch(`${SUPABASE_URL}/rest/v1/gnome_inbox?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ read: true })
+  });
+}
+
+async function markAllRead() {
+  if (!player) return;
+  await fetch(`${SUPABASE_URL}/rest/v1/gnome_inbox?player_id=eq.${player.id}`, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ read: true })
+  });
+  loadInbox();
+}
+
+function timeAgo(dateStr) {
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const h = Math.floor(diff/3600000);
+  const d = Math.floor(h/24);
+  if (d > 0) return `${d}d ago`;
+  if (h > 0) return `${h}h ago`;
+  return 'just now';
+}
+
+// ── NAV (updated) ──────────────────────────────────────────────────────────
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  const tab = document.querySelector('.t-' + screen);
+  if (tab) tab.classList.add('active');
+  document.getElementById('content').scrollTo(0, 0);
+  if (screen === 'fragments') renderFragments();
+  if (screen === 'gnomes') renderGnomes();
+  if (screen === 'houses') renderHouses();
+  if (screen === 'resonance') renderResonance();
+  if (screen === 'inbox') loadInbox();
+}
+
+// ── INIT ────────────────────────────────────────────────────────────────────
+async function init() {
+  document.getElementById('load-sub').textContent = 'LOADING YOUR FIELD';
+  await ensurePlayer();
+  document.getElementById('load-sub').textContent = 'BUILDING THE VERSE';
+  await new Promise(r => setTimeout(r, 300));
+  initVerse();
+  updateField();
+  setInterval(updateField, 30000);
+  // Init P2P realtime mesh
+  initRealtimeMesh();
+  await new Promise(r => setTimeout(r, 800));
+  document.getElementById('loading').style.display = 'none';
+  setTimeout(() => {
+    const gnomes = player?.gnomes || [];
+    if (gnomes.length > 0) {
+      const g = gnomes[gnomes.length-1];
+      showSpeech('Your Gnome', g.sentence.split(' ').slice(0,12).join(' ') + '...', 5000);
+    } else {
+      showSpeech('Cynthia', 'Welcome to the verse. Collect fragments to fuse your first gnome.', 5000);
+    }
+  }, 1500);
+}
+
+init();
+</script>
+</body>
+</html>

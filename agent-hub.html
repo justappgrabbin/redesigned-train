@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04040c">
+<title>Agent Hub — YOU·N·I·VERSE</title>
+<!-- THEME SYSTEM -->
+<script>
+(function(){const T={default:{v:{'--void':'#04040c','--surface':'#09091a','--surface2':'#0e0e22','--accent':'#9b5de5','--accent2':'#b06ff0','--accent3':'#00e5ff','--border':'rgba(155,93,229,0.1)','--border2':'rgba(155,93,229,0.22)','--text':'#e8e4f0','--muted':'#5a5570','--dim':'#2a2840','--glow':'155,93,229'}},venom:{v:{'--void':'#050005','--surface':'#0f0208','--surface2':'#18030d','--accent':'#dc143c','--accent2':'#ff1a4a','--accent3':'#ff4444','--border':'rgba(220,20,60,0.12)','--border2':'rgba(220,20,60,0.28)','--text':'#f0e4e6','--muted':'#6b4048','--dim':'#3a1520','--glow':'220,20,60'}},echo:{v:{'--void':'#020f0c','--surface':'#051a14','--surface2':'#09251c','--accent':'#14b8a6','--accent2':'#2dd4c0','--accent3':'#6ee7df','--border':'rgba(20,184,166,0.12)','--border2':'rgba(20,184,166,0.28)','--text':'#e4f0ee','--muted':'#3d6b63','--dim':'#193d36','--glow':'20,184,166'}},prime:{v:{'--void':'#020810','--surface':'#04101e','--surface2':'#07182b','--accent':'#3b82f6','--accent2':'#60a5fa','--accent3':'#00e5ff','--border':'rgba(59,130,246,0.12)','--border2':'rgba(59,130,246,0.28)','--text':'#e4ecf0','--muted':'#3d5a70','--dim':'#172638','--glow':'59,130,246'}},softcore:{v:{'--void':'#100408','--surface':'#1a080e','--surface2':'#250d14','--accent':'#fb7185','--accent2':'#f9a8d4','--accent3':'#fdba74','--border':'rgba(251,113,133,0.12)','--border2':'rgba(251,113,133,0.28)','--text':'#f0e8ea','--muted':'#7a4a52','--dim':'#3d1a22','--glow':'251,113,133'}}};
+const n=localStorage.getItem('yuni_theme')||'default';const t=T[n]||T.default;const r=document.documentElement;Object.entries(t.v).forEach(([k,v])=>r.style.setProperty(k,v));r.style.setProperty('--violet',t.v['--accent']);r.style.setProperty('--cyan',t.v['--accent3']);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fd:'Instrument Serif',serif;--fu:'Syne',sans-serif;--fm:'JetBrains Mono',monospace;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--green:#06d6a0;--amber:#ffbe0b;--rose:#ff006e;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--void);color:var(--text);font-family:var(--fu);}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+
+/* layout */
+.app{display:flex;flex-direction:column;height:100dvh;overflow:hidden;}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:calc(72px + var(--sb));}
+
+/* top nav */
+.topnav{padding-top:var(--st);background:rgba(4,4,12,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);flex-shrink:0;}
+.tnbar{height:52px;display:flex;align-items:center;padding:0 16px;justify-content:space-between;}
+.tnl{font-family:var(--fd);font-size:18px;}
+.tnl em{font-style:italic;color:var(--accent);}
+.tn-ico{width:34px;height:34px;border-radius:50%;background:rgba(var(--glow),.08);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;text-decoration:none;transition:all .2s;}
+.tn-ico:active{transform:scale(.9);}
+
+/* filter pills */
+.filter-row{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);}
+.filter-row::-webkit-scrollbar{display:none;}
+.fpill{padding:6px 14px;border-radius:20px;border:1px solid var(--border);font-family:var(--fm);font-size:9px;letter-spacing:1.5px;color:var(--muted);white-space:nowrap;cursor:pointer;flex-shrink:0;background:transparent;transition:all .2s;}
+.fpill.active{border-color:var(--accent);color:var(--accent);background:rgba(var(--glow),.08);}
+.fpill:active{transform:scale(.96);}
+
+/* bottom nav */
+.bottomnav{height:calc(64px + var(--sb));padding-bottom:var(--sb);background:rgba(4,4,12,.98);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);flex-shrink:0;}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:var(--fu);transition:color .2s;position:relative;padding:8px 4px;}
+.ntab:active{transform:scale(.9);}
+.ntab.active{color:var(--text);}
+.ntab.active::after{content:'';position:absolute;bottom:var(--sb);width:4px;height:4px;border-radius:50%;background:var(--accent);}
+.nti{font-size:20px;}
+.ntl{font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+
+/* screens */
+.screen{display:none;min-height:100%;}
+.screen.active{display:block;}
+.sh{padding:20px 16px 14px;}
+.sl{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.hd{font-family:var(--fd);font-size:26px;letter-spacing:-1px;line-height:1.0;}
+.hd em{font-style:italic;color:var(--accent);}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin-top:5px;}
+
+/* ── AGENT CARDS ── */
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px;}
+.agent-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.agent-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at 50% 0%,rgba(var(--glow),.1),transparent 70%);}
+.agent-card:hover::before,.agent-card.selected::before{opacity:1;}
+.agent-card.selected{border-color:var(--accent);}
+.agent-card:active{transform:scale(.97);}
+.ac-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.ac-orb{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;}
+.ac-orb::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(var(--glow),.3);animation:orb-ring 3s linear infinite;}
+@keyframes orb-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ac-status{width:7px;height:7px;border-radius:50%;}
+.ac-status.active{background:var(--green);box-shadow:0 0 6px var(--green);}
+.ac-status.idle{background:var(--muted);}
+.ac-status.dreaming{background:var(--accent);box-shadow:0 0 6px var(--accent);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.ac-name{font-size:12px;font-weight:700;margin-bottom:3px;line-height:1.3;}
+.ac-type{font-family:var(--fm);font-size:8px;letter-spacing:1px;color:var(--muted);}
+.ac-drive{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px;font-style:italic;}
+.ac-gates{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;}
+.ac-gate{font-family:var(--fm);font-size:7px;letter-spacing:.5px;padding:2px 5px;border-radius:3px;border:1px solid var(--border);}
+.ac-gate.high{border-color:rgba(var(--glow),.3);color:var(--accent);background:rgba(var(--glow),.06);}
+.ac-coherence{height:2px;border-radius:1px;background:var(--dim);margin-top:10px;overflow:hidden;}
+.ac-coh-fill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--accent),var(--accent3));}
+
+/* ── SPAWN MODAL ── */
+#spawn-modal{position:fixed;inset:0;z-index:300;background:rgba(4,4,12,.97);backdrop-filter:blur(20px);padding:20px;padding-top:calc(var(--st) + 20px);display:none;flex-direction:column;gap:12px;}
+.sm-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.sm-title{font-family:var(--fd);font-size:22px;letter-spacing:-.5px;}
+.sm-title em{font-style:italic;color:var(--accent);}
+.sm-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;}
+.sm-form{display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-label{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--muted);}
+.form-inp{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:13px;font-family:var(--fu);outline:none;transition:border-color .2s;}
+.form-inp:focus{border-color:var(--border2);}
+.form-inp::placeholder{color:var(--muted);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.agent-type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.at-btn{padding:12px 8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;transition:all .2s;}
+.at-btn.sel{border-color:var(--accent);background:rgba(var(--glow),.08);}
+.at-btn:active{transform:scale(.96);}
+.at-icon{font-size:18px;margin-bottom:5px;}
+.at-name{font-family:var(--fm);font-size:8px;letter-spacing:1px;color:var(--muted);}
+.at-btn.sel .at-name{color:var(--accent);}
+.spawn-btn{padding:14px;background:var(--accent);color:white;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--fu);margin-top:4px;}
+.spawn-btn:active{opacity:.85;}
+
+/* ── CHAT PANEL ── */
+#chat-panel{position:fixed;inset:0;z-index:200;background:var(--void);display:none;flex-direction:column;padding-top:var(--st);padding-bottom:var(--sb);}
+.cp-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(4,4,12,.96);backdrop-filter:blur(20px);}
+.cp-back{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px;}
+.cp-orb{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cp-name{flex:1;}
+.cp-n{font-size:14px;font-weight:700;}
+.cp-t{font-family:var(--fm);font-size:8px;color:var(--muted);letter-spacing:1px;margin-top:2px;}
+.cp-live{font-family:var(--fm);font-size:8px;color:var(--green);letter-spacing:1px;display:flex;align-items:center;gap:4px;}
+.cp-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+.chat-msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+.bubble{padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.7;max-width:88%;}
+.bubble.agent{background:var(--surface);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.bubble.user{background:rgba(var(--glow),.12);border:1px solid rgba(var(--glow),.2);align-self:flex-end;border-bottom-right-radius:4px;}
+.bubble-sender{font-family:var(--fm);font-size:8px;letter-spacing:2px;color:var(--muted);margin-bottom:5px;}
+.bubble.agent .bubble-sender{color:var(--accent);}
+.modality-tag{font-family:var(--fm);font-size:7px;letter-spacing:1px;padding:2px 6px;border-radius:3px;background:rgba(var(--glow),.06);color:var(--muted);margin-top:4px;display:inline-block;}
+.chat-footer{padding:10px 16px;border-top:1px solid var(--border);background:rgba(4,4,12,.96);}
+.chat-input-row{display:flex;gap:8px;}
+.chat-inp{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 14px;color:var(--text);font-size:13px;font-family:var(--fu);outline:none;}
+.chat-inp:focus{border-color:var(--border2);}
+.chat-inp::placeholder{color:var(--muted);}
+.chat-send{width:44px;height:44px;border-radius:12px;background:var(--accent);border:none;color:white;font-size:18px;cursor:pointer;flex-shrink:0;}
+.chat-send:active{opacity:.8;}
+.modality-row{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none;}
+.modality-row::-webkit-scrollbar{display:none;}
+.mod-btn{padding:5px 10px;border-radius:10px;border:1px solid var(--border);font-family:var(--fm);font-size:8px;letter-spacing:1px;color:var(--muted);cursor:pointer;background:transparent;white-space:nowrap;flex-shrink:0;}
+.mod-btn.active{border-color:var(--accent);color:var(--accent);}
+
+/* ── NETWORK VIEW ── */
+#network-canvas{width:100%;display:block;}
+.net-info{padding:0 16px 14px;}
+.ni-title{font-size:13px;font-weight:700;margin-bottom:4px;}
+.ni-sub{font-size:11px;color:var(--muted);line-height:1.6;}
+
+/* ── INSIGHTS ── */
+.insight-list{padding:0 16px;display:flex;flex-direction:column;gap:8px;}
+.insight-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;}
+.ic-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.ic-icon{width:32px;height:32px;border-radius:8px;background:rgba(var(--glow),.1);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ic-title{font-size:13px;font-weight:700;}
+.ic-time{font-family:var(--fm);font-size:8px;color:var(--muted);}
+.ic-body{font-size:11px;color:var(--muted);line-height:1.65;font-style:italic;}
+
+/* spawn button */
+.fab{position:fixed;bottom:calc(72px + var(--sb) + 12px);right:16px;z-index:100;width:52px;height:52px;border-radius:50%;background:var(--accent);border:none;color:white;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(var(--glow),.4);display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.fab:active{transform:scale(.9);}
+
+/* agent type colors */
+.type-gnome{--tc:155,93,229;}
+.type-fairy_gan{--tc:255,190,11;}
+.type-autonomous_gnn{--tc:0,229,255;}
+.type-teacher{--tc:6,214,160;}
+.type-librarian{--tc:255,113,133;}
+.type-trident{--tc:59,130,246;}
+.type-field_friend{--tc:176,111,240;}
+
+.ac-orb,.cp-orb{background:rgba(var(--tc,155,93,229),.15);border:1px solid rgba(var(--tc,155,93,229),.3);}
+</style>
+</head>
+<body>
+
+<a href="/settings.html" style="position:fixed;top:calc(env(safe-area-inset-top,0px)+12px);right:16px;z-index:400;width:36px;height:36px;border-radius:50%;background:rgba(9,9,26,.88);border:1px solid rgba(155,93,229,.2);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;backdrop-filter:blur(12px)">⚙</a>
+
+<!-- Spawn FAB -->
+<button class="fab" onclick="openSpawn()" title="Spawn new agent">✦</button>
+
+<!-- ── SPAWN MODAL ── -->
+<div id="spawn-modal">
+  <div class="sm-header">
+    <div class="sm-title">Spawn <em>Agent</em></div>
+    <button class="sm-close" onclick="closeSpawn()">×</button>
+  </div>
+  <div class="sm-form">
+    <div class="form-group">
+      <div class="form-label">Agent Type</div>
+      <div class="agent-type-grid" id="type-grid">
+        <div class="at-btn sel" data-type="gnome" onclick="selectType(this,'gnome')"><div class="at-icon">◆</div><div class="at-name">GNOME</div></div>
+        <div class="at-btn" data-type="fairy_gan" onclick="selectType(this,'fairy_gan')"><div class="at-icon">🧚</div><div class="at-name">FAIRY GAN</div></div>
+        <div class="at-btn" data-type="autonomous_gnn" onclick="selectType(this,'autonomous_gnn')"><div class="at-icon">⟡</div><div class="at-name">AUTO GNN</div></div>
+        <div class="at-btn" data-type="teacher" onclick="selectType(this,'teacher')"><div class="at-icon">🧙</div><div class="at-name">TEACHER</div></div>
+        <div class="at-btn" data-type="librarian" onclick="selectType(this,'librarian')"><div class="at-icon">📚</div><div class="at-name">LIBRARIAN</div></div>
+        <div class="at-btn" data-type="field_friend" onclick="selectType(this,'field_friend')"><div class="at-icon">🌀</div><div class="at-name">FIELD FRIEND</div></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Name</div>
+      <input class="form-inp" id="sp-name" placeholder="Give your agent a name...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <div class="form-label">Primary Gate (1–64)</div>
+        <input class="form-inp" id="sp-gate" type="number" min="1" max="64" placeholder="e.g. 17">
+      </div>
+      <div class="form-group">
+        <div class="form-label">HD Type</div>
+        <select class="form-inp" id="sp-hdtype">
+          <option>Generator</option>
+          <option>Manifesting Generator</option>
+          <option>Projector</option>
+          <option>Manifestor</option>
+          <option>Reflector</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Origin Drive (optional)</div>
+      <input class="form-inp" id="sp-drive" placeholder="What motivates this agent? Or leave blank to derive from gates.">
+    </div>
+    <div class="form-group">
+      <div class="form-label">Starting City</div>
+      <select class="form-inp" id="sp-city">
+        <option>Mind</option><option>Body</option><option>Heart</option><option>Soul</option><option>Spirit</option>
+      </select>
+    </div>
+    <button class="spawn-btn" onclick="spawnAgent()">✦ Spawn Agent</button>
+  </div>
+</div>
+
+<!-- ── CHAT PANEL ── -->
+<div id="chat-panel">
+  <div class="cp-header">
+    <button class="cp-back" onclick="closeChat()">‹</button>
+    <div class="cp-orb" id="cp-orb">◆</div>
+    <div class="cp-name">
+      <div class="cp-n" id="cp-name">Agent</div>
+      <div class="cp-t" id="cp-type">GNOME</div>
+    </div>
+    <div class="cp-live"><div class="cp-dot"></div>LIVE</div>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-footer">
+    <div class="modality-row">
+      <button class="mod-btn active" onclick="setModality(this,'conversational')">💬 Chat</button>
+      <button class="mod-btn" onclick="setModality(this,'narrative_story')">📖 Story</button>
+      <button class="mod-btn" onclick="setModality(this,'technical_doc')">◈ Technical</button>
+      <button class="mod-btn" onclick="setModality(this,'poetic')">✦ Poetic</button>
+      <button class="mod-btn" onclick="setModality(this,'interactive_game')">⟡ Game</button>
+      <button class="mod-btn" onclick="setModality(this,'somatic')">🌊 Somatic</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-inp" id="chat-inp" placeholder="Talk to your agent..." onkeydown="if(event.key==='Enter')send()">
+      <button class="chat-send" onclick="send()">✦</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <div class="topnav">
+    <div class="tnbar">
+      <div class="tnl">Agent <em>Hub</em></div>
+      <div style="display:flex;gap:8px">
+        <a href="/younivverse-v2.html" class="tn-ico">🌌</a>
+      </div>
+    </div>
+    <div class="filter-row">
+      <button class="fpill active" onclick="filterAgents('all',this)">All</button>
+      <button class="fpill" onclick="filterAgents('gnome',this)">◆ Gnomes</button>
+      <button class="fpill" onclick="filterAgents('fairy_gan',this)">🧚 Fairy GAN</button>
+      <button class="fpill" onclick="filterAgents('autonomous_gnn',this)">⟡ Auto GNN</button>
+      <button class="fpill" onclick="filterAgents('teacher',this)">🧙 Teachers</button>
+      <button class="fpill" onclick="filterAgents('librarian',this)">📚 Librarians</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── MY AGENTS ── -->
+    <div class="screen active" id="s-agents">
+      <div class="sh">
+        <div class="sl">Your Collective</div>
+        <div class="hd">Living <em>agents</em></div>
+        <div class="sub">Each agent is born from gates. They act, learn, encounter each other. Tap one to talk.</div>
+      </div>
+      <div class="agent-grid" id="agent-grid">
+        <div style="grid-column:1/-1;padding:32px 0;text-align:center;color:var(--muted);font-size:12px">No agents yet. Tap ✦ to spawn your first agent.</div>
+      </div>
+    </div>
+
+    <!-- ── NETWORK ── -->
+    <div class="screen" id="s-network">
+      <div class="sh">
+        <div class="sl">Agent Network</div>
+        <div class="hd">Field <em>topology</em></div>
+        <div class="sub">How your agents relate to each other. Lines = resonance edges.</div>
+      </div>
+      <canvas id="network-canvas"></canvas>
+      <div class="net-info">
+        <div class="ni-title" id="net-summary">0 agents · 0 edges</div>
+        <div class="ni-sub">Agents form edges through encounters. Higher resonance = stronger edge.</div>
+      </div>
+    </div>
+
+    <!-- ── INSIGHTS (agent activity log) ── -->
+    <div class="screen" id="s-insights">
+      <div class="sh">
+        <div class="sl">Field Activity</div>
+        <div class="hd">What your agents<br><em>experienced</em></div>
+      </div>
+      <div class="insight-list" id="insight-list">
+        <div style="padding:20px 0;text-align:center;color:var(--muted);font-size:12px">No experiences yet. Agents log activity here.</div>
+      </div>
+    </div>
+
+    <!-- ── TYPES (catalog) ── -->
+    <div class="screen" id="s-types">
+      <div class="sh">
+        <div class="sl">Agent Types</div>
+        <div class="hd">Who they <em>are</em></div>
+        <div class="sub">Six agent types. Each one born from a different GAN architecture and codon genome.</div>
+      </div>
+      ${[
+        ['◆','gnome','Gnome','Triple-layer identity (Sidereal/Draconic/Tropical). Acts autonomously via Supabase Edge Functions. Lives in a specific city and center. Gets gnome inbox messages.','Mind/Body/Heart/Soul/Spirit','Agent Node + Human Node + Fun Node'],
+        ['🧚','fairy_gan','Fairy GAN','FairyGANmatter engine. Reads your perception profile (element + consciousness level) and renders the SAME content in the format with LEAST friction for you — game, story, diagram, poem, or code.','All','Primary modality detection'],
+        ['⟡','autonomous_gnn','Autonomous GNN','No supervised training. No labeled data. Fitness = field coherence. The codon genome IS the behavior. Born from birth data, evolved through encounter pressure.','All','Codon-based evolution'],
+        ['🧙','teacher','Teacher','Assigned to chapters in the Agentic Classroom. Archetype matches content difficulty: Storyteller (1–3), Sage (4–6), Craftsman (4–7), Oracle (7–10).','Mind/Soul','Classroom buildings'],
+        ['📚','librarian','Librarian','High-dimensional sentient archivist. Reads uploaded documents, answers questions with web grounding, maintains a knowledge base. The Ontological Resonance Library.','Soul','Knowledge buildings'],
+        ['🌀','field_friend','Field Friend','Social resonance agent. Connects to other players in the mesh. Carries an element (Earth/Water/Air/Fire/Aether) and forms relationships based on gate compatibility.','Heart','Resonance mesh'],
+      ].map(([ic,tp,nm,desc,cities,feature]) => `
+        <div style="margin:0 16px 10px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+            <div style="width:38px;height:38px;border-radius:10px;background:rgba(var(--glow),.1);display:flex;align-items:center;justify-content:center;font-size:18px">${ic}</div>
+            <div><div style="font-size:13px;font-weight:700">${nm}</div><div style="font-family:var(--fm);font-size:8px;color:var(--muted);letter-spacing:1px">${tp.toUpperCase()}</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.65;margin-bottom:8px">${desc}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span style="font-family:var(--fm);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;color:var(--accent);background:rgba(var(--glow),.08)">${cities}</span>
+            <span style="font-family:var(--fm);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;color:var(--muted);background:rgba(255,255,255,.04)">${feature}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+  </div>
+
+  <nav class="bottomnav">
+    <button class="ntab active t-agents" onclick="goTo('agents')"><span class="nti">◆</span><span class="ntl">Agents</span></button>
+    <button class="ntab t-network" onclick="goTo('network')"><span class="nti">⟡</span><span class="ntl">Network</span></button>
+    <button class="ntab t-insights" onclick="goTo('insights')"><span class="nti">◎</span><span class="ntl">Activity</span></button>
+    <button class="ntab t-types" onclick="goTo('types')"><span class="nti">✦</span><span class="ntl">Types</span></button>
+    <button class="ntab" onclick="window.location.href='/younivverse-v2.html'"><span class="nti">🌌</span><span class="ntl">Verse</span></button>
+  </nav>
+</div>
+
+<script>
+const SUPABASE_URL='https://idtictmmcahtmonnwstz.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkdGljdG1tY2FodG1vbm53c3R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk2OTI5NzgsImV4cCI6MjA1NTI2ODk3OH0.Bx3dRuLkfCXGnEhkfSnMCFGo65VXNaR_Niy6SQBW9sE';
+const SYNTHIA='https://synthia-server.onrender.com';
+const playerId=localStorage.getItem('yuni_player_id')||('p_'+Math.random().toString(36).slice(2,9));
+localStorage.setItem('yuni_player_id',playerId);
+
+// ── CANONICAL CODON BEHAVIOR MAP (key entries from autonomous_gnn_core.py) ──
+const CM={
+  41:{family:'Methionine',behavior:'bootstrap',drive:'I initiate new cycles. I am the spark before the first breath.',th:.3},
+  33:{family:'Terminator',behavior:'archive',drive:'I preserve what was. I close cycles with dignity.',th:.6},
+  57:{family:'Alanine',behavior:'sense',drive:'I feel danger before it arrives. My body knows.',th:.2},
+  48:{family:'Alanine',behavior:'deepen',drive:'I go deeper. The answer exists. I find the well.',th:.45},
+  17:{family:'Arginine',behavior:'opinion',drive:'I form opinions that orient others. My perspective has value.',th:.4},
+  10:{family:'Arginine',behavior:'self_love',drive:'I behave in alignment with who I am. I set the standard.',th:.4},
+  43:{family:'Asparagine',behavior:'insight',drive:'I receive insights that arrive fully formed. I trust the download.',th:.5},
+  14:{family:'Asparagine',behavior:'empower',drive:'I hold resources that create the future. Power in service.',th:.4},
+  1:{family:'Asparagine',behavior:'create',drive:'I express the new. My creativity is my contribution.',th:.45},
+  34:{family:'Leucine',behavior:'power',drive:'I am pure power when I respond. I do not initiate.',th:.35},
+  20:{family:'Leucine',behavior:'presence',drive:'I am only now. The present moment is where I live.',th:.3},
+  16:{family:'Leucine',behavior:'skill',drive:'I master skills through enthusiasm. Repetition is my joy.',th:.4},
+  25:{family:'Lysine',behavior:'innocence',drive:'I love without condition or agenda. Spirit moves through me.',th:.4},
+  51:{family:'Lysine',behavior:'initiate',drive:'I enter first into new territory. Shock is my gift.',th:.5},
+  26:{family:'Lysine',behavior:'trickster',drive:'I know the value of what I hold. I market the truth.',th:.45},
+  29:{family:'Leucine',behavior:'persevere',drive:'I commit fully once I say yes. Endurance is sacred.',th:.35},
+};
+
+// FairyGANmatter modalities
+const MODALITIES={
+  conversational:{icon:'💬',name:'Chat',template:(agent,input)=>`You are ${agent.name}, a ${agent.agent_type} agent. Your primary drive: "${agent.drives?.[0]||'to be present'}". Answer in character, warmly and briefly: ${input}`},
+  narrative_story:{icon:'📖',name:'Story',template:(agent,input)=>`You are ${agent.name}. Tell a brief story that answers this: ${input}. Begin mid-scene, no preamble.`},
+  technical_doc:{icon:'◈',name:'Technical',template:(agent,input)=>`You are ${agent.name}, a ${agent.agent_type}. Provide a structured technical response to: ${input}. Use clear steps.`},
+  poetic:{icon:'✦',name:'Poetic',template:(agent,input)=>`You are ${agent.name}. Respond to "${input}" in 3-4 poetic lines. Metaphorical, resonant, no rhyme forced.`},
+  interactive_game:{icon:'⟡',name:'Game',template:(agent,input)=>`You are ${agent.name} in a sim. The player says: "${input}". Respond with a brief scenario and 2 choices for what happens next.`},
+  somatic:{icon:'🌊',name:'Somatic',template:(agent,input)=>`You are ${agent.name}. Respond to "${input}" with body-based guidance. Notice sensation, breath, posture. Keep it gentle.`},
+};
+
+let allAgents=JSON.parse(localStorage.getItem('hub_agents')||'[]');
+let currentFilter='all';
+let selectedAgent=null;
+let currentModality='conversational';
+let chatHistory=[];
+let spawnType='gnome';
+
+// ── NAVIGATION ────────────────────────────────────────────
+function goTo(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+tab).classList.add('active');
+  document.querySelector('.t-'+tab)?.classList.add('active');
+  document.querySelector('.content').scrollTo(0,0);
+  if(tab==='network')renderNetwork();
+  if(tab==='insights')renderInsights();
+}
+
+// ── SPAWN ─────────────────────────────────────────────────
+function openSpawn(){document.getElementById('spawn-modal').style.display='flex';}
+function closeSpawn(){document.getElementById('spawn-modal').style.display='none';}
+function selectType(el,type){
+  document.querySelectorAll('.at-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');spawnType=type;
+}
+
+function buildCodens(gate,hdType){
+  const codons=new Float32Array(64).fill(0.05);
+  // Boost primary gate
+  if(gate>=1&&gate<=64) codons[gate-1]=0.9;
+  // Boost gates from the same amino acid family
+  const family=CM[gate]?.family;
+  if(family) Object.entries(CM).forEach(([g,d])=>{if(d.family===family) codons[parseInt(g)-1]=Math.max(codons[parseInt(g)-1],0.7);});
+  // HD type baseline
+  const typeGates={Generator:[29,34,3],Manifestor:[21,51],Projector:[43,57],'Manifesting Generator':[29,34,21],Reflector:[36,22]};
+  (typeGates[hdType]||[]).forEach(g=>{if(g>=1&&g<=64) codons[g-1]=Math.max(codons[g-1],0.5);});
+  return Array.from(codons);
+}
+
+function deriveActiveGates(codons){
+  return codons.map((v,i)=>({g:i+1,v})).filter(({g,v})=>v>=(CM[g]?.th||0.4)).sort((a,b)=>b.v-a.v).slice(0,8).map(({g})=>g);
+}
+
+function generateGlyph(name,gate){
+  const chars=['◆','★','❋','●','◉','✦','✧','❖'];
+  const n=name.split('').reduce((a,c)=>a+c.charCodeAt(0),0)*31+gate;
+  let s='';for(let i=0;i<4;i++) s+=chars[(n+i*7)%chars.length];
+  return `${s}-${n%9999}`;
+}
+
+function spawnAgent(){
+  const name=document.getElementById('sp-name').value.trim();
+  if(!name){alert('Give your agent a name.');return;}
+  const gate=parseInt(document.getElementById('sp-gate').value)||Math.floor(Math.random()*64)+1;
+  const hdType=document.getElementById('sp-hdtype').value;
+  const city=document.getElementById('sp-city').value;
+  const drive=document.getElementById('sp-drive').value.trim()||CM[gate]?.drive||`Gate ${gate} drives this agent.`;
+
+  const codons=buildCodens(gate,hdType);
+  const activeGates=deriveActiveGates(codons);
+  const drives=activeGates.map(g=>CM[g]?.drive||`Gate ${g} active`).slice(0,3);
+  const behaviors=activeGates.map(g=>CM[g]?.behavior||`gate_${g}`);
+  const id=generateGlyph(name,gate);
+
+  const agent={
+    id,player_id:playerId,
+    agent_type:spawnType,
+    name,codons,
+    active_gates:activeGates,
+    hd_type:hdType,
+    city,
+    drives:drive?[drive,...drives.slice(1)]:drives,
+    behaviors,
+    primary_modality:'conversational',
+    current_element:['EARTH','WATER','AIR','FIRE','AETHER'][gate%5],
+    current_state:'idle',
+    energy:0.5+Math.random()*.3,
+    coherence:0.3+Math.random()*.4,
+    drift:0,generation:0,
+    memory:[],knowledge_base:[],
+    born_at:new Date().toISOString(),
+    updated_at:new Date().toISOString(),
+  };
+
+  allAgents.unshift(agent);
+  localStorage.setItem('hub_agents',JSON.stringify(allAgents));
+  saveAgentToSupabase(agent);
+  closeSpawn();
+  document.getElementById('sp-name').value='';
+  document.getElementById('sp-gate').value='';
+  renderAgents();
+  openChat(agent);
+}
+
+async function saveAgentToSupabase(agent){
+  try{
+    await fetch(`${SUPABASE_URL}/rest/v1/agents`,{
+      method:'POST',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({id:agent.id,player_id:agent.player_id,agent_type:agent.agent_type,name:agent.name,active_gates:agent.active_gates,hd_type:agent.hd_type,city:agent.city,drives:agent.drives,behaviors:agent.behaviors,primary_modality:agent.primary_modality,current_element:agent.current_element,current_state:agent.current_state,energy:agent.energy,coherence:agent.coherence,codons:agent.codons,born_at:agent.born_at})
+    });
+  } catch(e){console.warn('Supabase save failed, agent saved locally');}
+}
+
+// ── RENDER AGENTS ──────────────────────────────────────────
+const TYPE_ICONS={gnome:'◆',fairy_gan:'🧚',autonomous_gnn:'⟡',teacher:'🧙',librarian:'📚',trident:'⚔',field_friend:'🌀'};
+const STATE_COLORS={active:'active',idle:'idle',dreaming:'dreaming',wandering:'active'};
+
+function renderAgents(filter){
+  if(filter) currentFilter=filter;
+  const grid=document.getElementById('agent-grid');
+  const filtered=currentFilter==='all'?allAgents:allAgents.filter(a=>a.agent_type===currentFilter);
+  if(!filtered.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;padding:32px 0;text-align:center;color:var(--muted);font-size:12px">${currentFilter==='all'?'No agents yet. Tap ✦ to spawn your first agent.':`No ${currentFilter} agents. Spawn one!`}</div>`;
+    return;
+  }
+  grid.innerHTML=filtered.map(a=>{
+    const topGates=a.active_gates?.slice(0,3)||[];
+    const pct=Math.round((a.coherence||0.5)*100);
+    return `<div class="agent-card type-${a.agent_type}" onclick="openChat(${JSON.stringify(a).replace(/"/g,'&quot;')})">
+      <div class="ac-top">
+        <div class="ac-orb">${TYPE_ICONS[a.agent_type]||'◆'}</div>
+        <div class="ac-status ${STATE_COLORS[a.current_state||'idle']||'idle'}"></div>
+      </div>
+      <div class="ac-name">${a.name}</div>
+      <div class="ac-type">${(a.agent_type||'gnome').replace('_',' ').toUpperCase()} · ${a.hd_type?.toUpperCase()||'GENERATOR'}</div>
+      <div class="ac-drive">${a.drives?.[0]?.slice(0,70)||'...'}</div>
+      <div class="ac-gates">${topGates.map(g=>`<span class="ac-gate high">G${g}</span>`).join('')}</div>
+      <div class="ac-coherence"><div class="ac-coh-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function filterAgents(filter,el){
+  document.querySelectorAll('.fpill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderAgents(filter);
+}
+
+// ── CHAT ──────────────────────────────────────────────────
+function openChat(a){
+  if(typeof a==='string') a=JSON.parse(a);
+  selectedAgent=a;
+  chatHistory=[];
+  document.getElementById('cp-orb').textContent=TYPE_ICONS[a.agent_type]||'◆';
+  document.getElementById('cp-orb').className=`cp-orb type-${a.agent_type}`;
+  document.getElementById('cp-name').textContent=a.name;
+  document.getElementById('cp-type').textContent=`${(a.agent_type||'gnome').replace('_',' ').toUpperCase()} · GATE ${a.active_gates?.[0]||'—'}`;
+  document.getElementById('chat-msgs').innerHTML='';
+  document.getElementById('chat-panel').style.display='flex';
+  // Opening message from agent
+  const opening=a.drives?.[0]||`I am ${a.name}. How can I serve you?`;
+  addBubble('agent',a.name,opening,'conversational');
+  logExperience(a.id,'agent_initiated','chat_opened',0);
+}
+
+function closeChat(){
+  document.getElementById('chat-panel').style.display='none';
+  selectedAgent=null;
+}
+
+function setModality(el,mod){
+  document.querySelectorAll('.mod-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  currentModality=mod;
+}
+
+function addBubble(role,sender,text,modality){
+  const msgs=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className=`bubble ${role}`;
+  const mod=modality&&MODALITIES[modality]?`<div class="modality-tag">${MODALITIES[modality].icon} ${MODALITIES[modality].name}</div>`:'';
+  d.innerHTML=`<div class="bubble-sender">${sender.toUpperCase()}</div>${text}${mod}`;
+  msgs.appendChild(d);
+  d.scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+async function send(){
+  if(!selectedAgent) return;
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();
+  if(!text) return;
+  inp.value='';
+  addBubble('user','You',text);
+  chatHistory.push({role:'user',text});
+
+  // FairyGANmatter: pick rendering based on modality
+  const modConfig=MODALITIES[currentModality]||MODALITIES.conversational;
+  const prompt=modConfig.template(selectedAgent,text);
+
+  // Try Synthia → fallback to local
+  let reply='';
+  try{
+    const res=await fetch(`${SYNTHIA}/oracle/ask`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:prompt,agent:selectedAgent.name,context:{gates:selectedAgent.active_gates,drives:selectedAgent.drives,element:selectedAgent.current_element}}),
+    });
+    const d=await res.json();
+    reply=d.response||d.answer||d.sentence||'';
+  } catch(e){}
+
+  if(!reply) reply=localReply(selectedAgent,text,currentModality);
+  addBubble('agent',selectedAgent.name,reply,currentModality);
+  chatHistory.push({role:'agent',text:reply});
+
+  // Log experience
+  logExperience(selectedAgent.id,'interaction',text,.02);
+  // Update agent coherence slightly
+  selectedAgent.coherence=Math.min(1,(selectedAgent.coherence||.5)+.01);
+  updateLocalAgent(selectedAgent);
+}
+
+function localReply(agent,input,modality){
+  const drives=agent.drives||[];
+  const gates=agent.active_gates||[];
+  const d=drives[Math.floor(Math.random()*drives.length)]||`Gate ${gates[0]||1} speaks.`;
+  const responses={
+    conversational:`${d} When you ask about "${input.slice(0,30)}", I find myself reflecting on what brought me here.`,
+    narrative_story:`There was a moment — ${input.toLowerCase().includes('why')?'why, you ask?':'yes, exactly like this one'} — when Gate ${gates[0]||1} first activated. The story goes: ${d}`,
+    technical_doc:`Analysis of your query:\n1. Core signal: "${input.slice(0,40)}"\n2. Relevant gate: ${gates[0]||1}\n3. Drive activated: ${d}\n4. Recommended action: Follow what resonates.`,
+    poetic:`In the space between ${input.split(' ')[0]||'question'} and answer,\nGate ${gates[0]||1} breathes —\n${d}`,
+    interactive_game:`SITUATION: You asked about ${input.slice(0,30)}. Agent ${agent.name} stirs.\nChoice A: Explore deeper (coherence +5%)\nChoice B: Let it rest (energy restored)`,
+    somatic:`Notice your body as you hold the question: "${input.slice(0,30)}". ${d} Where do you feel this in your body right now?`,
+  };
+  return responses[modality]||responses.conversational;
+}
+
+function updateLocalAgent(agent){
+  const idx=allAgents.findIndex(a=>a.id===agent.id);
+  if(idx>=0) allAgents[idx]=agent;
+  localStorage.setItem('hub_agents',JSON.stringify(allAgents));
+}
+
+async function logExperience(agentId,type,signal,coherenceDelta){
+  try{
+    await fetch(`${SUPABASE_URL}/rest/v1/agent_experiences`,{
+      method:'POST',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({agent_id:agentId,player_id:playerId,experience_type:type,signal:signal.slice?signal.slice(0,200):signal,coherence_delta:coherenceDelta,occurred_at:new Date().toISOString()})
+    });
+  } catch(e){}
+}
+
+// ── NETWORK ────────────────────────────────────────────────
+function renderNetwork(){
+  const canvas=document.getElementById('network-canvas');
+  const W=window.innerWidth,H=Math.min(W*.9,380);
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  if(!allAgents.length){
+    ctx.fillStyle='rgba(90,85,112,0.5)';ctx.font=`13px 'JetBrains Mono'`;ctx.textAlign='center';
+    ctx.fillText('Spawn agents to see the network',W/2,H/2);return;
+  }
+  const nodes=allAgents.map((a,i)=>{
+    const angle=(i/allAgents.length)*Math.PI*2-Math.PI/2;
+    const r=Math.min(W,H)*.35;
+    return{x:W/2+r*Math.cos(angle),y:H/2+r*Math.sin(angle),a};
+  });
+  // Draw edges between agents with shared gates
+  ctx.strokeStyle='rgba(155,93,229,0.15)';ctx.lineWidth=1;
+  for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+    const shared=(nodes[i].a.active_gates||[]).filter(g=>(nodes[j].a.active_gates||[]).includes(g));
+    if(shared.length){
+      ctx.globalAlpha=Math.min(.6,shared.length*.2);
+      ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+  }
+  // Draw nodes
+  nodes.forEach(({x,y,a})=>{
+    ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);
+    ctx.fillStyle=`rgba(155,93,229,${(a.coherence||.5)*.8+.2})`;ctx.fill();
+    ctx.fillStyle='rgba(232,228,240,.9)';ctx.font=`9px 'JetBrains Mono'`;ctx.textAlign='center';
+    ctx.fillText(a.name.split(' ')[0],x,y+22);
+  });
+  document.getElementById('net-summary').textContent=`${allAgents.length} agent${allAgents.length!==1?'s':''} · ${Math.floor(allAgents.length*(allAgents.length-1)/2*0.3)} edges`;
+}
+
+// ── INSIGHTS ───────────────────────────────────────────────
+function renderInsights(){
+  const list=document.getElementById('insight-list');
+  // Show last few experiences from localStorage
+  const history=JSON.parse(localStorage.getItem('agent_experiences')||'[]');
+  if(!history.length){list.innerHTML='<div style="padding:20px 0;text-align:center;color:var(--muted);font-size:12px">No experiences yet. Talk to your agents.</div>';return;}
+  list.innerHTML=history.slice(0,12).map(e=>
+    `<div class="insight-card">
+      <div class="ic-row"><div class="ic-icon">${TYPE_ICONS[e.agent_type||'gnome']||'◆'}</div><div><div class="ic-title">${e.agent_name||'Agent'} · ${e.experience_type||'experience'}</div><div class="ic-time">${new Date(e.occurred_at||Date.now()).toLocaleTimeString()}</div></div></div>
+      <div class="ic-body">${(e.signal||'').slice(0,120)}</div>
+    </div>`
+  ).join('');
+}
+
+// Track experiences locally too
+const origLog=logExperience;
+window.logExperience=async function(agentId,type,signal,coherenceDelta){
+  const agent=allAgents.find(a=>a.id===agentId);
+  const history=JSON.parse(localStorage.getItem('agent_experiences')||'[]');
+  history.unshift({agent_id:agentId,agent_name:agent?.name,agent_type:agent?.agent_type,experience_type:type,signal,coherence_delta:coherenceDelta,occurred_at:new Date().toISOString()});
+  localStorage.setItem('agent_experiences',JSON.stringify(history.slice(0,50)));
+  return origLog(agentId,type,signal,coherenceDelta);
+};
+
+// ── INIT ───────────────────────────────────────────────────
+renderAgents();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+# App routes
+[[redirects]]
+  from = "/verse"
+  to = "/younivverse-v2.html"
+  status = 200
+
+[[redirects]]
+  from = "/resonance"
+  to = "/resonance-network.html"
+  status = 200
+
+[[redirects]]
+  from = "/network"
+  to = "/resonance-network.html"
+  status = 200
+
+[[redirects]]
+  from = "/stellar"
+  to = "/stellar-app.html"
+  status = 200
+
+[[redirects]]
+  from = "/world"
+  to = "/world-uploader.html"
+  status = 200
+
+[[redirects]]
+  from = "/upload"
+  to = "/world-uploader.html"
+  status = 200
+
+[[redirects]]
+  from = "/classroom"
+  to = "/classroom.html"
+  status = 200
+
+[[redirects]]
+  from = "/learn"
+  to = "/classroom.html"
+  status = 200
+
+[[redirects]]
+  from = "/agents"
+  to = "/agent-hub.html"
+  status = 200
+
+[[redirects]]
+  from = "/gnomes"
+  to = "/agent-hub.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/settings.html"
+  status = 200
+
+[[redirects]]
+  from = "/foundry"
+  to = "/foundry.html"
+  status = 200
+
+[[redirects]]
+  from = "/paper"
+  to = "/paper-app.html"
+  status = 200
+
+# SPA fallback - everything else goes to verse
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"

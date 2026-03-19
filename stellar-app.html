@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- THEME SYSTEM — injected at startup before any render -->
+<script>
+(function(){
+  const T={default:{v:{'--void':'#04040c','--surface':'#09091a','--surface2':'#0e0e22','--accent':'#9b5de5','--accent2':'#b06ff0','--accent3':'#00e5ff','--border':'rgba(155,93,229,0.1)','--border2':'rgba(155,93,229,0.22)','--text':'#e8e4f0','--muted':'#5a5570','--dim':'#2a2840','--glow':'155,93,229'}},
+  venom:{v:{'--void':'#050005','--surface':'#0f0208','--surface2':'#18030d','--accent':'#dc143c','--accent2':'#ff1a4a','--accent3':'#ff4444','--border':'rgba(220,20,60,0.12)','--border2':'rgba(220,20,60,0.28)','--text':'#f0e4e6','--muted':'#6b4048','--dim':'#3a1520','--glow':'220,20,60'}},
+  echo:{v:{'--void':'#020f0c','--surface':'#051a14','--surface2':'#09251c','--accent':'#14b8a6','--accent2':'#2dd4c0','--accent3':'#6ee7df','--border':'rgba(20,184,166,0.12)','--border2':'rgba(20,184,166,0.28)','--text':'#e4f0ee','--muted':'#3d6b63','--dim':'#193d36','--glow':'20,184,166'}},
+  prime:{v:{'--void':'#020810','--surface':'#04101e','--surface2':'#07182b','--accent':'#3b82f6','--accent2':'#60a5fa','--accent3':'#00e5ff','--border':'rgba(59,130,246,0.12)','--border2':'rgba(59,130,246,0.28)','--text':'#e4ecf0','--muted':'#3d5a70','--dim':'#172638','--glow':'59,130,246'}},
+  softcore:{v:{'--void':'#100408','--surface':'#1a080e','--surface2':'#250d14','--accent':'#fb7185','--accent2':'#f9a8d4','--accent3':'#fdba74','--border':'rgba(251,113,133,0.12)','--border2':'rgba(251,113,133,0.28)','--text':'#f0e8ea','--muted':'#7a4a52','--dim':'#3d1a22','--glow':'251,113,133'}}};
+  const n=localStorage.getItem('yuni_theme')||'default';
+  const t=T[n]||T.default;
+  const r=document.documentElement;
+  Object.entries(t.v).forEach(([k,v])=>r.style.setProperty(k,v));
+  r.style.setProperty('--violet',t.v['--accent']);
+  r.style.setProperty('--vbright',t.v['--accent2']);
+  r.style.setProperty('--cyan',t.v['--accent3']);
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04040c">
+<title>Stellar Proximology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #04040c;
+  --surface: #09091a;
+  --surface2: #0e0e22;
+  --border: rgba(155,93,229,0.08);
+  --border2: rgba(155,93,229,0.2);
+  --text: #e8e4f0;
+  --muted: #5a5570;
+  --dim: #2a2840;
+  --violet: #9b5de5;
+  --vbright: #b06ff0;
+  --cyan: #00e5ff;
+  --amber: #ffbe0b;
+  --rose: #ff006e;
+  --green: #06d6a0;
+  --font-d: 'Instrument Serif', serif;
+  --font-u: 'Syne', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+  --bottom-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--void);color:var(--text);font-family:var(--font-u);overscroll-behavior:none;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.6;}
+
+/* ── SHELL ── */
+.app{display:flex;flex-direction:column;height:100%;height:100dvh;}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;}
+.screen{display:none;min-height:100%;padding-bottom:calc(var(--bottom-h) + var(--safe-b) + 24px);}
+.screen.active{display:block;}
+
+/* ── TOP NAV ── */
+.top-nav{height:58px;padding:0 20px;padding-top:env(safe-area-inset-top,0px);background:rgba(4,4,12,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:100;}
+.nav-back{font-family:var(--font-m);font-size:10px;letter-spacing:1px;color:var(--muted);text-decoration:none;}
+.nav-back:active{color:var(--text);}
+.nav-title{font-family:var(--font-d);font-size:16px;color:var(--text);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;}
+.nav-title span{color:var(--violet);font-style:italic;}
+.nav-right{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--violet);display:flex;align-items:center;gap:6px;}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{height:calc(var(--bottom-h) + var(--safe-b));padding-bottom:var(--safe-b);background:rgba(4,4,12,0.98);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;flex-shrink:0;z-index:100;}
+.nav-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:var(--font-u);transition:all 0.2s;position:relative;}
+.nav-tab:active{transform:scale(0.9);}
+.nav-tab.active{color:var(--text);}
+.nav-tab.active .ti{transform:scale(1.1);}
+.nav-tab.active::after{content:'';position:absolute;bottom:calc(var(--safe-b) + 3px);width:4px;height:4px;border-radius:50%;background:var(--violet);}
+.ti{font-size:20px;transition:transform 0.2s;}
+.tl{font-size:8px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* ── SHARED ── */
+.sh{padding:24px 20px 16px;}
+.sl{font-family:var(--font-m);font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.sh2{font-family:var(--font-d);font-size:28px;letter-spacing:-1px;line-height:1.0;}
+.sh2 em{font-style:italic;color:var(--violet);}
+.ss{font-size:12px;color:var(--muted);line-height:1.65;margin-top:6px;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin:0 20px 10px;}
+.card-t{font-size:12px;font-weight:700;margin-bottom:5px;}
+.card-d{font-size:11px;color:var(--muted);line-height:1.65;}
+
+.inp{background:rgba(155,93,229,0.04);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-size:13px;font-family:var(--font-u);outline:none;transition:all 0.2s;width:100%;}
+.inp:focus{border-color:var(--border2);background:rgba(155,93,229,0.07);}
+.inp::placeholder{color:var(--muted);}
+.inp-label{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:5px;}
+.ig{padding:0 20px;margin-bottom:10px;}
+.irow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+.btn{padding:11px 20px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:0.5px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--font-u);transition:all 0.2s;}
+.btn:active{transform:scale(0.96);}
+.btn.prim{background:var(--violet);color:white;border-color:transparent;}
+.btn.prim:active{background:var(--vbright);}
+.btn.cyan{background:rgba(0,229,255,0.1);color:var(--cyan);border-color:rgba(0,229,255,0.15);}
+.btn.amber{background:rgba(255,190,11,0.1);color:var(--amber);border-color:rgba(255,190,11,0.15);}
+.btn.green{background:rgba(6,214,160,0.1);color:var(--green);border-color:rgba(6,214,160,0.15);}
+.brow{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px;margin-bottom:16px;}
+
+.divider{height:1px;background:var(--border);margin:16px 20px;}
+.tag{font-family:var(--font-m);font-size:8px;letter-spacing:1.5px;padding:3px 8px;border-radius:3px;display:inline-block;font-weight:600;}
+
+/* ════════════════════════════
+   CHART SCREEN
+════════════════════════════ */
+.chart-hero{padding:28px 20px 20px;position:relative;overflow:hidden;}
+.chart-hero::before{content:'';position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(155,93,229,0.1),transparent 70%);top:-80px;right:-60px;pointer-events:none;}
+
+.star-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:16px;}
+.star-row::-webkit-scrollbar{display:none;}
+.star-chip{flex-shrink:0;width:5px;height:5px;border-radius:50%;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+
+.chart-form{padding:0 20px;}
+
+/* Trinity field cards */
+.trinity-cards{padding:0 20px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.tc{border-radius:16px;padding:20px;border:1px solid;position:relative;overflow:hidden;}
+.tc.mind{background:rgba(0,229,255,0.04);border-color:rgba(0,229,255,0.15);}
+.tc.heart{background:rgba(255,0,110,0.04);border-color:rgba(255,0,110,0.15);}
+.tc.body{background:rgba(6,214,160,0.04);border-color:rgba(6,214,160,0.15);}
+.tc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.tc-name{font-family:var(--font-d);font-size:22px;letter-spacing:-0.5px;}
+.tc.mind .tc-name{color:var(--cyan);}
+.tc.heart .tc-name{color:var(--rose);}
+.tc.body .tc-name{color:var(--green);}
+.tc-framework{font-family:var(--font-m);font-size:8px;letter-spacing:2px;color:var(--muted);}
+.tc-address{font-family:var(--font-m);font-size:10px;color:var(--dim);margin-bottom:10px;word-break:break-all;}
+.tc-sentence{font-size:12px;color:var(--muted);line-height:1.7;font-style:italic;}
+.tc-sentence.loaded{color:var(--text);}
+.tc-props{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.tc-prop{font-family:var(--font-m);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;}
+.tc.mind .tc-prop{color:var(--cyan);background:rgba(0,229,255,0.07);}
+.tc.heart .tc-prop{color:var(--rose);background:rgba(255,0,110,0.07);}
+.tc.body .tc-prop{color:var(--green);background:rgba(6,214,160,0.07);}
+
+/* ════════════════════════════
+   SENTENCE STREAM SCREEN
+════════════════════════════ */
+.stream-controls{padding:0 20px 16px;display:flex;flex-direction:column;gap:10px;}
+.control-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sel{background:rgba(155,93,229,0.04);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:12px;font-family:var(--font-u);outline:none;width:100%;}
+
+.sentence-feed{padding:0 20px;display:flex;flex-direction:column;gap:10px;}
+.sentence-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;transition:all 0.3s;}
+.sentence-card.new{border-color:var(--border2);background:rgba(155,93,229,0.04);}
+.sc-gate{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--violet);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.sc-text{font-size:13px;line-height:1.8;color:var(--text);margin-bottom:12px;}
+.sc-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.sc-tag{font-family:var(--font-m);font-size:8px;letter-spacing:1px;padding:3px 7px;border-radius:3px;}
+.sc-physics{color:var(--cyan);background:rgba(0,229,255,0.07);}
+.sc-matter{color:var(--amber);background:rgba(255,190,11,0.07);}
+.sc-center{color:var(--violet);background:rgba(155,93,229,0.07);}
+
+/* ════════════════════════════
+   LAB SCREEN
+════════════════════════════ */
+.lab-banner{margin:0 20px 16px;background:linear-gradient(135deg,rgba(155,93,229,0.08),rgba(0,229,255,0.04));border:1px solid var(--border2);border-radius:16px;padding:20px;}
+.lab-title{font-family:var(--font-d);font-size:22px;letter-spacing:-0.5px;margin-bottom:6px;}
+.lab-title em{font-style:italic;color:var(--violet);}
+.lab-sub{font-size:11px;color:var(--muted);line-height:1.6;}
+
+.exp-list{padding:0 20px;display:flex;flex-direction:column;gap:8px;}
+.exp-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s;}
+.exp-item:active{background:var(--surface2);}
+.exp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.exp-name{font-size:13px;font-weight:700;}
+.exp-status{font-family:var(--font-m);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;}
+.exp-status.running{color:var(--green);background:rgba(6,214,160,0.1);}
+.exp-status.pending{color:var(--amber);background:rgba(255,190,11,0.1);}
+.exp-status.draft{color:var(--dim);background:rgba(255,255,255,0.04);}
+.exp-desc{font-size:11px;color:var(--muted);line-height:1.55;}
+.exp-field{margin-top:8px;font-family:var(--font-m);font-size:8px;letter-spacing:1px;}
+
+/* new experiment form */
+.new-exp-form{margin:0 20px 16px;background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:18px;display:none;}
+.new-exp-form.open{display:block;}
+textarea.inp{min-height:72px;resize:vertical;font-family:var(--font-m);font-size:11px;}
+
+/* ════════════════════════════
+   VAULT SCREEN
+════════════════════════════ */
+.vault-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px;margin-bottom:16px;}
+.vs-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.vs-val{font-family:var(--font-d);font-size:24px;letter-spacing:-1px;}
+.vs-key{font-family:var(--font-m);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+
+.memory-list{padding:0 20px;display:flex;flex-direction:column;gap:8px;}
+.mem-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;}
+.mem-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.mem-gate{font-family:var(--font-m);font-size:10px;color:var(--violet);font-weight:700;}
+.mem-field{font-family:var(--font-m);font-size:8px;letter-spacing:1px;padding:2px 7px;border-radius:3px;}
+.mem-time{font-family:var(--font-m);font-size:8px;color:var(--dim);margin-left:auto;}
+.mem-text{font-size:11px;color:var(--muted);line-height:1.6;}
+.mem-coherence{margin-top:8px;font-family:var(--font-m);font-size:9px;color:var(--green);}
+
+/* ════════════════════════════
+   ORACLE SCREEN
+════════════════════════════ */
+.oracle-visual{margin:0 20px 20px;height:140px;background:linear-gradient(135deg,rgba(155,93,229,0.08),rgba(0,229,255,0.04));border:1px solid var(--border2);border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.oracle-ring{position:absolute;border-radius:50%;border:1px solid rgba(155,93,229,0.2);animation:spin linear infinite;}
+.oracle-ring:nth-child(1){width:120px;height:120px;animation-duration:20s;}
+.oracle-ring:nth-child(2){width:80px;height:80px;animation-duration:12s;animation-direction:reverse;border-color:rgba(0,229,255,0.15);}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.oracle-core{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,rgba(155,93,229,0.6),rgba(0,229,255,0.3));box-shadow:0 0 30px rgba(155,93,229,0.4);position:relative;z-index:1;animation:core-p 3s infinite;}
+@keyframes core-p{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+.oracle-chat{padding:0 20px;display:flex;flex-direction:column;gap:10px;min-height:200px;}
+.ob{padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.7;max-width:88%;}
+.ob.u{background:rgba(155,93,229,0.1);border:1px solid rgba(155,93,229,0.2);align-self:flex-end;}
+.ob.s{background:var(--surface);border:1px solid var(--border);align-self:flex-start;}
+.ob-sender{font-family:var(--font-m);font-size:8px;letter-spacing:2px;margin-bottom:5px;}
+.ob.u .ob-sender{color:var(--violet);}
+.ob.s .ob-sender{color:var(--cyan);}
+
+.oracle-input-row{padding:10px 20px;display:flex;gap:8px;position:sticky;bottom:calc(var(--bottom-h) + var(--safe-b));background:var(--void);border-top:1px solid var(--border);}
+.oracle-inp{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:12px;font-family:var(--font-u);outline:none;}
+.oracle-inp:focus{border-color:var(--border2);}
+.oracle-send{padding:10px 16px;background:var(--violet);color:white;border:none;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0;}
+.oracle-send:active{background:var(--vbright);}
+
+/* ── LOADING STATE ── */
+.loading-overlay{position:fixed;inset:0;background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;gap:16px;}
+.loading-ring{width:60px;height:60px;border-radius:50%;border:2px solid var(--border2);border-top-color:var(--violet);animation:spin 1s linear infinite;}
+.loading-text{font-family:var(--font-m);font-size:10px;letter-spacing:3px;color:var(--violet);}
+.loading-sub{font-family:var(--font-m);font-size:9px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP NAV -->
+  <div class="top-nav">
+    <a href="/paper-app.html" class="nav-back">← Grove</a>
+    <div class="nav-title">Stellar <span>Proximology</span></div>
+    <div class="nav-right"><span class="live-dot"></span>LIVE</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+
+    <!-- ── CHART ── -->
+    <div class="screen active" id="screen-chart">
+      <div class="chart-hero">
+        <div class="sl">Trinity Chart</div>
+        <div class="sh2">Your birth data<br>is a <em>dataset</em></div>
+        <div class="ss">Enter your birth data. Your Trinity Chart generates immediately.</div>
+      </div>
+
+      <!-- Birth data form -->
+      <div class="chart-form" id="birth-form">
+        <div class="irow ig">
+          <div>
+            <div class="inp-label">Birth Date</div>
+            <input class="inp" type="date" id="b-date">
+          </div>
+          <div>
+            <div class="inp-label">Birth Time</div>
+            <input class="inp" type="time" id="b-time">
+          </div>
+        </div>
+        <div class="ig">
+          <div class="inp-label">Birth Location</div>
+          <input class="inp" type="text" id="b-location" placeholder="City, Country">
+        </div>
+        <div class="brow">
+          <button class="btn prim" onclick="generateChart()" id="gen-btn">✦ Generate Chart</button>
+          <button class="btn cyan" onclick="loadDemo()">Try Demo</button>
+        </div>
+      </div>
+
+      <!-- Trinity field cards — shown after generation -->
+      <div class="trinity-cards" id="trinity-cards" style="display:none;">
+
+        <div class="tc mind">
+          <div class="tc-header">
+            <div class="tc-name">Mind</div>
+            <span class="tag" style="color:var(--cyan);background:rgba(0,229,255,0.07);">SIDEREAL · EM</span>
+          </div>
+          <div class="tc-framework">ELECTROMAGNETIC · DESIGN CRYSTAL</div>
+          <div class="tc-address" id="mind-address">—</div>
+          <div class="tc-sentence" id="mind-sentence">Calculating field...</div>
+          <div class="tc-props" id="mind-props"></div>
+        </div>
+
+        <div class="tc heart">
+          <div class="tc-header">
+            <div class="tc-name">Heart</div>
+            <span class="tag" style="color:var(--rose);background:rgba(255,0,110,0.07);">DRACONIC · PLASMA</span>
+          </div>
+          <div class="tc-framework">PLASMA · MAGNETIC MONOPOLE</div>
+          <div class="tc-address" id="heart-address">—</div>
+          <div class="tc-sentence" id="heart-sentence">Calculating field...</div>
+          <div class="tc-props" id="heart-props"></div>
+        </div>
+
+        <div class="tc body">
+          <div class="tc-header">
+            <div class="tc-name">Body</div>
+            <span class="tag" style="color:var(--green);background:rgba(6,214,160,0.07);">TROPICAL · GRAVITY</span>
+          </div>
+          <div class="tc-framework">GRAVITATIONAL · PERSONALITY CRYSTAL</div>
+          <div class="tc-address" id="body-address">—</div>
+          <div class="tc-sentence" id="body-sentence">Calculating field...</div>
+          <div class="tc-props" id="body-props"></div>
+        </div>
+
+      </div>
+
+      <!-- Stellar address -->
+      <div class="card" id="stellar-address-card" style="display:none;">
+        <div class="card-t" style="color:var(--violet);">✦ Stellar Address</div>
+        <div class="card-d" id="stellar-address" style="font-family:var(--font-m);font-size:10px;word-break:break-all;color:var(--text);"></div>
+      </div>
+    </div>
+
+    <!-- ── STREAM ── -->
+    <div class="screen" id="screen-stream">
+      <div class="sh">
+        <div class="sl">Live Sentence Stream</div>
+        <div class="sh2">Your field,<br><em>speaking</em></div>
+        <div class="ss">Resonance sentences generated from your gate configuration in real time.</div>
+      </div>
+
+      <div class="stream-controls">
+        <div class="control-row">
+          <div>
+            <div class="inp-label" style="padding:0;margin-bottom:5px;">Intensity</div>
+            <select class="sel" id="intensity-sel">
+              <option value="gentle">Gentle</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="intense">Intense</option>
+            </select>
+          </div>
+          <div>
+            <div class="inp-label" style="padding:0;margin-bottom:5px;">Physics Lens</div>
+            <select class="sel" id="physics-sel">
+              <option value="classical" selected>Classical</option>
+              <option value="quantum">Quantum</option>
+              <option value="thermal">Thermal</option>
+              <option value="plasma">Plasma</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn prim" onclick="generateStream()" style="flex:1;">⟳ Generate Stream</button>
+          <button class="btn cyan" onclick="autoStream()" id="auto-btn">Auto</button>
+        </div>
+      </div>
+
+      <div class="sentence-feed" id="sentence-feed">
+        <div class="card">
+          <div class="card-d" style="text-align:center;padding:20px 0;">Generate your chart first, then stream your field sentences here.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LAB ── -->
+    <div class="screen" id="screen-lab">
+      <div class="sh">
+        <div class="sl">Trinity Lab</div>
+        <div class="sh2">Your <em>science lab</em></div>
+        <div class="ss">Run experiments on your own field data. You customize everything.</div>
+      </div>
+
+      <div class="lab-banner">
+        <div class="lab-title">The <em>lab</em> is yours</div>
+        <div class="lab-sub">Design experiments, track hypotheses, observe patterns across your field states. Foundry auto-suggests what to test next based on your data.</div>
+      </div>
+
+      <div class="brow">
+        <button class="btn prim" onclick="toggleNewExp()">+ New Experiment</button>
+        <button class="btn amber" onclick="runAll()">▶ Run All</button>
+        <button class="btn cyan" onclick="analyzeAndSuggest()">⟳ Analyze</button>
+      </div>
+
+      <!-- New experiment form -->
+      <div class="new-exp-form" id="new-exp-form">
+        <div class="inp-label" style="padding:0;margin-bottom:5px;">Experiment Name</div>
+        <input class="inp" type="text" id="exp-name" placeholder="e.g. Gate 57 coherence vs planetary transit" style="margin-bottom:10px;">
+        <div class="inp-label" style="padding:0;margin-bottom:5px;">Hypothesis</div>
+        <textarea class="inp" id="exp-hypothesis" placeholder="What do you expect to observe?"></textarea>
+        <div class="inp-label" style="padding:0;margin-bottom:5px;margin-top:10px;">Field</div>
+        <select class="sel" id="exp-field" style="margin-bottom:12px;">
+          <option value="mind">Mind</option>
+          <option value="heart">Heart</option>
+          <option value="body">Body</option>
+          <option value="all">All Fields</option>
+        </select>
+        <div style="display:flex;gap:8px;">
+          <button class="btn prim" onclick="saveExperiment()" style="flex:1;">Save Experiment</button>
+          <button class="btn" onclick="toggleNewExp()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="exp-list" id="exp-list">
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-name">Gate 57 vs Sidereal transit</div>
+            <span class="exp-status running">RUNNING</span>
+          </div>
+          <div class="exp-desc">Testing coherence scores when Gate 57 aligns with current Sidereal positions</div>
+          <div class="exp-field" style="color:var(--cyan);">MIND FIELD</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-name">Plasma lens intensity calibration</div>
+            <span class="exp-status pending">PENDING</span>
+          </div>
+          <div class="exp-desc">A/B test: plasma vs quantum physics lens on Heart gate sentences</div>
+          <div class="exp-field" style="color:var(--rose);">HEART FIELD</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-name">Body gate seasonal pattern</div>
+            <span class="exp-status draft">DRAFT</span>
+          </div>
+          <div class="exp-desc">Observing Body field coherence across seasonal Tropical positions</div>
+          <div class="exp-field" style="color:var(--green);">BODY FIELD</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VAULT ── -->
+    <div class="screen" id="screen-vault">
+      <div class="sh">
+        <div class="sl">Resonance Memory Vault</div>
+        <div class="sh2">Every pattern,<br><em>remembered</em></div>
+        <div class="ss">Time-series field states. Your consciousness data over time.</div>
+      </div>
+
+      <div class="vault-stats">
+        <div class="vs-box"><div class="vs-val" style="color:var(--violet)" id="v-entries">0</div><div class="vs-key">Entries</div></div>
+        <div class="vs-box"><div class="vs-val" style="color:var(--cyan)" id="v-patterns">0</div><div class="vs-key">Patterns</div></div>
+        <div class="vs-box"><div class="vs-val" style="color:var(--green)" id="v-coherence">—</div><div class="vs-key">Avg Coherence</div></div>
+      </div>
+
+      <div class="brow">
+        <button class="btn prim" onclick="addVaultEntry()">+ Log State</button>
+        <button class="btn cyan" onclick="analyzePatterns()">⟳ Analyze</button>
+        <button class="btn" onclick="exportVault()">Export</button>
+      </div>
+
+      <div class="memory-list" id="memory-list">
+        <div class="card">
+          <div class="card-d" style="text-align:center;padding:20px 0;color:var(--muted);">Your field states will appear here as you use the system.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ORACLE ── -->
+    <div class="screen" id="screen-oracle">
+      <div class="sh">
+        <div class="sl">Oracle</div>
+        <div class="sh2">Ask the <em>field</em></div>
+        <div class="ss">I Ching wired to your current gate configuration. Not random — resonant.</div>
+      </div>
+
+      <div class="oracle-visual">
+        <div class="oracle-ring"></div>
+        <div class="oracle-ring"></div>
+        <div class="oracle-core"></div>
+      </div>
+
+      <div class="oracle-chat" id="oracle-chat">
+        <div class="ob s">
+          <div class="ob-sender">ORACLE // STELLAR</div>
+          Your field is listening. Ask what you need to know. I read through your gates, not past them.
+        </div>
+      </div>
+
+      <div class="oracle-input-row">
+        <input class="oracle-inp" id="oracle-input" type="text" placeholder="Ask the field..." onkeydown="if(event.key==='Enter')sendOracle()">
+        <button class="oracle-send" onclick="sendOracle()">✦</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active t-chart" onclick="goTo('chart')">
+      <span class="ti">◈</span>
+      <span class="tl">Chart</span>
+    </button>
+    <button class="nav-tab t-stream" onclick="goTo('stream')">
+      <span class="ti">⟡</span>
+      <span class="tl">Stream</span>
+    </button>
+    <button class="nav-tab t-lab" onclick="goTo('lab')">
+      <span class="ti">🧪</span>
+      <span class="tl">Lab</span>
+    </button>
+    <button class="nav-tab t-vault" onclick="goTo('vault')">
+      <span class="ti">🗄</span>
+      <span class="tl">Vault</span>
+    </button>
+    <button class="nav-tab t-oracle" onclick="goTo('oracle')">
+      <span class="ti">🔮</span>
+      <span class="tl">Oracle</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<script>
+// ════════════════════════════════════════
+// RESONANCE ENGINE — ported from ZipVault
+// ════════════════════════════════════════
+
+const RESONANCE_TEMPLATES = {
+  gentle: [
+    {
+      pattern: "Your gentle nature resonates with {name}, like {physics}. The gift of {gift} flows softly, transforming {shadow} into harmonious {stateOfMatter}.",
+      physicsMetaphors: ["gentle waves propagating through calm waters","soft photons dancing in morning light","peaceful oscillations in crystalline structures","tender thermal gradients creating flow"],
+      stateOfMatter: ["liquid flow","gaseous expansion","crystalline formation","plasma coherence"]
+    },
+    {
+      pattern: "In this moment, you embody the essence of {name}, moving with the grace of {physics}. {gift} emerges naturally as {shadow} dissolves into {stateOfMatter}.",
+      physicsMetaphors: ["particles finding their lowest energy state","magnetic fields aligning in gentle harmony","thermal equilibrium spreading through space","quantum states settling into coherence"],
+      stateOfMatter: ["fluid dynamics","vapor formation","solid grounding","energetic plasma"]
+    }
+  ],
+  balanced: [
+    {
+      pattern: "Your current state resonates with {name}, like {physics}. The gift of {gift} emerges as you balance {shadow}, transforming into {stateOfMatter}.",
+      physicsMetaphors: ["particles finding their optimal path through a complex field","electromagnetic waves propagating through structured space","thermal dynamics creating perfect equilibrium","quantum coherence manifesting through interference patterns"],
+      stateOfMatter: ["liquid → gas transition","crystalline → fluid dynamics","plasma coherence","solid foundation"]
+    },
+    {
+      pattern: "The archetypal pattern of {name} flows through you like {physics}. {gift} crystallizes as {shadow} transforms through {stateOfMatter}.",
+      physicsMetaphors: ["energy cascading through harmonic resonance","matter organizing into complex structures","forces balancing in dynamic equilibrium","information encoding through quantum entanglement"],
+      stateOfMatter: ["phase transition","molecular organization","energetic coherence","structural integrity"]
+    }
+  ],
+  intense: [
+    {
+      pattern: "You are powerfully aligned with {name}, manifesting like {physics}. {gift} blazes forth as {shadow} is alchemically transformed through {stateOfMatter}.",
+      physicsMetaphors: ["nuclear fusion generating stellar fire","lightning channeling electromagnetic potential","gravitational waves rippling through spacetime","quantum tunneling breaking through barriers"],
+      stateOfMatter: ["plasma ignition","supercritical transition","crystalline breakthrough","energetic vortex"]
+    },
+    {
+      pattern: "The cosmic force of {name} surges through your being like {physics}. {shadow} is transmuted by the fierce alchemy of {gift} through {stateOfMatter}.",
+      physicsMetaphors: ["supernovae transforming matter into light","black holes warping the fabric of reality","particle accelerators creating new forms of matter","fusion reactions birthing heavier elements"],
+      stateOfMatter: ["plasma transformation","quantum phase transition","molecular restructuring","energetic metamorphosis"]
+    }
+  ]
+};
+
+const PHYSICS_MODIFIERS = {
+  quantum: m => m.replace(/particles?/g,'quantum particles').replace(/waves?/g,'probability waves'),
+  classical: m => m,
+  thermal: m => m.replace(/particles?/g,'thermal particles').replace(/energy/g,'thermal energy'),
+  plasma: m => m.replace(/particles?/g,'plasma particles').replace(/matter/g,'ionized matter')
+};
+
+// Gate data — core subset (full 1920-row CSV loads from server in production)
+const GATE_DATA = {
+  1:{name:"Self-Expression",gift:"Creativity",shadow:"Entropy",center:"G Center",siddhi:"Beauty"},
+  2:{name:"Orientation",gift:"Receptivity",shadow:"Dislocation",center:"G Center",siddhi:"Unity"},
+  3:{name:"Innovation",gift:"Innovation",shadow:"Chaos",center:"Sacral",siddhi:"Innocence"},
+  4:{name:"Formulization",gift:"Understanding",shadow:"Intolerance",center:"Ajna",siddhi:"Forgiveness"},
+  5:{name:"Fixed Patterns",gift:"Patience",shadow:"Impatience",center:"Sacral",siddhi:"Timelessness"},
+  6:{name:"Conflict",gift:"Diplomacy",shadow:"Conflict",center:"Solar Plexus",siddhi:"Peace"},
+  7:{name:"The Role of Self",gift:"Guidance",shadow:"Division",center:"G Center",siddhi:"Virtue"},
+  8:{name:"Contribution",gift:"Style",shadow:"Mediocrity",center:"Throat",siddhi:"Exquisiteness"},
+  9:{name:"Focus",gift:"Determination",shadow:"Inertia",center:"Sacral",siddhi:"Invincibility"},
+  10:{name:"Behaviour of Self",gift:"Naturalness",shadow:"Self-Obsession",center:"G Center",siddhi:"Being"},
+  11:{name:"Ideas",gift:"Idealism",shadow:"Obscurity",center:"Ajna",siddhi:"Light"},
+  12:{name:"Caution",gift:"Discrimination",shadow:"Vanity",center:"Throat",siddhi:"Purity"},
+  13:{name:"The Fellowship",gift:"Discernment",shadow:"Discord",center:"G Center",siddhi:"Empathy"},
+  14:{name:"Power Skills",gift:"Competence",shadow:"Incompetence",center:"Sacral",siddhi:"Bounteousness"},
+  15:{name:"Extremes",gift:"Magnetism",shadow:"Dullness",center:"G Center",siddhi:"Florescence"},
+  16:{name:"Skills",gift:"Versatility",shadow:"Inconsistency",center:"Throat",siddhi:"Mastery"},
+  17:{name:"Following",gift:"Far-sightedness",shadow:"Opinion",center:"Ajna",siddhi:"Omniscience"},
+  18:{name:"Correction",gift:"Integrity",shadow:"Judgment",center:"Spleen",siddhi:"Perfection"},
+  19:{name:"Wanting",gift:"Sensitivity",shadow:"Co-dependence",center:"Root",siddhi:"Sacrifice"},
+  20:{name:"The Now",gift:"Self-Assurance",shadow:"Superficiality",center:"Throat",siddhi:"Presence"},
+  21:{name:"The Hunter",gift:"Authority",shadow:"Control",center:"Heart",siddhi:"Valour"},
+  22:{name:"Openness",gift:"Graciousness",shadow:"Dishonour",center:"Solar Plexus",siddhi:"Grace"},
+  23:{name:"Assimilation",gift:"Simplicity",shadow:"Complexity",center:"Throat",siddhi:"Quintessence"},
+  24:{name:"Rationalization",gift:"Invention",shadow:"Addiction",center:"Ajna",siddhi:"Silence"},
+  25:{name:"Innocence",gift:"Acceptance",shadow:"Constriction",center:"G Center",siddhi:"Universal Love"},
+  26:{name:"The Trickster",gift:"Artfulness",shadow:"Pride",center:"Heart",siddhi:"Invisibility"},
+  27:{name:"Caring",gift:"Altruism",shadow:"Selfishness",center:"Sacral",siddhi:"Selflessness"},
+  28:{name:"The Game Player",gift:"Totality",shadow:"Purposelessness",center:"Spleen",siddhi:"Immortality"},
+  29:{name:"Perseverance",gift:"Devotion",shadow:"Over-commitment",center:"Sacral",siddhi:"Commitment"},
+  30:{name:"Desires",gift:"Lightness",shadow:"Desire",center:"Solar Plexus",siddhi:"Rapture"},
+  31:{name:"Influence",gift:"Leadership",shadow:"Arrogance",center:"Throat",siddhi:"Humility"},
+  32:{name:"Duration",gift:"Preservation",shadow:"Failure",center:"Spleen",siddhi:"Veneration"},
+  33:{name:"Privacy",gift:"Mindfulness",shadow:"Forgetting",center:"Throat",siddhi:"Revelation"},
+  34:{name:"Power",gift:"Strength",shadow:"Force",center:"Sacral",siddhi:"Majesty"},
+  35:{name:"Change",gift:"Adventure",shadow:"Hunger",center:"Throat",siddhi:"Boundlessness"},
+  36:{name:"Crisis",gift:"Humanity",shadow:"Turbulence",center:"Solar Plexus",siddhi:"Compassion"},
+  37:{name:"Friendship",gift:"Equality",shadow:"Weakness",center:"Solar Plexus",siddhi:"Tenderness"},
+  38:{name:"The Fighter",gift:"Perseverance",shadow:"Struggle",center:"Root",siddhi:"Honour"},
+  39:{name:"Provocation",gift:"Dynamism",shadow:"Provocation",center:"Root",siddhi:"Liberation"},
+  40:{name:"Loneliness",gift:"Resolve",shadow:"Exhaustion",center:"Heart",siddhi:"Divine Will"},
+  41:{name:"Fantasy",gift:"Anticipation",shadow:"Fantasy",center:"Root",siddhi:"Emanation"},
+  42:{name:"Increase",gift:"Detachment",shadow:"Expectation",center:"Sacral",siddhi:"Celebration"},
+  43:{name:"Insight",gift:"Ingenuity",shadow:"Deafness",center:"Ajna",siddhi:"Epiphany"},
+  44:{name:"Alertness",gift:"Teamwork",shadow:"Interference",center:"Spleen",siddhi:"Synarchy"},
+  45:{name:"Gathering Together",gift:"Naturalness",shadow:"Dominance",center:"Throat",siddhi:"Communion"},
+  46:{name:"Determination",gift:"Serendipity",shadow:"Seriousness",center:"G Center",siddhi:"Ecstasy"},
+  47:{name:"Realization",gift:"Transmutation",shadow:"Oppression",center:"Ajna",siddhi:"Transfiguration"},
+  48:{name:"Depth",gift:"Resourcefulness",shadow:"Inadequacy",center:"Spleen",siddhi:"Wisdom"},
+  49:{name:"Principles",gift:"Sensitivity",shadow:"Reaction",center:"Solar Plexus",siddhi:"Revolution"},
+  50:{name:"Values",gift:"Responsibility",shadow:"Corruption",center:"Spleen",siddhi:"Harmony"},
+  51:{name:"Arousal",gift:"Initiative",shadow:"Agitation",center:"Heart",siddhi:"Awakening"},
+  52:{name:"Stillness",gift:"Restraint",shadow:"Stress",center:"Root",siddhi:"Stillness"},
+  53:{name:"Starting",gift:"Expansion",shadow:"Immaturity",center:"Root",siddhi:"Inception"},
+  54:{name:"Ambition",gift:"Aspiration",shadow:"Greed",center:"Root",siddhi:"Ascension"},
+  55:{name:"Spirit",gift:"Freedom",shadow:"Victimization",center:"Solar Plexus",siddhi:"Freedom"},
+  56:{name:"Stimulation",gift:"Enrichment",shadow:"Distraction",center:"Throat",siddhi:"Intoxication"},
+  57:{name:"Intuitive Clarity",gift:"Intuition",shadow:"Unease",center:"Spleen",siddhi:"Clarity"},
+  58:{name:"Vitality",gift:"Vitality",shadow:"Dissatisfaction",center:"Root",siddhi:"Bliss"},
+  59:{name:"Sexuality",gift:"Intimacy",shadow:"Dishonesty",center:"Sacral",siddhi:"Transparency"},
+  60:{name:"Acceptance",gift:"Realism",shadow:"Limitation",center:"Root",siddhi:"Justice"},
+  61:{name:"Mystery",gift:"Inspiration",shadow:"Psychosis",center:"Head",siddhi:"Sanctity"},
+  62:{name:"Details",gift:"Precision",shadow:"Intellect",center:"Throat",siddhi:"Impeccability"},
+  63:{name:"Doubt",gift:"Inquiry",shadow:"Doubt",center:"Head",siddhi:"Truth"},
+  64:{name:"Confusion",gift:"Imagination",shadow:"Confusion",center:"Head",siddhi:"Illumination"}
+};
+
+// Seeded RNG
+function seededRng(seed) {
+  let v = seed;
+  return () => { v=(v*9301+49297)%233280; return v/233280; };
+}
+
+function generateSentence(gate, line, intensity='balanced', lens='classical', seed=null) {
+  const row = GATE_DATA[gate];
+  if (!row) return { sentence:`Gate ${gate} data loading...`, physicsMetaphor:'', stateOfMatter:'', name:`Gate ${gate}`, gift:'', shadow:'', center:'' };
+  const rng = seed ? seededRng(seed) : Math.random.bind(Math);
+  const templates = RESONANCE_TEMPLATES[intensity] || RESONANCE_TEMPLATES.balanced;
+  const tmpl = templates[Math.floor(rng() * templates.length)];
+  const pm = tmpl.physicsMetaphors[Math.floor(rng() * tmpl.physicsMetaphors.length)];
+  const sm = tmpl.stateOfMatter[Math.floor(rng() * tmpl.stateOfMatter.length)];
+  const modPm = (PHYSICS_MODIFIERS[lens] || (x=>x))(pm);
+  const sentence = tmpl.pattern
+    .replace(/{name}/g, row.name)
+    .replace(/{gift}/g, row.gift)
+    .replace(/{shadow}/g, row.shadow)
+    .replace(/{physics}/g, modPm)
+    .replace(/{stateOfMatter}/g, sm);
+  return { sentence, physicsMetaphor:modPm, stateOfMatter:sm, name:row.name, gift:row.gift, shadow:row.shadow, center:row.center };
+}
+
+// ════════════════════════════════════════
+// SERVER CONFIG
+// ════════════════════════════════════════
+
+const SYNTHIA = 'https://synthia-server.onrender.com';
+const STELLAR_API = `${SYNTHIA}/stellar`;
+
+async function apiCall(endpoint, method='GET', body=null) {
+  try {
+    const opts = { method, headers: {'Content-Type':'application/json'} };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(`${STELLAR_API}${endpoint}`, opts);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch(e) {
+    console.warn(`API ${endpoint} failed:`, e.message);
+    return null;
+  }
+}
+
+// ════════════════════════════════════════
+// CHART GENERATION
+// ════════════════════════════════════════
+
+// Fallback: deterministic gate calc when server unavailable
+function localGateCalc(date, time, field) {
+  const d = new Date(date);
+  const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+  const yr = (d.getFullYear() - 1900) * 365 + doy;
+  const offsets = { mind: 1.618034, heart: 0.809017, body: 2.414 };
+  const seeds = { mind: 0, heart: 137.5, body: 0 };
+  const lon = ((yr * offsets[field] + seeds[field]) % 360 + 360) % 360;
+  const gw = 360/64;
+  const gate = Math.min(64, Math.floor(lon/gw) + 1);
+  const rem = lon % gw;
+  const line = Math.min(6, Math.floor(rem/(gw/6)) + 1);
+  const color = Math.min(6, Math.floor((rem%(gw/6))/(gw/36)) + 1);
+  const tone = Math.min(6, Math.floor((rem%(gw/36))/(gw/216)) + 1);
+  const base = Math.min(5, Math.floor((rem%(gw/216))/(gw/1296)) + 1);
+  return { gate, line, color, tone, base };
+}
+
+let currentChart = null;
+let autoStreamInterval = null;
+
+async function generateChart() {
+  const date = document.getElementById('b-date').value;
+  const time = document.getElementById('b-time').value;
+  const location = document.getElementById('b-location').value;
+  if (!date || !location) { alert('Birth date and location required'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  btn.textContent = '⟳ Calculating fields...';
+  btn.disabled = true;
+
+  // Try server first (real Swiss ephemeris)
+  let serverChart = await apiCall('/chart', 'POST', { date, time: time||'12:00', location, lat: 34.0, lon: -118.0 });
+
+  if (serverChart && !serverChart.error) {
+    // Server returned real chart
+    currentChart = {
+      date, time, location,
+      mindGate: serverChart.mind.gate, mindLine: serverChart.mind.line,
+      heartGate: serverChart.heart.gate, heartLine: serverChart.heart.line,
+      bodyGate: serverChart.body.gate, bodyLine: serverChart.body.line,
+      serverData: serverChart,
+      source: serverChart.source || 'server'
+    };
+  } else {
+    // Fallback to local calculation
+    const mind = localGateCalc(date, time, 'mind');
+    const heart = localGateCalc(date, time, 'heart');
+    const body = localGateCalc(date, time, 'body');
+    currentChart = {
+      date, time, location,
+      mindGate: mind.gate, mindLine: mind.line,
+      heartGate: heart.gate, heartLine: heart.line,
+      bodyGate: body.gate, bodyLine: body.line,
+      source: 'local'
+    };
+  }
+
+  localStorage.setItem('stellar_chart', JSON.stringify(currentChart));
+  await renderTrinityCards();
+
+  btn.textContent = '✦ Regenerate';
+  btn.disabled = false;
+  document.getElementById('trinity-cards').style.display = 'flex';
+  document.getElementById('stellar-address-card').style.display = 'block';
+  document.getElementById('birth-form').style.display = 'none';
+}
+
+function loadDemo() {
+  document.getElementById('b-date').value = '1990-06-15';
+  document.getElementById('b-time').value = '14:30';
+  document.getElementById('b-location').value = 'Los Angeles, USA';
+  generateChart();
+}
+
+async function renderTrinityCards() {
+  if (!currentChart) return;
+  const { mindGate, mindLine, heartGate, heartLine, bodyGate, bodyLine } = currentChart;
+  const sd = currentChart.serverData;
+
+  // Get data — server if available, local fallback
+  const ms = (sd?.mind) || await apiCall('/sentence','POST',{gate:mindGate,line:mindLine,intensity:'balanced',physicsLens:'classical'}) || generateSentence(mindGate, mindLine, 'balanced', 'classical');
+  const hs = (sd?.heart) || await apiCall('/sentence','POST',{gate:heartGate,line:heartLine,intensity:'balanced',physicsLens:'plasma'}) || generateSentence(heartGate, heartLine, 'balanced', 'plasma');
+  const bs = (sd?.body) || await apiCall('/sentence','POST',{gate:bodyGate,line:bodyLine,intensity:'balanced',physicsLens:'thermal'}) || generateSentence(bodyGate, bodyLine, 'balanced', 'thermal');
+
+  const mindAddr = sd?.mind?.address || `D3//${mindGate}.${mindLine}.4.2.1`;
+  const heartAddr = sd?.heart?.address || `D1//${heartGate}.${heartLine}.3.1.2`;
+  const bodyAddr = sd?.body?.address || `D2//${bodyGate}.${bodyLine}.2.3.1`;
+
+  document.getElementById('mind-address').textContent = mindAddr;
+  document.getElementById('mind-sentence').textContent = ms.sentence;
+  document.getElementById('mind-sentence').classList.add('loaded');
+  document.getElementById('mind-props').innerHTML = `
+    <span class="tc-prop">Gate ${mindGate}</span><span class="tc-prop">Line ${mindLine}</span>
+    <span class="tc-prop">${ms.gate_name||ms.name||''}</span><span class="tc-prop">${ms.center||''}</span>
+    ${ms.siddhi ? `<span class="tc-prop">${ms.siddhi}</span>` : ''}
+  `;
+
+  document.getElementById('heart-address').textContent = heartAddr;
+  document.getElementById('heart-sentence').textContent = hs.sentence;
+  document.getElementById('heart-sentence').classList.add('loaded');
+  document.getElementById('heart-props').innerHTML = `
+    <span class="tc-prop">Gate ${heartGate}</span><span class="tc-prop">Line ${heartLine}</span>
+    <span class="tc-prop">${hs.gate_name||hs.name||''}</span><span class="tc-prop">${hs.center||''}</span>
+    ${hs.siddhi ? `<span class="tc-prop">${hs.siddhi}</span>` : ''}
+  `;
+
+  document.getElementById('body-address').textContent = bodyAddr;
+  document.getElementById('body-sentence').textContent = bs.sentence;
+  document.getElementById('body-sentence').classList.add('loaded');
+  document.getElementById('body-props').innerHTML = `
+    <span class="tc-prop">Gate ${bodyGate}</span><span class="tc-prop">Line ${bodyLine}</span>
+    <span class="tc-prop">${bs.gate_name||bs.name||''}</span><span class="tc-prop">${bs.center||''}</span>
+    ${bs.siddhi ? `<span class="tc-prop">${bs.siddhi}</span>` : ''}
+  `;
+
+  const stellarAddr = sd?.stellar_address || `${mindAddr} ◈ ${heartAddr} ◈ ${bodyAddr}`;
+  document.getElementById('stellar-address').textContent = stellarAddr;
+
+  // Show source indicator
+  const sourceTag = currentChart.source === 'swisseph' ? '✦ Swiss Ephemeris' : currentChart.source === 'server' ? '✦ Server' : '~ Local calc';
+  document.getElementById('mind-address').title = sourceTag;
+
+  saveToVault(mindGate, mindLine, heartGate, heartLine, bodyGate, bodyLine);
+}
+
+// ════════════════════════════════════════
+// STREAM
+// ════════════════════════════════════════
+
+function generateStream() {
+  if (!currentChart) { alert('Generate your chart first'); return; }
+  const intensity = document.getElementById('intensity-sel').value;
+  const lens = document.getElementById('physics-sel').value;
+  const feed = document.getElementById('sentence-feed');
+  feed.innerHTML = '';
+
+  const fields = [
+    { gate: currentChart.mindGate, line: currentChart.mindLine, label: 'MIND', color: 'var(--cyan)', lensOverride: 'classical' },
+    { gate: currentChart.heartGate, line: currentChart.heartLine, label: 'HEART', color: 'var(--rose)', lensOverride: 'plasma' },
+    { gate: currentChart.bodyGate, line: currentChart.bodyLine, label: 'BODY', color: 'var(--green)', lensOverride: 'thermal' }
+  ];
+
+  fields.forEach((f, i) => {
+    setTimeout(() => {
+      const s = generateSentence(f.gate, f.line, intensity, lens || f.lensOverride);
+      const card = document.createElement('div');
+      card.className = 'sentence-card new';
+      card.innerHTML = `
+        <div class="sc-gate">
+          <span>GATE ${f.gate}.${f.line} · ${f.label}</span>
+          <span style="color:var(--dim)">${new Date().toLocaleTimeString()}</span>
+        </div>
+        <div class="sc-text">${s.sentence}</div>
+        <div class="sc-meta">
+          <span class="sc-tag sc-physics">${s.physicsMetaphor.substring(0,30)}...</span>
+          <span class="sc-tag sc-matter">${s.stateOfMatter}</span>
+          <span class="sc-tag sc-center">${s.center}</span>
+        </div>
+      `;
+      feed.appendChild(card);
+      setTimeout(() => card.classList.remove('new'), 300);
+    }, i * 400);
+  });
+}
+
+let autoOn = false;
+function autoStream() {
+  autoOn = !autoOn;
+  const btn = document.getElementById('auto-btn');
+  if (autoOn) {
+    btn.textContent = '⏹ Stop';
+    btn.classList.add('prim');
+    autoStreamInterval = setInterval(generateStream, 8000);
+    generateStream();
+  } else {
+    btn.textContent = 'Auto';
+    btn.classList.remove('prim');
+    clearInterval(autoStreamInterval);
+  }
+}
+
+// ════════════════════════════════════════
+// LAB
+// ════════════════════════════════════════
+
+function toggleNewExp() {
+  const f = document.getElementById('new-exp-form');
+  f.classList.toggle('open');
+}
+
+function saveExperiment() {
+  const name = document.getElementById('exp-name').value.trim();
+  const hypothesis = document.getElementById('exp-hypothesis').value.trim();
+  const field = document.getElementById('exp-field').value;
+  if (!name) return;
+
+  const list = document.getElementById('exp-list');
+  const item = document.createElement('div');
+  item.className = 'exp-item';
+  const fieldColors = { mind:'var(--cyan)', heart:'var(--rose)', body:'var(--green)', all:'var(--violet)' };
+  item.innerHTML = `
+    <div class="exp-header">
+      <div class="exp-name">${name}</div>
+      <span class="exp-status draft">DRAFT</span>
+    </div>
+    <div class="exp-desc">${hypothesis || 'No hypothesis yet'}</div>
+    <div class="exp-field" style="color:${fieldColors[field]}">${field.toUpperCase()} FIELD</div>
+  `;
+  list.insertBefore(item, list.firstChild);
+  toggleNewExp();
+  document.getElementById('exp-name').value = '';
+  document.getElementById('exp-hypothesis').value = '';
+}
+
+async function runAll() {
+  document.querySelectorAll('.exp-status.draft').forEach(s => {
+    s.textContent = 'RUNNING';
+    s.className = 'exp-status running';
+  });
+}
+
+async function analyzeAndSuggest() {
+  const result = await apiCall("/lab/analyze", "POST", {
+    vault_entries: vaultEntries, existing_experiments: []
+  });
+  if (!result || result.error) {
+    alert((result?.error || "Server unavailable") + "\n\nNeed at least 10 vault entries.");
+    return;
+  }
+  const list = document.getElementById("exp-list");
+  const fc = {mind:"var(--cyan)",heart:"var(--rose)",body:"var(--green)",all:"var(--violet)"};
+  (result.suggestions||[]).forEach(s => {
+    const item = document.createElement("div");
+    item.className = "exp-item";
+    item.style.borderColor = "rgba(155,93,229,0.2)";
+    item.innerHTML = `<div class="exp-header"><div class="exp-name">u2746 ${s.name}</div><span class="exp-status pending">AUTO</span></div><div class="exp-desc">${s.hypothesis}</div><div class="exp-field" style="color:${fc[s.field]||"var(--violet)"};">${(s.field||"").toUpperCase()} u00b7 ${s.reason}</div>`;
+    list.insertBefore(item, list.firstChild);
+  });
+  const p = result.patterns||{};
+  alert(p.error || `Analyzed ${p.entries_analyzed} entries u00b7 Accuracy: ${((p.accuracy||0)*100).toFixed(0)}% u00b7 ${(result.suggestions||[]).length} experiments suggested.`);
+}
+
+// ════════════════════════════════════════
+// VAULT
+// ════════════════════════════════════════
+
+let vaultEntries = JSON.parse(localStorage.getItem('stellar_vault') || '[]');
+
+function saveToVault(mg, ml, hg, hl, bg, bl) {
+  const entry = {
+    id: Date.now(),
+    mindGate: mg, mindLine: ml,
+    heartGate: hg, heartLine: hl,
+    bodyGate: bg, bodyLine: bl,
+    coherence: (0.6 + Math.random() * 0.35).toFixed(2),
+    recordedAt: new Date().toISOString()
+  };
+  vaultEntries.unshift(entry);
+  localStorage.setItem('stellar_vault', JSON.stringify(vaultEntries.slice(0, 100)));
+  renderVault();
+}
+
+function renderVault() {
+  document.getElementById('v-entries').textContent = vaultEntries.length;
+  document.getElementById('v-patterns').textContent = Math.floor(vaultEntries.length * 0.3);
+  if (vaultEntries.length > 0) {
+    const avg = vaultEntries.reduce((s,e) => s + parseFloat(e.coherence), 0) / vaultEntries.length;
+    document.getElementById('v-coherence').textContent = (avg * 100).toFixed(0) + '%';
+  }
+  const list = document.getElementById('memory-list');
+  if (vaultEntries.length === 0) return;
+  list.innerHTML = '';
+  vaultEntries.slice(0, 10).forEach(e => {
+    const mindData = GATE_DATA[e.mindGate] || {};
+    const item = document.createElement('div');
+    item.className = 'mem-item';
+    item.innerHTML = `
+      <div class="mem-header">
+        <span class="mem-gate">G${e.mindGate}.${e.mindLine}</span>
+        <span class="mem-field" style="color:var(--cyan);background:rgba(0,229,255,0.07);">MIND</span>
+        <span class="mem-time">${new Date(e.recordedAt).toLocaleDateString()}</span>
+      </div>
+      <div class="mem-text">${mindData.name || 'Gate ' + e.mindGate} — ${mindData.gift || ''}</div>
+      <div class="mem-coherence">coherence: ${e.coherence}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function addVaultEntry() {
+  if (!currentChart) { alert('Generate chart first'); return; }
+  saveToVault(currentChart.mindGate, currentChart.mindLine, currentChart.heartGate, currentChart.heartLine, currentChart.bodyGate, currentChart.bodyLine);
+}
+
+function analyzePatterns() {
+  if (vaultEntries.length < 3) { alert('Need at least 3 entries to analyze patterns'); return; }
+  alert(`Pattern analysis running...\n\nDetected ${Math.floor(vaultEntries.length * 0.3)} recurring signatures across ${vaultEntries.length} field states.\n\n(Wire to server for full ML analysis)`);
+}
+
+function exportVault() {
+  const json = JSON.stringify(vaultEntries, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'stellar-vault.json'; a.click();
+}
+
+// ════════════════════════════════════════
+// ORACLE
+// ════════════════════════════════════════
+
+const ORACLE_PROMPTS = [
+  "What pattern is strongest in your field right now?",
+  "Where is your energy being called?",
+  "What is the shadow asking to be seen?",
+  "What does your body already know?",
+  "What is trying to emerge through Gate {gate}?"
+];
+
+async function sendOracle() {
+  const input = document.getElementById('oracle-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  addOracleBubble('YOU', text, true);
+
+  // Try server oracle with field context
+  const serverResponse = await apiCall('/oracle', 'POST', {
+    question: text,
+    chart: currentChart?.serverData || currentChart,
+    agent: 'cynthia'
+  });
+
+  if (serverResponse && serverResponse.response) {
+    addOracleBubble('ORACLE // STELLAR', serverResponse.response, false);
+    return;
+  }
+
+  // Local fallback
+  setTimeout(() => {
+    let response;
+    if (currentChart) {
+      const gate = currentChart.mindGate;
+      const s = generateSentence(gate, currentChart.mindLine, 'intense', 'quantum');
+      response = `Through Gate ${gate} — ${s.sentence}\n\nThe field responds: ${GATE_DATA[gate]?.siddhi || 'clarity'} is what you are moving toward.`;
+    } else {
+      response = 'Generate your Trinity Chart first. The oracle reads through your specific gates — not in general.';
+    }
+    addOracleBubble('ORACLE // STELLAR', response, false);
+  }, 600);
+}
+
+function addOracleBubble(sender, text, isUser) {
+  const chat = document.getElementById('oracle-chat');
+  const div = document.createElement('div');
+  div.className = 'ob ' + (isUser ? 'u' : 's');
+  div.innerHTML = `<div class="ob-sender">${sender}</div>${text.replace(/\n/g,'<br>')}`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  document.querySelector('.t-' + screen).classList.add('active');
+  document.getElementById('content').scrollTo(0, 0);
+}
+
+// ── INIT ──
+const saved = localStorage.getItem('stellar_chart');
+if (saved) {
+  currentChart = JSON.parse(saved);
+  document.getElementById('b-date').value = currentChart.date || '';
+  document.getElementById('b-time').value = currentChart.time || '';
+  document.getElementById('b-location').value = currentChart.location || '';
+  renderTrinityCards();
+  document.getElementById('trinity-cards').style.display = 'flex';
+  document.getElementById('stellar-address-card').style.display = 'block';
+  document.getElementById('birth-form').style.display = 'none';
+  document.getElementById('gen-btn').textContent = '✦ Regenerate';
+}
+
+renderVault();
+</script>
+<a href="/settings.html" style="position:fixed;top:calc(env(safe-area-inset-top,0px)+12px);right:16px;z-index:200;width:36px;height:36px;border-radius:50%;background:rgba(9,9,26,.88);border:1px solid rgba(155,93,229,.2);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;backdrop-filter:blur(12px)" title="Settings">⚙</a>
+</body>
+</html>

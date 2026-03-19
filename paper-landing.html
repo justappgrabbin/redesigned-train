@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper — Make Something</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #080810;
+  --surface: #0f0f1a;
+  --surface2: #14141f;
+  --border: rgba(255,255,255,0.07);
+  --text: #f0eee8;
+  --muted: #6b6880;
+  --dim: #3a3850;
+
+  /* Color pops */
+  --cyan: #00e5ff;
+  --violet: #9b5de5;
+  --amber: #ffbe0b;
+  --rose: #ff006e;
+  --green: #06d6a0;
+
+  --font-display: 'Instrument Serif', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:1000; opacity:0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0;
+  height:60px;
+  display:flex; align-items:center;
+  padding:0 40px;
+  background:rgba(8,8,16,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+  gap:32px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size:24px;
+  color:var(--text);
+  text-decoration:none;
+  letter-spacing:-0.5px;
+  margin-right:auto;
+}
+.nav-logo span { color:var(--cyan); font-style:italic; }
+
+.nav-links { display:flex; gap:28px; }
+.nav-links a {
+  font-size:13px; font-weight:500; letter-spacing:0.5px;
+  color:var(--muted); text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--text); }
+
+.nav-cta {
+  padding:9px 20px;
+  background:var(--cyan);
+  color:var(--void);
+  border-radius:6px;
+  font-size:12px; font-weight:700;
+  text-decoration:none;
+  letter-spacing:0.5px;
+  transition:all 0.2s;
+}
+.nav-cta:hover { background:#33eaff; transform:translateY(-1px); }
+
+@media(max-width:640px) {
+  nav { padding:0 20px; }
+  .nav-links { display:none; }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:100px 40px 80px;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* Radial glow orbs */
+.hero::before {
+  content:'';
+  position:absolute;
+  width:800px; height:800px;
+  background:radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+  top:-200px; left:50%; transform:translateX(-50%);
+  pointer-events:none;
+}
+.hero::after {
+  content:'';
+  position:absolute;
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(155,93,229,0.06) 0%, transparent 70%);
+  bottom:-100px; right:-100px;
+  pointer-events:none;
+}
+
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:2px;
+  color:var(--cyan);
+  border:1px solid rgba(0,229,255,0.25);
+  padding:6px 16px; border-radius:20px;
+  margin-bottom:36px;
+  background:rgba(0,229,255,0.05);
+}
+.hero-tag::before {
+  content:'';
+  width:6px; height:6px; border-radius:50%;
+  background:var(--cyan);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+h1 {
+  font-family:var(--font-display);
+  font-size:clamp(52px, 8vw, 96px);
+  line-height:1.0;
+  letter-spacing:-2px;
+  margin-bottom:28px;
+  max-width:900px;
+}
+h1 em { font-style:italic; color:var(--cyan); }
+h1 .amber { color:var(--amber); }
+h1 .violet { color:var(--violet); }
+
+.hero-sub {
+  font-size:17px; color:var(--muted);
+  max-width:520px; line-height:1.75;
+  margin-bottom:48px;
+  font-weight:400;
+}
+
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+
+.btn-primary {
+  padding:14px 32px;
+  background:var(--cyan);
+  color:var(--void);
+  border-radius:8px;
+  font-size:14px; font-weight:700;
+  text-decoration:none;
+  letter-spacing:0.3px;
+  transition:all 0.2s;
+}
+.btn-primary:hover { background:#33eaff; transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,229,255,0.25); }
+
+.btn-ghost {
+  padding:14px 32px;
+  border:1px solid var(--border);
+  color:var(--muted);
+  border-radius:8px;
+  font-size:14px; font-weight:500;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-ghost:hover { border-color:rgba(255,255,255,0.2); color:var(--text); }
+
+/* Scrolling paper types ticker */
+.ticker-wrap {
+  position:absolute; bottom:40px; left:0; right:0;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.ticker {
+  display:flex; gap:12px;
+  animation: ticker 25s linear infinite;
+  width:max-content;
+}
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.tick-item {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 16px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:12px; font-weight:500; color:var(--dim);
+  white-space:nowrap;
+  background:var(--surface);
+}
+.tick-item .dot {
+  width:6px; height:6px; border-radius:50%;
+}
+
+/* ── TYPES SECTION ── */
+.section {
+  padding:100px 40px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.section-label {
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.section-title {
+  font-family:var(--font-display);
+  font-size:clamp(36px, 5vw, 56px);
+  line-height:1.1;
+  letter-spacing:-1px;
+  margin-bottom:60px;
+}
+.section-title em { font-style:italic; }
+
+/* Paper types grid */
+.types-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:16px;
+}
+
+.type-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--text);
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+  display:block;
+}
+.type-card::before {
+  content:'';
+  position:absolute; inset:0;
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.type-card:hover { transform:translateY(-4px); border-color:rgba(255,255,255,0.15); }
+.type-card:hover::before { opacity:1; }
+
+.type-card[data-color="cyan"]::before { background:radial-gradient(circle at 0% 0%, rgba(0,229,255,0.08), transparent 60%); }
+.type-card[data-color="violet"]::before { background:radial-gradient(circle at 0% 0%, rgba(155,93,229,0.08), transparent 60%); }
+.type-card[data-color="amber"]::before { background:radial-gradient(circle at 0% 0%, rgba(255,190,11,0.08), transparent 60%); }
+.type-card[data-color="rose"]::before { background:radial-gradient(circle at 0% 0%, rgba(255,0,110,0.08), transparent 60%); }
+.type-card[data-color="green"]::before { background:radial-gradient(circle at 0% 0%, rgba(6,214,160,0.08), transparent 60%); }
+
+.type-icon {
+  width:44px; height:44px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  margin-bottom:20px;
+}
+.type-card[data-color="cyan"] .type-icon { background:rgba(0,229,255,0.1); }
+.type-card[data-color="violet"] .type-icon { background:rgba(155,93,229,0.1); }
+.type-card[data-color="amber"] .type-icon { background:rgba(255,190,11,0.1); }
+.type-card[data-color="rose"] .type-icon { background:rgba(255,0,110,0.1); }
+.type-card[data-color="green"] .type-icon { background:rgba(6,214,160,0.1); }
+
+.type-name {
+  font-size:16px; font-weight:700;
+  margin-bottom:8px; letter-spacing:-0.3px;
+}
+.type-desc {
+  font-size:13px; color:var(--muted);
+  line-height:1.6;
+}
+
+.type-tag {
+  display:inline-block;
+  margin-top:16px;
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:1px;
+  padding:4px 10px; border-radius:4px;
+  font-weight:500;
+}
+.type-card[data-color="cyan"] .type-tag { color:var(--cyan); background:rgba(0,229,255,0.08); }
+.type-card[data-color="violet"] .type-tag { color:var(--violet); background:rgba(155,93,229,0.08); }
+.type-card[data-color="amber"] .type-tag { color:var(--amber); background:rgba(255,190,11,0.08); }
+.type-card[data-color="rose"] .type-tag { color:var(--rose); background:rgba(255,0,110,0.08); }
+.type-card[data-color="green"] .type-tag { color:var(--green); background:rgba(6,214,160,0.08); }
+
+/* ── STORE PREVIEW ── */
+.store-preview {
+  padding:100px 40px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.store-inner {
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.store-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:14px;
+  margin-top:50px;
+}
+
+.store-item {
+  background:var(--void);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:all 0.2s;
+  cursor:pointer;
+}
+.store-item:hover { transform:translateY(-3px); border-color:rgba(255,255,255,0.12); }
+
+.store-thumb {
+  height:140px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:40px;
+  position:relative;
+  overflow:hidden;
+}
+.store-thumb::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 50%, var(--void) 100%);
+}
+
+.store-info { padding:16px; }
+.store-name { font-size:14px; font-weight:600; margin-bottom:4px; }
+.store-author { font-size:11px; color:var(--muted); margin-bottom:10px; }
+.store-meta {
+  display:flex; align-items:center; justify-content:space-between;
+}
+.store-price {
+  font-family:var(--font-mono);
+  font-size:13px; font-weight:500;
+}
+.store-price.free { color:var(--green); }
+.store-price.paid { color:var(--amber); }
+
+.store-stats {
+  display:flex; gap:10px;
+  font-size:11px; color:var(--dim);
+}
+
+/* ── AGENTS SECTION ── */
+.agents-section {
+  padding:100px 40px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.agents-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+  gap:10px;
+  margin-top:50px;
+}
+
+.agent-chip {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  display:flex; align-items:center; gap:12px;
+  transition:all 0.2s;
+  cursor:pointer;
+}
+.agent-chip:hover { border-color:var(--violet); background:rgba(155,93,229,0.05); }
+
+.agent-avatar {
+  width:36px; height:36px;
+  border-radius:10px;
+  background:rgba(155,93,229,0.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+.agent-name { font-size:12px; font-weight:600; }
+.agent-role { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* ── PRICING ── */
+.pricing-section {
+  padding:100px 40px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+}
+
+.pricing-inner {
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.pricing-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:16px;
+  margin-top:60px;
+  text-align:left;
+}
+
+.plan-card {
+  background:var(--void);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:32px;
+  position:relative;
+  transition:all 0.2s;
+}
+.plan-card:hover { transform:translateY(-4px); }
+.plan-card.featured {
+  border-color:var(--cyan);
+  background:rgba(0,229,255,0.03);
+}
+.plan-card.featured::before {
+  content:'MOST POPULAR';
+  position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+  background:var(--cyan); color:var(--void);
+  font-size:9px; font-weight:800; letter-spacing:2px;
+  padding:4px 12px; border-radius:20px;
+}
+
+.plan-name {
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:2px;
+  color:var(--muted); margin-bottom:12px;
+  text-transform:uppercase;
+}
+.plan-price {
+  font-family:var(--font-display);
+  font-size:48px; letter-spacing:-2px;
+  margin-bottom:4px;
+}
+.plan-price sup { font-size:20px; vertical-align:top; margin-top:12px; display:inline-block; }
+.plan-period { font-size:12px; color:var(--muted); margin-bottom:28px; }
+
+.plan-features { list-style:none; margin-bottom:32px; }
+.plan-features li {
+  font-size:13px; color:var(--muted);
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.plan-features li::before { content:'→'; color:var(--dim); font-size:11px; }
+.plan-features li.active { color:var(--text); }
+.plan-features li.active::before { color:var(--cyan); }
+
+.plan-btn {
+  display:block; width:100%;
+  padding:13px;
+  border-radius:8px;
+  font-size:13px; font-weight:700;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  border:none;
+  transition:all 0.2s;
+  font-family:var(--font-ui);
+  letter-spacing:0.3px;
+}
+.plan-btn.primary { background:var(--cyan); color:var(--void); }
+.plan-btn.primary:hover { background:#33eaff; }
+.plan-btn.outline { background:transparent; border:1px solid var(--border); color:var(--muted); }
+.plan-btn.outline:hover { border-color:rgba(255,255,255,0.2); color:var(--text); }
+
+@media(max-width:768px) {
+  .pricing-grid { grid-template-columns:1fr; }
+  .plan-card.featured { order:-1; }
+}
+
+/* ── FOOTER ── */
+footer {
+  padding:60px 40px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-logo {
+  font-family:var(--font-display);
+  font-size:20px;
+  color:var(--text);
+}
+.footer-logo span { color:var(--cyan); font-style:italic; }
+
+.footer-links {
+  display:flex; gap:24px;
+}
+.footer-links a {
+  font-size:12px; color:var(--muted);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-links a:hover { color:var(--text); }
+
+.footer-copy {
+  font-size:11px; color:var(--dim);
+  font-family:var(--font-mono);
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:640px) {
+  .section { padding:70px 20px; }
+  .store-preview { padding:70px 20px; }
+  .agents-section { padding:70px 20px; }
+  .pricing-section { padding:70px 20px; }
+  footer { padding:40px 20px; flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">P<span>.</span></a>
+  <div class="nav-links">
+    <a href="/store.html">Store</a>
+    <a href="/types.html">Paper Types</a>
+    <a href="/agents.html">Agents</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="/signup.html" class="nav-cta">Start Making</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Now in early access</div>
+  <h1>Every idea deserves<br>to become a <em>paper</em></h1>
+  <p class="hero-sub">Paper is the platform where you build anything — websites, worlds, apps, agents — and sell what you make. One substrate. Infinite expressions.</p>
+  <div class="hero-actions">
+    <a href="/signup.html" class="btn-primary">Start for free</a>
+    <a href="/store.html" class="btn-ghost">Browse the store →</a>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <span class="tick-item"><span class="dot" style="background:var(--cyan)"></span>Spatial Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--violet)"></span>Web Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--amber)"></span>Model Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--rose)"></span>Evo Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--green)"></span>Agent Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--cyan)"></span>Morph Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--violet)"></span>Template Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--amber)"></span>Narrative Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--rose)"></span>3D Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--green)"></span>Woven Paper</span>
+      <!-- duplicate for infinite loop -->
+      <span class="tick-item"><span class="dot" style="background:var(--cyan)"></span>Spatial Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--violet)"></span>Web Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--amber)"></span>Model Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--rose)"></span>Evo Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--green)"></span>Agent Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--cyan)"></span>Morph Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--violet)"></span>Template Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--amber)"></span>Narrative Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--rose)"></span>3D Paper</span>
+      <span class="tick-item"><span class="dot" style="background:var(--green)"></span>Woven Paper</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAPER TYPES -->
+<section class="section">
+  <div class="section-label">What you can make</div>
+  <h2 class="section-title fade-up">Every paper is a <em>different world</em></h2>
+
+  <div class="types-grid">
+    <a href="/create.html?type=spatial" class="type-card fade-up" data-color="cyan">
+      <div class="type-icon">🌐</div>
+      <div class="type-name">Spatial Paper</div>
+      <div class="type-desc">Build and inhabit 3D spaces. Worlds with agents, physics, and living environments.</div>
+      <span class="type-tag">WORLDS</span>
+    </a>
+    <a href="/create.html?type=web" class="type-card fade-up" data-color="violet">
+      <div class="type-icon">⚡</div>
+      <div class="type-name">Web Paper</div>
+      <div class="type-desc">AI-powered website builder. From idea to live site without writing a line of code.</div>
+      <span class="type-tag">SITES</span>
+    </a>
+    <a href="/create.html?type=model" class="type-card fade-up" data-color="amber">
+      <div class="type-icon">🧠</div>
+      <div class="type-name">Model Paper</div>
+      <div class="type-desc">Train, deploy, and sell your own AI models. Your intelligence, your revenue.</div>
+      <span class="type-tag">AI MODELS</span>
+    </a>
+    <a href="/create.html?type=evo" class="type-card fade-up" data-color="rose">
+      <div class="type-icon">🧬</div>
+      <div class="type-name">Evo Paper</div>
+      <div class="type-desc">Self-evolving papers that learn and adapt over time. Set the rules. Watch it grow.</div>
+      <span class="type-tag">EVOLVING</span>
+    </a>
+    <a href="/create.html?type=morph" class="type-card fade-up" data-color="green">
+      <div class="type-icon">🌀</div>
+      <div class="type-name">Morph Paper</div>
+      <div class="type-desc">Shape-shifting interfaces anchored to your identity. The paper becomes what it needs to be.</div>
+      <span class="type-tag">MORPHING</span>
+    </a>
+    <a href="/create.html?type=agent" class="type-card fade-up" data-color="violet">
+      <div class="type-icon">🤖</div>
+      <div class="type-name">Agent Paper</div>
+      <div class="type-desc">Deploy specialized AI agents. Hire them, build them, or sell them to others.</div>
+      <span class="type-tag">AGENTS</span>
+    </a>
+    <a href="/create.html?type=template" class="type-card fade-up" data-color="amber">
+      <div class="type-icon">🃏</div>
+      <div class="type-name">Template Paper</div>
+      <div class="type-desc">Design reusable systems others can fork and build from. Templates that earn.</div>
+      <span class="type-tag">TEMPLATES</span>
+    </a>
+    <a href="/create.html?type=narrative" class="type-card fade-up" data-color="cyan">
+      <div class="type-icon">📖</div>
+      <div class="type-name">Narrative Paper</div>
+      <div class="type-desc">Version-controlled storytelling. Your work evolves and the story tells itself.</div>
+      <span class="type-tag">STORIES</span>
+    </a>
+    <a href="/create.html?type=woven" class="type-card fade-up" data-color="rose">
+      <div class="type-icon">🕸</div>
+      <div class="type-name">Woven Paper</div>
+      <div class="type-desc">Combine multiple paper types into one living system. The loom that connects everything.</div>
+      <span class="type-tag">WOVEN</span>
+    </a>
+  </div>
+</section>
+
+<!-- STORE PREVIEW -->
+<div class="store-preview">
+  <div class="store-inner">
+    <div class="section-label">The store</div>
+    <h2 class="section-title fade-up">Made by real people.<br><em>Owned by them too.</em></h2>
+
+    <div class="store-grid">
+      <div class="store-item fade-up">
+        <div class="store-thumb" style="background:linear-gradient(135deg,#0a0a1a,#1a0a2e)">🌐</div>
+        <div class="store-info">
+          <div class="store-name">Crystal Forest World</div>
+          <div class="store-author">by @axiom</div>
+          <div class="store-meta">
+            <span class="store-price paid">$4.99</span>
+            <div class="store-stats"><span>↗ 240</span><span>⑂ 18</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="store-item fade-up">
+        <div class="store-thumb" style="background:linear-gradient(135deg,#0a1a0a,#0a2e1a)">🧬</div>
+        <div class="store-info">
+          <div class="store-name">Evo Starter Kit</div>
+          <div class="store-author">by @foundry</div>
+          <div class="store-meta">
+            <span class="store-price free">Free</span>
+            <div class="store-stats"><span>↗ 1.2k</span><span>⑂ 94</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="store-item fade-up">
+        <div class="store-thumb" style="background:linear-gradient(135deg,#1a0a0a,#2e0a1a)">⚡</div>
+        <div class="store-info">
+          <div class="store-name">Portfolio Minimal</div>
+          <div class="store-author">by @mira</div>
+          <div class="store-meta">
+            <span class="store-price paid">$2.00</span>
+            <div class="store-stats"><span>↗ 580</span><span>⑂ 43</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="store-item fade-up">
+        <div class="store-thumb" style="background:linear-gradient(135deg,#0a0f1a,#0a1a2e)">🤖</div>
+        <div class="store-info">
+          <div class="store-name">Resume Agent Pro</div>
+          <div class="store-author">by @paper</div>
+          <div class="store-meta">
+            <span class="store-price paid">$9.99/mo</span>
+            <div class="store-stats"><span>↗ 340</span><span>⑂ 12</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      <a href="/store.html" class="btn-ghost">View all papers →</a>
+    </div>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<section class="agents-section">
+  <div class="section-label">Agent marketplace</div>
+  <h2 class="section-title fade-up">Hire an agent.<br><em>Or build your own.</em></h2>
+
+  <div class="agents-grid">
+    <div class="agent-chip fade-up"><div class="agent-avatar">✍️</div><div><div class="agent-name">Resume Maker</div><div class="agent-role">Career</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">⚖️</div><div><div class="agent-name">Legal Contract</div><div class="agent-role">Legal</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">📈</div><div><div class="agent-name">Stock Analyzer</div><div class="agent-role">Finance</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">🎨</div><div><div class="agent-name">Brand Generator</div><div class="agent-role">Creative</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">✈️</div><div><div class="agent-name">Travel Assistant</div><div class="agent-role">Lifestyle</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">🔍</div><div><div class="agent-name">Deep Research</div><div class="agent-role">Intel</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">🏠</div><div><div class="agent-name">Real Estate</div><div class="agent-role">Property</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">📣</div><div><div class="agent-name">Ad Creative</div><div class="agent-role">Marketing</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">🍽️</div><div><div class="agent-name">Meal Planner</div><div class="agent-role">Health</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">💼</div><div><div class="agent-name">AI Recruiter</div><div class="agent-role">HR</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">🌐</div><div><div class="agent-name">SEO Auditor</div><div class="agent-role">Growth</div></div></div>
+    <div class="agent-chip fade-up"><div class="agent-avatar">+24</div><div><div class="agent-name">More agents</div><div class="agent-role">All categories</div></div></div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <a href="/agents.html" class="btn-ghost">Browse all agents →</a>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title fade-up">Start free.<br><em>Grow when you're ready.</em></h2>
+
+    <div class="pricing-grid">
+      <!-- Seed -->
+      <div class="plan-card fade-up">
+        <div class="plan-name">Seed</div>
+        <div class="plan-price"><sup>$</sup>0</div>
+        <div class="plan-period">forever free</div>
+        <ul class="plan-features">
+          <li class="active">3 active papers</li>
+          <li class="active">Store access — browse & fork</li>
+          <li class="active">Community agents</li>
+          <li>Publish to store</li>
+          <li>Custom domains</li>
+          <li>Model training</li>
+        </ul>
+        <a href="/signup.html" class="plan-btn outline">Get started</a>
+      </div>
+
+      <!-- Builder -->
+      <div class="plan-card featured fade-up">
+        <div class="plan-name">Builder</div>
+        <div class="plan-price"><sup>$</sup>12</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li class="active">Unlimited papers</li>
+          <li class="active">Publish & sell in store</li>
+          <li class="active">Full agent access</li>
+          <li class="active">Custom domains</li>
+          <li class="active">Model training (5/mo)</li>
+          <li>Team workspaces</li>
+        </ul>
+        <a href="/signup.html?plan=builder" class="plan-btn primary">Start building</a>
+      </div>
+
+      <!-- Team -->
+      <div class="plan-card fade-up">
+        <div class="plan-name">Team</div>
+        <div class="plan-price"><sup>$</sup>39</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li class="active">Everything in Builder</li>
+          <li class="active">Team workspaces</li>
+          <li class="active">Collaborative papers</li>
+          <li class="active">Priority on mesh</li>
+          <li class="active">Unlimited model training</li>
+          <li class="active">Revenue analytics</li>
+        </ul>
+        <a href="/signup.html?plan=team" class="plan-btn outline">Start team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">P<span>.</span>aper</div>
+  <div class="footer-links">
+    <a href="/store.html">Store</a>
+    <a href="/types.html">Paper Types</a>
+    <a href="/agents.html">Agents</a>
+    <a href="#">Docs</a>
+    <a href="#">Blog</a>
+  </div>
+  <div class="footer-copy">© 2026 Paper — Built on the mesh</div>
+</footer>
+
+<script>
+// Intersection observer for fade-up animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1, rootMargin:'0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

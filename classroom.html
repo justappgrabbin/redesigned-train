@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04040c">
+<title>Agentic Classroom</title>
+<!-- THEME SYSTEM -->
+<script>
+(function(){
+  const T={default:{v:{'--void':'#04040c','--surface':'#09091a','--surface2':'#0e0e22','--accent':'#9b5de5','--accent2':'#b06ff0','--accent3':'#00e5ff','--border':'rgba(155,93,229,0.1)','--border2':'rgba(155,93,229,0.22)','--text':'#e8e4f0','--muted':'#5a5570','--dim':'#2a2840','--glow':'155,93,229'}},
+  venom:{v:{'--void':'#050005','--surface':'#0f0208','--surface2':'#18030d','--accent':'#dc143c','--accent2':'#ff1a4a','--accent3':'#ff4444','--border':'rgba(220,20,60,0.12)','--border2':'rgba(220,20,60,0.28)','--text':'#f0e4e6','--muted':'#6b4048','--dim':'#3a1520','--glow':'220,20,60'}},
+  echo:{v:{'--void':'#020f0c','--surface':'#051a14','--surface2':'#09251c','--accent':'#14b8a6','--accent2':'#2dd4c0','--accent3':'#6ee7df','--border':'rgba(20,184,166,0.12)','--border2':'rgba(20,184,166,0.28)','--text':'#e4f0ee','--muted':'#3d6b63','--dim':'#193d36','--glow':'20,184,166'}},
+  prime:{v:{'--void':'#020810','--surface':'#04101e','--surface2':'#07182b','--accent':'#3b82f6','--accent2':'#60a5fa','--accent3':'#00e5ff','--border':'rgba(59,130,246,0.12)','--border2':'rgba(59,130,246,0.28)','--text':'#e4ecf0','--muted':'#3d5a70','--dim':'#172638','--glow':'59,130,246'}},
+  softcore:{v:{'--void':'#100408','--surface':'#1a080e','--surface2':'#250d14','--accent':'#fb7185','--accent2':'#f9a8d4','--accent3':'#fdba74','--border':'rgba(251,113,133,0.12)','--border2':'rgba(251,113,133,0.28)','--text':'#f0e8ea','--muted':'#7a4a52','--dim':'#3d1a22','--glow':'251,113,133'}}};
+  const n=localStorage.getItem('yuni_theme')||'default';
+  const t=T[n]||T.default;
+  const r=document.documentElement;
+  Object.entries(t.v).forEach(([k,v])=>r.style.setProperty(k,v));
+  r.style.setProperty('--violet',t.v['--accent']);
+  r.style.setProperty('--cyan',t.v['--accent3']);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fd:'Instrument Serif',serif;--fu:'Syne',sans-serif;--fm:'JetBrains Mono',monospace;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+  --green:#06d6a0;--amber:#ffbe0b;--rose:#ff006e;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--void);color:var(--text);font-family:var(--fu);}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+
+/* ── SHELL ── */
+.app{display:flex;flex-direction:column;height:100%;height:100dvh;}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;}
+.screen{display:none;min-height:100%;padding-bottom:calc(72px + var(--sb));}
+.screen.active{display:block;}
+
+/* ── TOP NAV ── */
+.topnav{height:54px;padding-top:var(--st);background:rgba(4,4,12,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding-left:16px;padding-right:16px;justify-content:space-between;flex-shrink:0;z-index:100;}
+.tnl{font-family:var(--fd);font-size:18px;}
+.tnl em{font-style:italic;color:var(--accent);}
+.tnr{display:flex;align-items:center;gap:8px;}
+.tn-ico{width:34px;height:34px;border-radius:50%;background:rgba(var(--glow),.08);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;text-decoration:none;transition:all .2s;}
+.tn-ico:active{transform:scale(.9);}
+
+/* ── BOTTOM NAV ── */
+.bottomnav{height:calc(64px + var(--sb));padding-bottom:var(--sb);background:rgba(4,4,12,.98);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;flex-shrink:0;}
+.ntab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:var(--fu);transition:color .2s;position:relative;}
+.ntab:active{transform:scale(.9);}
+.ntab.active{color:var(--text);}
+.ntab.active .nti{transform:scale(1.1);}
+.ntab.active::after{content:'';position:absolute;bottom:var(--sb);width:4px;height:4px;border-radius:50%;background:var(--accent);}
+.nti{font-size:20px;transition:transform .2s;}
+.ntl{font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+
+/* ── SHARED ── */
+.sh{padding:22px 16px 14px;}
+.sl{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.hd{font-family:var(--fd);font-size:26px;letter-spacing:-1px;line-height:1.0;}
+.hd em{font-style:italic;color:var(--accent);}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin-top:5px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 16px 10px;}
+.btn{padding:11px 20px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--fu);transition:all .2s;}
+.btn.p{background:var(--accent);color:white;border-color:transparent;}
+.btn:active{transform:scale(.96);}
+.brow{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px;margin-bottom:14px;}
+
+/* ── LIBRARY SCREEN ── */
+.drop-zone{margin:0 16px 16px;border:2px dashed var(--border2);border-radius:20px;padding:48px 24px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(var(--glow),.02);}
+.drop-zone:hover,.drop-zone.over{border-color:var(--accent);background:rgba(var(--glow),.05);}
+.drop-zone:active{transform:scale(.98);}
+.dz-icon{font-size:40px;margin-bottom:12px;}
+.dz-t{font-family:var(--fd);font-size:20px;letter-spacing:-.5px;margin-bottom:6px;}
+.dz-t em{font-style:italic;color:var(--accent);}
+.dz-sub{font-size:11px;color:var(--muted);line-height:1.6;}
+.dz-types{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.dz-type{font-family:var(--fm);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;border:1px solid var(--border);}
+
+/* Processing state */
+.processing-card{margin:0 16px 16px;background:linear-gradient(135deg,rgba(var(--glow),.08),rgba(0,229,255,.04));border:1px solid var(--border2);border-radius:16px;padding:20px;display:none;}
+.pc-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.pc-spinner{width:32px;height:32px;border-radius:50%;border:2px solid var(--border2);border-top-color:var(--accent);animation:spin 1s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc-title{font-size:14px;font-weight:700;}
+.pc-sub{font-family:var(--fm);font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:2px;}
+.pc-steps{display:flex;flex-direction:column;gap:6px;}
+.pc-step{font-family:var(--fm);font-size:9px;letter-spacing:1px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.pc-step.done{color:var(--green);}
+.pc-step.active{color:var(--accent);}
+.pcs-dot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex-shrink:0;}
+.pc-step.done .pcs-dot{background:var(--green);}
+.pc-step.active .pcs-dot{background:var(--accent);box-shadow:0 0 6px rgba(var(--glow),.5);}
+
+/* Book cards */
+.book-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.book-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.book-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at 0 0,rgba(var(--glow),.06),transparent);}
+.book-card:active{transform:scale(.98);}
+.book-card:hover::before{opacity:1;}
+.bc-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.bc-sigil{width:42px;height:42px;border-radius:10px;background:rgba(var(--glow),.1);border:1px solid rgba(var(--glow),.2);display:flex;align-items:center;justify-content:center;font-size:14px;font-family:var(--fm);flex-shrink:0;letter-spacing:-1px;}
+.bc-title{font-size:14px;font-weight:700;margin-bottom:2px;line-height:1.3;}
+.bc-author{font-family:var(--fm);font-size:9px;color:var(--muted);letter-spacing:1px;}
+.bc-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.bc-tag{font-family:var(--fm);font-size:8px;letter-spacing:1px;padding:3px 8px;border-radius:3px;}
+.bc-prog{height:3px;background:var(--dim);border-radius:2px;overflow:hidden;}
+.bc-progfill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .6s ease;}
+.bc-progtext{font-family:var(--fm);font-size:8px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;}
+
+/* ── LEARN SCREEN (active classroom) ── */
+.agent-orb-wrap{margin:0 16px 16px;background:linear-gradient(135deg,rgba(var(--glow),.06),rgba(0,229,255,.03));border:1px solid var(--border2);border-radius:20px;padding:24px;text-align:center;position:relative;overflow:hidden;}
+.agent-orb-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(var(--glow),.08),transparent 60%);pointer-events:none;}
+.agent-orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow),.7),rgba(0,229,255,.4));box-shadow:0 0 30px rgba(var(--glow),.4);margin:0 auto 12px;animation:orb-pulse 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:24px;}
+@keyframes orb-pulse{0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(var(--glow),.4)}50%{transform:scale(1.08);box-shadow:0 0 44px rgba(var(--glow),.6)}}
+.agent-name{font-family:var(--fd);font-size:18px;letter-spacing:-.3px;margin-bottom:2px;}
+.agent-archetype{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--muted);}
+
+/* Chat stream */
+.chat-stream{padding:0 16px;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.bubble{padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.7;max-width:88%;}
+.bubble.agent{background:var(--surface);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.bubble.user{background:rgba(var(--glow),.12);border:1px solid rgba(var(--glow),.2);align-self:flex-end;border-bottom-right-radius:4px;}
+.bubble-sender{font-family:var(--fm);font-size:8px;letter-spacing:2px;color:var(--muted);margin-bottom:5px;}
+.bubble.agent .bubble-sender{color:var(--accent);}
+
+/* Interaction bar */
+.interaction-bar{position:sticky;bottom:calc(64px + var(--sb));left:0;right:0;background:var(--void);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.interaction-bar::-webkit-scrollbar{display:none;}
+.ib-btn{padding:8px 14px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--fm);font-size:9px;letter-spacing:1px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .2s;}
+.ib-btn:active{transform:scale(.95);}
+.ib-btn.main{background:var(--accent);color:white;border-color:transparent;}
+
+/* Chat input */
+.chat-input-row{padding:8px 16px 0;display:flex;gap:8px;}
+.chat-inp{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;color:var(--text);font-size:13px;font-family:var(--fu);outline:none;}
+.chat-inp:focus{border-color:var(--border2);}
+.chat-inp::placeholder{color:var(--muted);}
+.chat-send{width:42px;height:42px;border-radius:12px;background:var(--accent);border:none;color:white;font-size:16px;cursor:pointer;flex-shrink:0;}
+.chat-send:active{opacity:.8;}
+
+/* ── CONSTELLATION MAP ── */
+#constellation-canvas{width:100%;display:block;cursor:grab;}
+#constellation-canvas:active{cursor:grabbing;}
+.map-legend{padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.ml-item{font-family:var(--fm);font-size:8px;letter-spacing:1px;display:flex;align-items:center;gap:5px;color:var(--muted);}
+.ml-dot{width:8px;height:8px;border-radius:50%;}
+
+/* ── AGENTS GALLERY ── */
+.agents-scroll{padding:0 16px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;}
+.agents-scroll::-webkit-scrollbar{display:none;}
+.agent-card{flex-shrink:0;width:140px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;}
+.agent-card:active{transform:scale(.96);}
+.ac-orb{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.ac-name{font-size:11px;font-weight:700;text-align:center;margin-bottom:3px;line-height:1.3;}
+.ac-arch{font-family:var(--fm);font-size:8px;letter-spacing:1px;color:var(--muted);text-align:center;}
+.ac-stats{margin-top:10px;display:flex;flex-direction:column;gap:3px;}
+.acs{font-family:var(--fm);font-size:8px;color:var(--muted);display:flex;justify-content:space-between;}
+
+/* ── PROGRESS ── */
+.progress-hero{margin:0 16px 16px;background:linear-gradient(135deg,rgba(var(--glow),.08),rgba(0,229,255,.04));border:1px solid var(--border2);border-radius:20px;padding:24px 20px;text-align:center;}
+.ph-num{font-family:var(--fd);font-size:56px;letter-spacing:-2px;}
+.ph-label{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:4px;}
+.progress-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 16px;margin-bottom:16px;}
+.pg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.pg-val{font-family:var(--fd);font-size:24px;letter-spacing:-1px;}
+.pg-key{font-family:var(--fm);font-size:8px;color:var(--muted);letter-spacing:1px;margin-top:2px;}
+.concept-list{padding:0 16px;display:flex;flex-direction:column;gap:6px;}
+.concept-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:12px;display:flex;align-items:center;justify-content:space-between;}
+.ci-name{color:var(--text);}
+.ci-status{font-family:var(--fm);font-size:8px;letter-spacing:1px;}
+.ci-status.done{color:var(--green);}
+.ci-status.partial{color:var(--amber);}
+.ci-status.locked{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<a href="/settings.html" style="position:fixed;top:calc(env(safe-area-inset-top,0px)+12px);right:16px;z-index:200;width:36px;height:36px;border-radius:50%;background:rgba(9,9,26,.88);border:1px solid rgba(155,93,229,.2);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;backdrop-filter:blur(12px)">⚙</a>
+
+<div class="app">
+  <div class="topnav">
+    <div class="tnl">Agentic <em>Classroom</em></div>
+    <div class="tnr">
+      <a href="/world-uploader.html" class="tn-ico" title="World">⬡</a>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+
+    <!-- ── LIBRARY ── -->
+    <div class="screen active" id="s-library">
+      <div class="sh">
+        <div class="sl">Your Library</div>
+        <div class="hd">Drop a book.<br><em>Enter a world.</em></div>
+        <div class="sub">Any book becomes an immersive classroom. Chapters become buildings. Agents become teachers.</div>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="drop-zone" onclick="document.getElementById('book-input').click()">
+        <input type="file" id="book-input" accept=".txt,.pdf,.md,.epub" style="display:none">
+        <div class="dz-icon">📚</div>
+        <div class="dz-t">Drop a book into the <em>verse</em></div>
+        <div class="dz-sub">The transformer reads it, maps it to your ontological address space, and assigns teaching gnomes to each chapter.</div>
+        <div class="dz-types">
+          <span class="dz-type" style="color:var(--accent)">.txt book</span>
+          <span class="dz-type" style="color:var(--accent3)">.md notes</span>
+          <span class="dz-type" style="color:var(--amber)">.pdf doc</span>
+          <span class="dz-type" style="color:var(--green)">paste text</span>
+        </div>
+      </div>
+
+      <!-- Quick paste -->
+      <div class="brow">
+        <button class="btn p" onclick="showPasteModal()">✦ Paste Book Text</button>
+        <button class="btn" onclick="loadDemo()">Try Demo</button>
+      </div>
+
+      <!-- Processing indicator -->
+      <div class="processing-card" id="processing-card">
+        <div class="pc-header">
+          <div class="pc-spinner"></div>
+          <div>
+            <div class="pc-title" id="pc-title">Transforming...</div>
+            <div class="pc-sub" id="pc-sub">PARSING BOOK</div>
+          </div>
+        </div>
+        <div class="pc-steps">
+          <div class="pc-step active" id="step-parse"><div class="pcs-dot"></div>Parsing chapters and concepts</div>
+          <div class="pc-step" id="step-address"><div class="pcs-dot"></div>Assigning ontological addresses</div>
+          <div class="pc-step" id="step-agents"><div class="pcs-dot"></div>Spawning teaching agents</div>
+          <div class="pc-step" id="step-plan"><div class="pcs-dot"></div>Building lesson plan</div>
+          <div class="pc-step" id="step-world"><div class="pcs-dot"></div>Creating Indyverse buildings</div>
+        </div>
+      </div>
+
+      <!-- Paste modal -->
+      <div id="paste-modal" style="display:none;position:fixed;inset:0;background:rgba(4,4,12,.95);z-index:300;backdrop-filter:blur(20px);padding:20px;padding-top:calc(var(--st) + 20px);display:none;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div style="font-family:var(--fd);font-size:20px;">Paste Book <em style='font-style:italic;color:var(--accent)'>Text</em></div>
+          <button onclick="closePasteModal()" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;">×</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input id="book-title" class="chat-inp" placeholder="Book title" style="flex:1;">
+          <input id="book-author" class="chat-inp" placeholder="Author" style="flex:1;">
+        </div>
+        <textarea id="book-text" placeholder="Paste your book text here... Chapters should start with 'Chapter' or '##'" style="flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--text);font-size:12px;font-family:var(--fm);resize:none;outline:none;line-height:1.7;min-height:200px;"></textarea>
+        <button class="btn p" onclick="transformPasted()" style="width:100%;">✦ Transform into Classroom</button>
+      </div>
+
+      <!-- Book list -->
+      <div class="sl" style="padding:0 20px;margin-bottom:8px;">Your Classrooms</div>
+      <div class="book-list" id="book-list">
+        <div style="padding:32px 16px;text-align:center;color:var(--muted);font-size:13px;">No classrooms yet. Upload a book to begin.</div>
+      </div>
+    </div>
+
+    <!-- ── LEARN ── -->
+    <div class="screen" id="s-learn">
+      <div id="learn-empty" class="sh">
+        <div class="sl">Active Classroom</div>
+        <div class="hd">No lesson<br><em>active</em></div>
+        <div class="sub">Open a book from your Library and start a lesson to enter the classroom.</div>
+      </div>
+
+      <div id="learn-active" style="display:none;">
+        <div class="agent-orb-wrap">
+          <div class="agent-orb" id="agent-orb">🧙</div>
+          <div class="agent-name" id="agent-name">Loading agent...</div>
+          <div class="agent-archetype" id="agent-archetype">SAGE · CHAPTER 1</div>
+        </div>
+
+        <div class="chat-stream" id="chat-stream"></div>
+
+        <div class="interaction-bar">
+          <button class="ib-btn main" onclick="agentExplain()">Explain this</button>
+          <button class="ib-btn" onclick="agentExample()">Give example</button>
+          <button class="ib-btn" onclick="agentQuiz()">Quiz me</button>
+          <button class="ib-btn" onclick="agentConnect()">Connect concepts</button>
+          <button class="ib-btn" onclick="nextLesson()">Next lesson →</button>
+        </div>
+
+        <div class="chat-input-row">
+          <input class="chat-inp" id="chat-inp" placeholder="Ask your agent anything..." onkeydown="if(event.key==='Enter')sendToAgent()">
+          <button class="chat-send" onclick="sendToAgent()">✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MAP ── -->
+    <div class="screen" id="s-map">
+      <div class="sh">
+        <div class="sl">Knowledge Universe</div>
+        <div class="hd">Chapters as<br><em>constellations</em></div>
+        <div class="sub">Each node is a chapter in your address space. Tap to enter.</div>
+      </div>
+      <canvas id="constellation-canvas"></canvas>
+      <div class="map-legend">
+        <div class="ml-item"><div class="ml-dot" style="background:var(--green)"></div>Mastered</div>
+        <div class="ml-item"><div class="ml-dot" style="background:var(--accent)"></div>Active</div>
+        <div class="ml-item"><div class="ml-dot" style="background:var(--amber)"></div>Unlocked</div>
+        <div class="ml-item"><div class="ml-dot" style="background:var(--dim)"></div>Locked</div>
+      </div>
+    </div>
+
+    <!-- ── AGENTS ── -->
+    <div class="screen" id="s-agents">
+      <div class="sh">
+        <div class="sl">Teaching Collective</div>
+        <div class="hd">Your <em>gnomes</em></div>
+        <div class="sub">Each chapter has a dedicated teaching agent. Their archetype matches the content difficulty and type.</div>
+      </div>
+      <div class="agents-scroll" id="agents-scroll">
+        <div style="padding:20px;color:var(--muted);font-size:12px;">No agents yet. Upload a book first.</div>
+      </div>
+      <div class="sl" style="padding:0 20px;margin-bottom:8px;">Archetypes</div>
+      <div class="book-list">
+        ${[
+          ['🧙','Sage','Socratic questioning. Leads you to discover the answer yourself.',['difficulty 4–6']],
+          ['📖','Storyteller','Narrative and analogy. Makes complex ideas feel lived.',['difficulty 1–3']],
+          ['⚒','Craftsman','Hands-on practice. Build it, test it, break it, fix it.',['difficulty 4–7']],
+          ['🔮','Oracle','Symbolic and pattern-based. Sees connections others miss.',['difficulty 7–10']],
+          ['🏗','Architect','Structural scaffolding. Builds the full system methodically.',['all levels']],
+        ].map(([ic,nm,desc,tags]) => `
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(var(--glow),.1);display:flex;align-items:center;justify-content:center;font-size:18px">${ic}</div>
+              <div><div style="font-size:13px;font-weight:700">${nm}</div><div style="font-family:var(--fm);font-size:8px;color:var(--muted);letter-spacing:1px">${tags.join(' · ').toUpperCase()}</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.65">${desc[0]}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- ── PROGRESS ── */
+    <div class="screen" id="s-progress">
+      <div class="sh">
+        <div class="sl">Your Progress</div>
+        <div class="hd">Knowledge<br><em>mastered</em></div>
+      </div>
+      <div class="progress-hero">
+        <div class="ph-num" id="prog-pct" style="color:var(--accent)">0%</div>
+        <div class="ph-label">OVERALL MASTERY</div>
+      </div>
+      <div class="progress-grid">
+        <div class="pg-box"><div class="pg-val" style="color:var(--green)" id="prog-done">0</div><div class="pg-key">COMPLETE</div></div>
+        <div class="pg-box"><div class="pg-val" style="color:var(--accent)" id="prog-active">0</div><div class="pg-key">ACTIVE</div></div>
+        <div class="pg-box"><div class="pg-val" style="color:var(--muted)" id="prog-left">0</div><div class="pg-key">REMAINING</div></div>
+      </div>
+      <div class="sl" style="padding:0 20px;margin-bottom:8px;">Concepts</div>
+      <div class="concept-list" id="concept-list">
+        <div style="padding:20px;text-align:center;color:var(--muted);font-size:12px">No concepts tracked yet.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav">
+    <button class="ntab t-library active" onclick="goTo('library')"><span class="nti">📚</span><span class="ntl">Library</span></button>
+    <button class="ntab t-learn" onclick="goTo('learn')"><span class="nti">◈</span><span class="ntl">Learn</span></button>
+    <button class="ntab t-map" onclick="goTo('map')"><span class="nti">✦</span><span class="ntl">Map</span></button>
+    <button class="ntab t-agents" onclick="goTo('agents')"><span class="nti">◆</span><span class="ntl">Agents</span></button>
+    <button class="ntab t-progress" onclick="goTo('progress')"><span class="nti">◎</span><span class="ntl">Progress</span></button>
+  </nav>
+</div>
+
+<script>
+const SUPABASE_URL='https://idtictmmcahtmonnwstz.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkdGljdG1tY2FodG1vbm53c3R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk2OTI5NzgsImV4cCI6MjA1NTI2ODk3OH0.Bx3dRuLkfCXGnEhkfSnMCFGo65VXNaR_Niy6SQBW9sE';
+const SYNTHIA='https://synthia-server.onrender.com';
+const playerId=localStorage.getItem('yuni_player_id')||('p_'+Math.random().toString(36).slice(2,9));
+localStorage.setItem('yuni_player_id',playerId);
+
+let classrooms=JSON.parse(localStorage.getItem('classrooms')||'[]');
+let activeClassroom=null;
+let activeLesson=null;
+let chatHistory=[];
+
+// ── NAVIGATION ────────────────────────────────────────────────────
+function goTo(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+tab).classList.add('active');
+  document.querySelector('.t-'+tab).classList.add('active');
+  document.getElementById('content').scrollTo(0,0);
+  if(tab==='map')renderMap();
+  if(tab==='progress')renderProgress();
+  if(tab==='agents')renderAgents();
+}
+
+// ── BOOK-TO-CLASSROOM TRANSFORMER (ported from Python) ─────────────
+const ARCHETYPES={
+  sage:{icon:'🧙',style:'questioning',voice:'patient',method:'dialectic',
+    patterns:["What do you think happens when...?","Consider this: if that's true, then...?","How might this connect to what you already know?","Let's examine this assumption together."]},
+  storyteller:{icon:'📖',style:'narrative',voice:'engaging',method:'anecdotal',
+    patterns:["Imagine a world where...","Picture this scene...","Once, there was someone who discovered...","The story goes that..."]},
+  craftsman:{icon:'⚒',style:'hands_on',voice:'direct',method:'project_based',
+    patterns:["Let's build this together...","Try this yourself...","Practice this until it feels natural...","Here's how the pieces fit..."]},
+  oracle:{icon:'🔮',style:'intuitive',voice:'poetic',method:'symbolic',
+    patterns:["The pattern reveals...","Look beyond the surface to see...","In the space between concepts...","The deeper truth emerges when..."]},
+  architect:{icon:'🏗',style:'structured',voice:'precise',method:'scaffolded',
+    patterns:["First, we establish the foundation...","The structure requires...","Building upon the previous layer...","The complete system looks like..."]}
+};
+
+function generateSigil(title,author){
+  const chars=['◆','★','❋','●','◉','✦','✧','❖'];
+  const s=title+author;
+  const n=s.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  let sig='';
+  for(let i=0;i<6;i++) sig+=chars[(n+i*7)%chars.length];
+  return `${sig}-${n%10000}`;
+}
+
+function generateAddress(idx,title){
+  const seed=title.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%13+1;
+  const gate=(idx%64)+1, line=(idx%6)+1, color=((idx*3)%6)+1, tone=((idx*7)%6)+1, base=(idx%5)+1;
+  const deg=(idx*5)%60, min=(idx*7)%60, sec=(idx*11)%60, arc=(idx*13)%100;
+  const zods=['ARI','TAU','GEM','CAN','LEO','VIR','LIB','SCO','SAG','CAP','AQU','PIS'];
+  return `SD${seed} D1 G${gate} L${line} C${color} T${tone} B${base} DEG${deg} M${min} S${sec} ARC${arc} ZOD${zods[idx%12]} H${(idx%12)+1}`;
+}
+
+function extractChapters(text){
+  const chapters=[];
+  const lines=text.split('\n');
+  let current={title:'Introduction',content:[],concepts:[]};
+  for(const l of lines){
+    const t=l.trim();
+    if(/^(Chapter|##|\*\*Chapter)/i.test(t)){
+      if(current.content.length) chapters.push(current);
+      current={title:t.replace(/^#+\s*/,'').replace(/^\*\*/,'').replace(/\*\*$/,'').trim(),content:[],concepts:[]};
+    } else if(t) current.content.push(t);
+  }
+  if(current.content.length||chapters.length===0) chapters.push(current);
+  // Ensure at least 1 chapter
+  if(!chapters.length) chapters.push({title:'Full Text',content:[text],concepts:[]});
+  return chapters.map((c,i)=>({...c,id:`CH${String(i+1).padStart(3,'0')}`,difficulty:Math.min(10,Math.max(1,Math.floor(c.content.join(' ').length/800)+Math.floor(Math.random()*3)+3)),concepts:c.content.join(' ').split(/\s+/).filter(w=>w.length>6).slice(0,8)}));
+}
+
+function assignArchetype(difficulty){
+  if(difficulty<=3) return 'storyteller';
+  if(difficulty<=6) return 'sage';
+  if(difficulty<=8) return 'craftsman';
+  return 'oracle';
+}
+
+function transformBook(text,title,author,subject){
+  const chapters=extractChapters(text);
+  const sigil=generateSigil(title,author);
+  const agents={};
+  const lessonPlan=[];
+
+  chapters.forEach((ch,i)=>{
+    const arch=assignArchetype(ch.difficulty);
+    const archData=ARCHETYPES[arch];
+    const agent={archetype:arch,icon:archData.icon,name:`${['Elder','Seeker','Bard','Vision','Maker'][i%5]} of ${['Patterns','Knowledge','Paths','Gates','Flow'][i%5]} ${ch.id}`,patterns:archData.patterns};
+    agents[ch.id]=agent;
+    ch.address=generateAddress(i,title);
+    ch.agent=agent;
+    lessonPlan.push({lesson_id:`LSN-${ch.id}`,chapter_id:ch.id,title:ch.title,agent,address:ch.address,objectives:[`Understand ${ch.concepts[0]||'core concepts'}`,`Apply key principles from ${ch.title}`],estimated_time:`${20+ch.difficulty*5}-${35+ch.difficulty*5} min`,completed:false});
+  });
+
+  return {
+    id:sigil,player_id:playerId,
+    book_title:title,book_author:author,book_subject:subject||'General',
+    chapters,agents,lesson_plan:lessonPlan,
+    total_lessons:lessonPlan.length,
+    estimated_time:`${Math.round(chapters.length*30/60)}h ${chapters.length*30%60}m`,
+    agent_count:Object.keys(agents).length,
+    lessons_completed:0,status:'ready',
+    created_at:new Date().toISOString()
+  };
+}
+
+// ── PROCESS UPLOAD ─────────────────────────────────────────────────
+async function processBook(text,title,author,subject){
+  const pc=document.getElementById('processing-card');
+  pc.style.display='block';
+  document.querySelector('.drop-zone').style.display='none';
+  document.querySelector('.brow').style.display='none';
+
+  const steps=['step-parse','step-address','step-agents','step-plan','step-world'];
+  const labels=['Parsing chapters','Assigning addresses','Spawning agents','Building lesson plan','Creating buildings'];
+
+  for(let i=0;i<steps.length;i++){
+    if(i>0) document.getElementById(steps[i-1]).className='pc-step done';
+    document.getElementById(steps[i]).className='pc-step active';
+    document.getElementById('pc-sub').textContent=labels[i].toUpperCase();
+    await new Promise(r=>setTimeout(r,600+Math.random()*400));
+  }
+
+  // Run transformer
+  const classroom=transformBook(text,title,author,subject);
+
+  // Save locally
+  classrooms.unshift(classroom);
+  localStorage.setItem('classrooms',JSON.stringify(classrooms));
+
+  // Save to Supabase
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/classrooms`,{
+      method:'POST',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({id:classroom.id,player_id:playerId,book_title:classroom.book_title,book_author:classroom.book_author,book_subject:classroom.book_subject,chapters:classroom.chapters,lesson_plan:classroom.lesson_plan,total_lessons:classroom.total_lessons,estimated_time:classroom.estimated_time,agent_count:classroom.agent_count,status:classroom.status,agents:classroom.agents})
+    });
+    // Also create buildings in indyverse
+    for(const ch of classroom.chapters.slice(0,6)){
+      await fetch(`${SUPABASE_URL}/rest/v1/indyverse_buildings`,{
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({id:`cls_${classroom.id}_${ch.id}`,player_id:playerId,name:`${ch.title} — Learning Temple`,building_type:'learning_temple',gate:parseInt(ch.address.match(/G(\d+)/)?.[1])||1,center:ch.agent?.archetype||'Mind',city:['Mind','Body','Heart','Soul','Spirit'][ch.id.charCodeAt(2)%5],street:'Academy Row',purpose:'Learning',classroom_id:classroom.id,lesson_id:ch.id,teacher_agent:ch.agent||{},glow_color:'#9b5de5',style:'crystalline',active:true})
+      });
+    }
+  } catch(e){ console.warn('Supabase save failed, classroom saved locally'); }
+
+  // Mark all done
+  steps.forEach(s=>document.getElementById(s).className='pc-step done');
+  await new Promise(r=>setTimeout(r,400));
+  pc.style.display='none';
+  document.querySelector('.drop-zone').style.display='block';
+  document.querySelector('.brow').style.display='flex';
+  renderBookList();
+  openClassroom(classroom);
+}
+
+// ── UI ─────────────────────────────────────────────────────────────
+function renderBookList(){
+  const list=document.getElementById('book-list');
+  if(!classrooms.length){list.innerHTML='<div style="padding:32px 16px;text-align:center;color:var(--muted);font-size:13px">No classrooms yet. Upload a book to begin.</div>';return;}
+  list.innerHTML=classrooms.map(c=>{
+    const pct=c.total_lessons?Math.round((c.lessons_completed||0)/c.total_lessons*100):0;
+    return `<div class="book-card" onclick="openClassroom(${JSON.stringify(c).replace(/"/g,'&quot;')})">
+      <div class="bc-row">
+        <div class="bc-sigil">${c.id.slice(0,6)}</div>
+        <div style="flex:1;min-width:0">
+          <div class="bc-title">${c.book_title}</div>
+          <div class="bc-author">${c.book_author?.toUpperCase()||'UNKNOWN'}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-family:var(--fm);font-size:9px;color:var(--muted)">${c.total_lessons} lessons</div>
+          <div style="font-family:var(--fm);font-size:9px;color:var(--accent)">${c.estimated_time}</div>
+        </div>
+      </div>
+      <div class="bc-meta">
+        <span class="bc-tag" style="color:var(--accent);background:rgba(var(--glow),.08)">${c.book_subject||'General'}</span>
+        <span class="bc-tag" style="color:var(--muted);background:rgba(255,255,255,.04)">${c.agent_count} agents</span>
+        <span class="bc-tag" style="color:${pct===100?'var(--green)':pct>0?'var(--amber)':'var(--muted)'};background:rgba(255,255,255,.04)">${pct===100?'Complete':pct>0?'In Progress':'Not started'}</span>
+      </div>
+      <div class="bc-prog"><div class="bc-progfill" style="width:${pct}%"></div></div>
+      <div class="bc-progtext"><span>${c.lessons_completed||0}/${c.total_lessons} lessons</span><span>${pct}%</span></div>
+    </div>`;
+  }).join('');
+}
+
+function openClassroom(c){
+  if(typeof c==='string') c=JSON.parse(c);
+  activeClassroom=c;
+  activeLesson=c.lesson_plan[0];
+  chatHistory=[];
+  renderLearnScreen();
+  goTo('learn');
+}
+
+function renderLearnScreen(){
+  if(!activeClassroom||!activeLesson){document.getElementById('learn-empty').style.display='block';document.getElementById('learn-active').style.display='none';return;}
+  document.getElementById('learn-empty').style.display='none';
+  document.getElementById('learn-active').style.display='block';
+  const agent=activeLesson.agent;
+  document.getElementById('agent-orb').textContent=agent.icon||'✦';
+  document.getElementById('agent-name').textContent=agent.name||'Guide';
+  document.getElementById('agent-archetype').textContent=`${(agent.archetype||'sage').toUpperCase()} · ${activeLesson.title.toUpperCase()}`;
+  // Opening message
+  const chat=document.getElementById('chat-stream');
+  chat.innerHTML='';
+  const opening=agent.patterns?agent.patterns[0]:`Welcome to ${activeLesson.title}. Let's explore ${activeLesson.objectives?.[0]||'this chapter'} together.`;
+  addBubble('agent',agent.name||'Guide',opening);
+}
+
+function addBubble(role,sender,text){
+  const chat=document.getElementById('chat-stream');
+  const div=document.createElement('div');
+  div.className=`bubble ${role}`;
+  div.innerHTML=`<div class="bubble-sender">${sender.toUpperCase()}</div>${text}`;
+  chat.appendChild(div);
+  div.scrollIntoView({behavior:'smooth',block:'end'});
+  chatHistory.push({role,text});
+}
+
+async function sendToAgent(){
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();
+  if(!text) return;
+  inp.value='';
+  addBubble('user','You',text);
+  // Try Synthia oracle
+  try{
+    const res=await fetch(`${SYNTHIA}/oracle/ask`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:`You are ${activeLesson?.agent?.name||'a teacher'}, a ${activeLesson?.agent?.archetype||'sage'} teaching "${activeLesson?.title||'this lesson'}". Student asks: "${text}". Reply in character, briefly, helpfully.`,agent:'cynthia'})});
+    const d=await res.json();
+    const reply=d.response||d.answer||'';
+    if(reply) addBubble('agent',activeLesson?.agent?.name||'Guide',reply);
+    else localReply(text);
+  } catch(e){ localReply(text); }
+}
+
+function localReply(question){
+  const agent=activeLesson?.agent;
+  const pattern=agent?.patterns?.[Math.floor(Math.random()*agent.patterns.length)]||'Let\'s explore that...';
+  const concepts=(activeLesson?.objectives||[]).slice(0,2).join(' and ')||'the core ideas';
+  addBubble('agent',agent?.name||'Guide',`${pattern} When we look at ${concepts}, we find that the question you're asking is at the heart of this lesson.`);
+}
+
+function agentExplain(){
+  const c=activeLesson?.objectives?.[0]||'this concept';
+  const p=activeLesson?.agent?.patterns?.[0]||'Let me explain...';
+  addBubble('agent',activeLesson?.agent?.name||'Guide',`${p} Here's the core of ${c}: ${activeLesson?.title||'this chapter'} reveals a pattern that connects to everything else in ${activeClassroom?.book_title||'the book'}.`);
+}
+function agentExample(){
+  addBubble('agent',activeLesson?.agent?.name||'Guide',`Let me give you a concrete example. Imagine you're working with ${activeLesson?.objectives?.[0]?.replace('Understand ','') ||'this idea'} in a real situation...`);
+}
+function agentQuiz(){
+  const concept=activeLesson?.objectives?.[0]?.replace('Understand ','')||'this topic';
+  addBubble('agent',activeLesson?.agent?.name||'Guide',`Quick check: In your own words, what's the key insight about ${concept}? Take a moment before responding.`);
+}
+function agentConnect(){
+  addBubble('agent',activeLesson?.agent?.name||'Guide',`Notice how ${activeLesson?.title||'this'} connects to everything else: the chapters before it set the foundation, and what comes after builds directly on what you're learning now.`);
+}
+function nextLesson(){
+  if(!activeClassroom) return;
+  const idx=activeClassroom.lesson_plan.findIndex(l=>l.lesson_id===activeLesson?.lesson_id);
+  const next=activeClassroom.lesson_plan[idx+1];
+  if(!next){addBubble('agent',activeLesson?.agent?.name||'Guide','You\'ve reached the end of this classroom. Return to the Library to review or start a new book.');return;}
+  // Mark current as done
+  if(activeLesson) activeLesson.completed=true;
+  activeClassroom.lessons_completed=(activeClassroom.lessons_completed||0)+1;
+  activeLesson=next;
+  chatHistory=[];
+  // Save progress
+  const idx2=classrooms.findIndex(c=>c.id===activeClassroom.id);
+  if(idx2>=0) classrooms[idx2]=activeClassroom;
+  localStorage.setItem('classrooms',JSON.stringify(classrooms));
+  renderLearnScreen();
+}
+
+// ── CONSTELLATION MAP ──────────────────────────────────────────────
+function renderMap(){
+  const canvas=document.getElementById('constellation-canvas');
+  const W=window.innerWidth;const H=Math.min(W,400);
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+
+  if(!activeClassroom){
+    ctx.fillStyle='rgba(90,85,112,0.5)';
+    ctx.font=`14px 'JetBrains Mono'`;
+    ctx.textAlign='center';
+    ctx.fillText('Open a classroom to see the map',W/2,H/2);
+    return;
+  }
+
+  const chapters=activeClassroom.chapters;
+  const nodes=chapters.map((ch,i)=>{
+    const angle=(i/chapters.length)*Math.PI*2-Math.PI/2;
+    const r=Math.min(W,H)*0.32;
+    return {x:W/2+r*Math.cos(angle),y:H/2+r*Math.sin(angle),ch,i};
+  });
+
+  // Draw connections
+  ctx.strokeStyle='rgba(155,93,229,0.12)';
+  ctx.lineWidth=1;
+  for(let i=0;i<nodes.length-1;i++){
+    ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[i+1].x,nodes[i+1].y);ctx.stroke();
+  }
+
+  // Draw nodes
+  nodes.forEach(({x,y,ch,i})=>{
+    const done=activeClassroom.lesson_plan[i]?.completed;
+    const active=activeLesson?.chapter_id===ch.id;
+    const color=done?'#06d6a0':active?'#9b5de5':'#ffbe0b';
+    ctx.beginPath();
+    ctx.arc(x,y,active?12:8,0,Math.PI*2);
+    ctx.fillStyle=color;
+    ctx.fill();
+    if(active){ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.strokeStyle='rgba(155,93,229,0.4)';ctx.lineWidth=2;ctx.stroke();}
+    ctx.fillStyle='rgba(232,228,240,0.8)';
+    ctx.font=`9px 'JetBrains Mono'`;
+    ctx.textAlign='center';
+    const label=ch.title.split(' ').slice(0,2).join(' ');
+    ctx.fillText(label,x,y+(active?28:22));
+  });
+
+  // Tap handling
+  canvas.onclick=e=>{
+    const rect=canvas.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(W/rect.width);
+    const my=(e.clientY-rect.top)*(H/rect.height);
+    nodes.forEach(({x,y,i})=>{if(Math.hypot(mx-x,my-y)<20){activeLesson=activeClassroom.lesson_plan[i];renderLearnScreen();goTo('learn');}});
+  };
+}
+
+// ── AGENTS GALLERY ─────────────────────────────────────────────────
+function renderAgents(){
+  const scroll=document.getElementById('agents-scroll');
+  if(!activeClassroom){scroll.innerHTML='<div style="padding:20px;color:var(--muted);font-size:12px">No agents yet. Upload a book first.</div>';return;}
+  const agentList=Object.values(activeClassroom.agents||{});
+  scroll.innerHTML=agentList.map(a=>`
+    <div class="agent-card" onclick="activateAgent('${a.name}')">
+      <div class="ac-orb" style="background:rgba(var(--glow),.1)">${a.icon||'✦'}</div>
+      <div class="ac-name">${a.name}</div>
+      <div class="ac-arch">${(a.archetype||'sage').toUpperCase()}</div>
+      <div class="ac-stats">
+        <div class="acs"><span>Style</span><span style="color:var(--text)">${ARCHETYPES[a.archetype]?.style||'–'}</span></div>
+        <div class="acs"><span>Method</span><span style="color:var(--text)">${ARCHETYPES[a.archetype]?.method||'–'}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function activateAgent(name){
+  if(!activeClassroom) return;
+  const lesson=activeClassroom.lesson_plan.find(l=>l.agent?.name===name);
+  if(lesson){activeLesson=lesson;renderLearnScreen();goTo('learn');}
+}
+
+// ── PROGRESS ───────────────────────────────────────────────────────
+function renderProgress(){
+  if(!activeClassroom){document.getElementById('prog-pct').textContent='0%';return;}
+  const total=activeClassroom.total_lessons;
+  const done=activeClassroom.lessons_completed||0;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-done').textContent=done;
+  document.getElementById('prog-active').textContent=total>done?1:0;
+  document.getElementById('prog-left').textContent=Math.max(0,total-done);
+  // Concepts
+  const concepts=activeClassroom.chapters.flatMap(ch=>ch.concepts?.slice(0,3)||[]).slice(0,12);
+  const cl=document.getElementById('concept-list');
+  cl.innerHTML=concepts.map((c,i)=>{
+    const s=i<done*3?'done':i<(done+1)*3?'partial':'locked';
+    return `<div class="concept-item"><span class="ci-name">${c}</span><span class="ci-status ${s}">${s==='done'?'✓ MASTERED':s==='partial'?'IN PROGRESS':'LOCKED'}</span></div>`;
+  }).join('');
+}
+
+// ── FILE UPLOAD ────────────────────────────────────────────────────
+document.getElementById('book-input').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const text=ev.target.result;
+    const title=f.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' ');
+    processBook(text,title,'',detectSubject(text));
+  };
+  reader.readAsText(f);
+  e.target.value='';
+});
+
+// Drop zone
+const dz=document.getElementById('drop-zone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{
+  e.preventDefault();dz.classList.remove('over');
+  const f=e.dataTransfer.files[0];if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>processBook(ev.target.result,f.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' '),'',detectSubject(ev.target.result));
+  r.readAsText(f);
+});
+
+function detectSubject(text){
+  const t=text.toLowerCase();
+  if(/psychology|behavior|emotion|mind/.test(t)) return 'Psychology';
+  if(/physics|quantum|relativity|gravity/.test(t)) return 'Physics';
+  if(/philosophy|consciousness|reality|truth/.test(t)) return 'Philosophy';
+  if(/history|ancient|war|civilization/.test(t)) return 'History';
+  if(/code|programming|software|algorithm/.test(t)) return 'Technology';
+  return 'General';
+}
+
+// Paste modal
+function showPasteModal(){document.getElementById('paste-modal').style.display='flex';}
+function closePasteModal(){document.getElementById('paste-modal').style.display='none';}
+function transformPasted(){
+  const title=document.getElementById('book-title').value.trim()||'Untitled Book';
+  const author=document.getElementById('book-author').value.trim()||'Unknown';
+  const text=document.getElementById('book-text').value.trim();
+  if(!text){alert('Paste some text first.');return;}
+  closePasteModal();
+  processBook(text,title,author,detectSubject(text));
+}
+
+// Demo
+function loadDemo(){
+  const demo=`Chapter 1: The Nature of Flow\n\nFlow is the psychological state where a person is fully immersed in an activity. The concept was proposed by Mihaly Csikszentmihalyi in 1975. When in flow, people experience intense focus, loss of self-consciousness, and a sense of control over the activity.\n\nKey characteristics include complete concentration on the task, clarity of goals and immediate feedback, transformation of time perception, and intrinsic reward from the activity itself.\n\nChapter 2: Conditions for Flow\n\nThree conditions must be met to achieve flow state. The activity must have clear goals. The task difficulty must match the person's skill level. There must be immediate feedback.\n\nWhen these conditions align, the challenge-skill balance creates the optimal experience. Too much challenge causes anxiety. Too little causes boredom.\n\nChapter 3: The Autotelic Personality\n\nSome people are more prone to entering flow states than others. These individuals possess an autotelic personality — they find intrinsic reward in almost any activity. They are curious, persistent, and low in self-centeredness.\n\nThe autotelic personality can be cultivated through setting clear goals, paying attention to immediate experience, developing skills to meet challenges, and finding enjoyment in the process, not just outcomes.`;
+  processBook(demo,'Flow: Psychology of Optimal Experience','Mihaly Csikszentmihalyi','Psychology');
+}
+
+// ── INIT ───────────────────────────────────────────────────────────
+renderBookList();
+if(classrooms.length>0){
+  activeClassroom=classrooms[0];
+  activeLesson=classrooms[0].lesson_plan.find(l=>!l.completed)||classrooms[0].lesson_plan[0];
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- THEME SYSTEM — injected at startup before any render -->
+<script>
+(function(){
+  const T={default:{v:{'--void':'#04040c','--surface':'#09091a','--surface2':'#0e0e22','--accent':'#9b5de5','--accent2':'#b06ff0','--accent3':'#00e5ff','--border':'rgba(155,93,229,0.1)','--border2':'rgba(155,93,229,0.22)','--text':'#e8e4f0','--muted':'#5a5570','--dim':'#2a2840','--glow':'155,93,229'}},
+  venom:{v:{'--void':'#050005','--surface':'#0f0208','--surface2':'#18030d','--accent':'#dc143c','--accent2':'#ff1a4a','--accent3':'#ff4444','--border':'rgba(220,20,60,0.12)','--border2':'rgba(220,20,60,0.28)','--text':'#f0e4e6','--muted':'#6b4048','--dim':'#3a1520','--glow':'220,20,60'}},
+  echo:{v:{'--void':'#020f0c','--surface':'#051a14','--surface2':'#09251c','--accent':'#14b8a6','--accent2':'#2dd4c0','--accent3':'#6ee7df','--border':'rgba(20,184,166,0.12)','--border2':'rgba(20,184,166,0.28)','--text':'#e4f0ee','--muted':'#3d6b63','--dim':'#193d36','--glow':'20,184,166'}},
+  prime:{v:{'--void':'#020810','--surface':'#04101e','--surface2':'#07182b','--accent':'#3b82f6','--accent2':'#60a5fa','--accent3':'#00e5ff','--border':'rgba(59,130,246,0.12)','--border2':'rgba(59,130,246,0.28)','--text':'#e4ecf0','--muted':'#3d5a70','--dim':'#172638','--glow':'59,130,246'}},
+  softcore:{v:{'--void':'#100408','--surface':'#1a080e','--surface2':'#250d14','--accent':'#fb7185','--accent2':'#f9a8d4','--accent3':'#fdba74','--border':'rgba(251,113,133,0.12)','--border2':'rgba(251,113,133,0.28)','--text':'#f0e8ea','--muted':'#7a4a52','--dim':'#3d1a22','--glow':'251,113,133'}}};
+  const n=localStorage.getItem('yuni_theme')||'default';
+  const t=T[n]||T.default;
+  const r=document.documentElement;
+  Object.entries(t.v).forEach(([k,v])=>r.style.setProperty(k,v));
+  r.style.setProperty('--violet',t.v['--accent']);
+  r.style.setProperty('--vbright',t.v['--accent2']);
+  r.style.setProperty('--cyan',t.v['--accent3']);
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#06060e">
+<title>Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #06060e;
+  --surface: #0d0d18;
+  --surface2: #12121e;
+  --surface3: #181828;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --text: #ede9e0;
+  --muted: #5e5c72;
+  --dim: #2e2c40;
+  --cyan: #00e5ff;
+  --violet: #9b5de5;
+  --amber: #ffbe0b;
+  --rose: #ff006e;
+  --green: #06d6a0;
+  --font-display: 'Instrument Serif', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --nav-h: 60px;
+  --bottom-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; overflow:hidden; }
+body {
+  background:var(--void);
+  color:var(--text);
+  font-family:var(--font-ui);
+  overscroll-behavior:none;
+}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5;}
+
+/* ── APP SHELL ── */
+.app {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  height:100dvh;
+}
+
+/* ── TOP NAV ── */
+.top-nav {
+  height:var(--nav-h);
+  padding: 0 20px;
+  padding-top:env(safe-area-inset-top, 0px);
+  background:rgba(6,6,14,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  z-index:100;
+}
+
+.top-logo {
+  font-family:var(--font-display);
+  font-size:22px;
+  letter-spacing:-0.5px;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.logo-dot {
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  animation:pulse-dot 3s infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.7)}}
+
+.top-actions { display:flex; gap:8px; align-items:center; }
+.top-btn {
+  width:36px; height:36px;
+  border-radius:10px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--muted);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.top-btn:active { transform:scale(0.92); background:var(--surface3); }
+.top-btn.accent { background:var(--cyan); color:var(--void); border-color:transparent; }
+.top-btn.accent:active { background:#33eaff; }
+
+/* ── CONTENT AREA ── */
+.content {
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  position:relative;
+}
+
+/* ── SCREENS ── */
+.screen {
+  display:none;
+  min-height:100%;
+  padding-bottom:calc(var(--bottom-h) + var(--safe-bottom) + 20px);
+}
+.screen.active { display:block; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  height:calc(var(--bottom-h) + var(--safe-bottom));
+  padding-bottom:var(--safe-bottom);
+  background:rgba(6,6,14,0.96);
+  backdrop-filter:blur(24px);
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  align-items:center;
+  flex-shrink:0;
+  z-index:100;
+}
+
+.nav-tab {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:8px 4px;
+  cursor:pointer;
+  transition:all 0.2s;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-family:var(--font-ui);
+}
+.nav-tab:active { transform:scale(0.9); }
+.nav-tab.active { color:var(--text); }
+.nav-tab.active .tab-icon { transform:scale(1.1); }
+
+.tab-icon {
+  font-size:22px;
+  transition:transform 0.2s;
+  line-height:1;
+}
+.tab-label {
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.nav-tab.active.tab-home .tab-label { color:var(--cyan); }
+.nav-tab.active.tab-create .tab-label { color:var(--amber); }
+.nav-tab.active.tab-grove .tab-label { color:var(--violet); }
+.nav-tab.active.tab-store .tab-label { color:var(--green); }
+.nav-tab.active.tab-profile .tab-label { color:var(--rose); }
+
+/* active indicator dot */
+.nav-tab.active::after {
+  content:'';
+  position:absolute;
+  bottom:calc(var(--safe-bottom) + 4px);
+  width:4px; height:4px;
+  border-radius:50%;
+}
+.nav-tab { position:relative; }
+.nav-tab.active.tab-home::after { background:var(--cyan); }
+.nav-tab.active.tab-create::after { background:var(--amber); }
+.nav-tab.active.tab-grove::after { background:var(--violet); }
+.nav-tab.active.tab-store::after { background:var(--green); }
+.nav-tab.active.tab-profile::after { background:var(--rose); }
+
+/* ════════════════════════════════
+   HOME SCREEN
+════════════════════════════════ */
+.home-hero {
+  padding:32px 20px 24px;
+  position:relative;
+  overflow:hidden;
+}
+.home-hero::before {
+  content:'';
+  position:absolute;
+  width:300px; height:300px;
+  background:radial-gradient(circle,rgba(0,229,255,0.07),transparent 70%);
+  top:-80px; right:-60px;
+  pointer-events:none;
+}
+
+.home-greeting {
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.home-heading {
+  font-family:var(--font-display);
+  font-size:36px;
+  letter-spacing:-1.5px;
+  line-height:1.0;
+  margin-bottom:6px;
+}
+.home-heading em { font-style:italic; color:var(--cyan); }
+.home-sub { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* quick actions */
+.quick-actions {
+  padding:0 20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.qa-btn {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 16px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.qa-btn:active { transform:scale(0.97); }
+.qa-icon { font-size:24px; }
+.qa-label { font-size:13px; font-weight:700; letter-spacing:-0.2px; }
+.qa-desc { font-size:10px; color:var(--muted); line-height:1.4; }
+.qa-btn.primary { background:linear-gradient(135deg,rgba(0,229,255,0.1),rgba(0,229,255,0.04)); border-color:rgba(0,229,255,0.2); }
+.qa-btn.secondary { background:linear-gradient(135deg,rgba(155,93,229,0.1),rgba(155,93,229,0.04)); border-color:rgba(155,93,229,0.2); }
+
+/* section headers */
+.sec-header {
+  padding:0 20px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.sec-title {
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.sec-more {
+  font-size:11px;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color 0.2s;
+}
+.sec-more:active { color:var(--text); }
+
+/* paper types horizontal scroll */
+.types-scroll {
+  padding:0 20px 24px;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-right:20px;
+}
+.types-scroll::-webkit-scrollbar { display:none; }
+
+.type-chip {
+  flex-shrink:0;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:all 0.2s;
+  min-width:130px;
+}
+.type-chip:active { transform:scale(0.95); }
+.type-chip-icon { font-size:20px; margin-bottom:8px; }
+.type-chip-name { font-size:12px; font-weight:700; margin-bottom:3px; }
+.type-chip-tag { font-family:var(--font-mono); font-size:8px; letter-spacing:1px; }
+
+.type-chip.c-cyan { border-color:rgba(0,229,255,0.15); }
+.type-chip.c-cyan .type-chip-tag { color:var(--cyan); }
+.type-chip.c-violet { border-color:rgba(155,93,229,0.15); }
+.type-chip.c-violet .type-chip-tag { color:var(--violet); }
+.type-chip.c-amber { border-color:rgba(255,190,11,0.15); }
+.type-chip.c-amber .type-chip-tag { color:var(--amber); }
+.type-chip.c-rose { border-color:rgba(255,0,110,0.15); }
+.type-chip.c-rose .type-chip-tag { color:var(--rose); }
+.type-chip.c-green { border-color:rgba(6,214,160,0.15); }
+.type-chip.c-green .type-chip-tag { color:var(--green); }
+
+/* recent papers */
+.papers-list { padding:0 20px 24px; display:flex; flex-direction:column; gap:10px; }
+.paper-item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.paper-item:active { transform:scale(0.98); background:var(--surface2); }
+.paper-thumb {
+  width:44px; height:44px;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+.paper-info { flex:1; min-width:0; }
+.paper-name { font-size:14px; font-weight:700; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.paper-meta { font-size:11px; color:var(--muted); display:flex; gap:8px; }
+.paper-arrow { color:var(--dim); font-size:14px; }
+
+/* ════════════════════════════════
+   CREATE SCREEN
+════════════════════════════════ */
+.create-header {
+  padding:28px 20px 20px;
+}
+.create-heading {
+  font-family:var(--font-display);
+  font-size:32px;
+  letter-spacing:-1.5px;
+  line-height:1.05;
+  margin-bottom:8px;
+}
+.create-heading em { font-style:italic; color:var(--amber); }
+.create-sub { font-size:13px; color:var(--muted); line-height:1.6; }
+
+.create-grid {
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.create-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  cursor:pointer;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.create-card:active { transform:scale(0.96); }
+.create-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.3s; }
+.create-card:active::before { opacity:1; }
+
+.create-card.c-cyan::before { background:radial-gradient(ellipse at 0 0,rgba(0,229,255,0.12),transparent 60%); }
+.create-card.c-violet::before { background:radial-gradient(ellipse at 0 0,rgba(155,93,229,0.12),transparent 60%); }
+.create-card.c-amber::before { background:radial-gradient(ellipse at 0 0,rgba(255,190,11,0.12),transparent 60%); }
+.create-card.c-rose::before { background:radial-gradient(ellipse at 0 0,rgba(255,0,110,0.12),transparent 60%); }
+.create-card.c-green::before { background:radial-gradient(ellipse at 0 0,rgba(6,214,160,0.12),transparent 60%); }
+
+/* seed card full width */
+.create-card.seed-full {
+  grid-column:span 2;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(155,93,229,0.04));
+  border-color:rgba(0,229,255,0.2);
+}
+.seed-full-icon { font-size:36px; flex-shrink:0; }
+.seed-full-text .cc-name { font-size:16px; }
+
+.cc-icon { font-size:24px; margin-bottom:12px; }
+.cc-name { font-size:13px; font-weight:700; margin-bottom:5px; letter-spacing:-0.2px; }
+.cc-desc { font-size:10px; color:var(--muted); line-height:1.5; }
+.cc-tag {
+  margin-top:12px;
+  font-family:var(--font-mono);
+  font-size:8px;
+  letter-spacing:1px;
+  padding:3px 8px;
+  border-radius:3px;
+  display:inline-block;
+  font-weight:600;
+}
+.c-cyan .cc-tag { color:var(--cyan); background:rgba(0,229,255,0.08); }
+.c-violet .cc-tag { color:var(--violet); background:rgba(155,93,229,0.08); }
+.c-amber .cc-tag { color:var(--amber); background:rgba(255,190,11,0.08); }
+.c-rose .cc-tag { color:var(--rose); background:rgba(255,0,110,0.08); }
+.c-green .cc-tag { color:var(--green); background:rgba(6,214,160,0.08); }
+
+/* ════════════════════════════════
+   GROVE SCREEN
+════════════════════════════════ */
+.grove-header {
+  padding:28px 20px 0;
+  position:relative;
+  overflow:hidden;
+}
+.grove-header::before {
+  content:'';
+  position:absolute;
+  width:300px; height:300px;
+  background:radial-gradient(circle,rgba(155,93,229,0.1),transparent 70%);
+  top:-80px; right:-60px;
+  pointer-events:none;
+}
+.grove-label {
+  font-family:var(--font-mono);
+  font-size:9px;
+  letter-spacing:4px;
+  color:var(--violet);
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.grove-label-dot { width:5px; height:5px; border-radius:50%; background:var(--violet); animation:blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+.grove-heading {
+  font-family:var(--font-display);
+  font-size:32px;
+  letter-spacing:-1.5px;
+  line-height:1.0;
+  margin-bottom:20px;
+}
+.grove-heading em { font-style:italic; color:var(--violet); }
+
+/* filter pills */
+.filter-row {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding-bottom:16px;
+  -webkit-overflow-scrolling:touch;
+}
+.filter-row::-webkit-scrollbar { display:none; }
+.filter-pill {
+  flex-shrink:0;
+  padding:7px 14px;
+  border:1px solid var(--border2);
+  border-radius:20px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  background:transparent;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-family:var(--font-ui);
+  white-space:nowrap;
+}
+.filter-pill.active { background:var(--surface2); color:var(--text); border-color:var(--border2); }
+.filter-pill.deep.active { background:rgba(155,93,229,0.1); color:var(--violet); border-color:rgba(155,93,229,0.3); }
+
+/* stellar featured card */
+.stellar-featured {
+  margin:0 20px 20px;
+  background:linear-gradient(135deg,rgba(155,93,229,0.1),rgba(0,229,255,0.04));
+  border:1px solid rgba(155,93,229,0.25);
+  border-radius:20px;
+  padding:24px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.2s;
+}
+.stellar-featured:active { transform:scale(0.98); }
+.stellar-featured::before {
+  content:'';
+  position:absolute;
+  width:200px; height:200px;
+  background:radial-gradient(circle,rgba(155,93,229,0.15),transparent 70%);
+  top:-60px; right:-40px;
+  pointer-events:none;
+}
+.sf-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-mono);
+  font-size:8px;
+  letter-spacing:2px;
+  color:var(--violet);
+  background:rgba(155,93,229,0.1);
+  border:1px solid rgba(155,93,229,0.2);
+  padding:4px 10px;
+  border-radius:8px;
+  margin-bottom:14px;
+}
+.sf-badge-dot { width:4px; height:4px; border-radius:50%; background:var(--violet); animation:blink 1.5s infinite; }
+.sf-title {
+  font-family:var(--font-display);
+  font-size:26px;
+  letter-spacing:-1px;
+  line-height:1.0;
+  margin-bottom:8px;
+}
+.sf-title em { font-style:italic; color:var(--violet); }
+.sf-desc { font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:16px; }
+.sf-enter {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  background:var(--violet);
+  color:white;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.5px;
+  border:none;
+  cursor:pointer;
+  font-family:var(--font-ui);
+  transition:all 0.2s;
+}
+.sf-enter:active { background:#b06ff0; transform:scale(0.97); }
+
+/* universe cards */
+.universe-row {
+  padding:0 20px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.u-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.u-card:active { transform:scale(0.96); background:var(--surface2); }
+.u-icon { font-size:24px; margin-bottom:10px; }
+.u-name { font-size:13px; font-weight:700; margin-bottom:4px; letter-spacing:-0.2px; }
+.u-desc { font-size:10px; color:var(--muted); line-height:1.5; margin-bottom:10px; }
+.u-tag { font-family:var(--font-mono); font-size:8px; letter-spacing:1px; }
+.u-card.u-cyan .u-tag { color:var(--cyan); }
+.u-card.u-amber .u-tag { color:var(--amber); }
+
+/* store cards */
+.store-scroll {
+  padding:0 20px 24px;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.store-scroll::-webkit-scrollbar { display:none; }
+.store-card-h {
+  flex-shrink:0;
+  width:160px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.store-card-h:active { transform:scale(0.96); }
+.sc-thumb { height:100px; display:flex; align-items:center; justify-content:center; font-size:32px; }
+.sc-info { padding:12px; }
+.sc-name { font-size:12px; font-weight:700; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sc-author { font-size:9px; color:var(--muted); font-family:var(--font-mono); margin-bottom:8px; }
+.sc-price { font-family:var(--font-mono); font-size:11px; font-weight:600; }
+.sc-price.free { color:var(--green); }
+.sc-price.paid { color:var(--amber); }
+
+/* locked cards */
+.locked-row {
+  padding:0 20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+}
+.locked-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  opacity:0.4;
+}
+.locked-icon { font-size:18px; margin-bottom:6px; }
+.locked-name { font-size:10px; font-weight:600; margin-bottom:3px; }
+.locked-hint { font-size:8px; color:var(--dim); font-family:var(--font-mono); }
+
+/* ════════════════════════════════
+   STORE SCREEN
+════════════════════════════════ */
+.store-header {
+  padding:28px 20px 16px;
+}
+.store-heading {
+  font-family:var(--font-display);
+  font-size:32px;
+  letter-spacing:-1.5px;
+  line-height:1.0;
+  margin-bottom:6px;
+}
+.store-heading em { font-style:italic; color:var(--green); }
+.store-sub { font-size:13px; color:var(--muted); }
+
+.store-grid-main {
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.sg-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.sg-card:active { transform:scale(0.97); }
+.sg-thumb { height:110px; display:flex; align-items:center; justify-content:center; font-size:36px; position:relative; }
+.sg-thumb::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 50%,var(--surface) 100%); }
+.sg-info { padding:12px; }
+.sg-name { font-size:13px; font-weight:700; margin-bottom:3px; }
+.sg-author { font-size:9px; color:var(--muted); font-family:var(--font-mono); margin-bottom:8px; }
+.sg-row { display:flex; align-items:center; justify-content:space-between; }
+.sg-price { font-family:var(--font-mono); font-size:11px; font-weight:600; }
+.sg-price.free { color:var(--green); }
+.sg-price.paid { color:var(--amber); }
+.sg-stats { font-size:9px; color:var(--dim); display:flex; gap:6px; }
+.sg-type { display:inline-block; margin-top:6px; font-family:var(--font-mono); font-size:8px; letter-spacing:1px; padding:2px 6px; border-radius:3px; color:var(--muted); background:var(--surface2); }
+
+/* ════════════════════════════════
+   PROFILE SCREEN
+════════════════════════════════ */
+.profile-header {
+  padding:28px 20px 24px;
+  text-align:center;
+}
+.profile-avatar {
+  width:72px; height:72px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display);
+  font-size:28px;
+  margin:0 auto 14px;
+  color:white;
+}
+.profile-name { font-family:var(--font-display); font-size:24px; letter-spacing:-0.5px; margin-bottom:4px; }
+.profile-handle { font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-bottom:16px; }
+.profile-plan {
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:2px;
+  color:var(--cyan); background:rgba(0,229,255,0.08);
+  border:1px solid rgba(0,229,255,0.2);
+  padding:5px 14px; border-radius:20px;
+}
+
+.profile-stats {
+  margin:0 20px 24px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  text-align:center;
+}
+.ps-val { font-family:var(--font-display); font-size:28px; letter-spacing:-1px; }
+.ps-key { font-family:var(--font-mono); font-size:8px; letter-spacing:2px; color:var(--muted); margin-top:2px; text-transform:uppercase; }
+
+.menu-list { padding:0 20px; display:flex; flex-direction:column; gap:8px; }
+.menu-item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  display:flex; align-items:center; gap:14px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.menu-item:active { background:var(--surface2); transform:scale(0.98); }
+.menu-icon { font-size:20px; width:36px; height:36px; border-radius:10px; background:var(--surface2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.menu-text { flex:1; }
+.menu-name { font-size:13px; font-weight:600; margin-bottom:2px; }
+.menu-sub { font-size:11px; color:var(--muted); }
+.menu-arrow { color:var(--dim); }
+
+/* ── MESH PULSE BAR ── */
+.mesh-bar {
+  margin:20px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.mesh-stat { flex:1; text-align:center; }
+.mesh-val { font-family:var(--font-display); font-size:22px; letter-spacing:-0.5px; }
+.mesh-val.c { color:var(--cyan); }
+.mesh-val.v { color:var(--violet); }
+.mesh-val.g { color:var(--green); }
+.mesh-key { font-family:var(--font-mono); font-size:8px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+.mesh-divider { width:1px; height:30px; background:var(--border); }
+.mesh-live { display:flex; align-items:center; gap:5px; font-family:var(--font-mono); font-size:8px; color:var(--muted); }
+.mesh-dot { width:5px; height:5px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); animation:blink 1.5s infinite; }
+
+/* ── UPGRADE BANNER ── */
+.upgrade-banner {
+  margin:0 20px 20px;
+  background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(155,93,229,0.06));
+  border:1px solid rgba(0,229,255,0.15);
+  border-radius:16px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+}
+.upgrade-banner:active { transform:scale(0.98); }
+.upgrade-icon { font-size:28px; flex-shrink:0; }
+.upgrade-text { flex:1; }
+.upgrade-title { font-size:14px; font-weight:700; margin-bottom:3px; }
+.upgrade-sub { font-size:11px; color:var(--muted); }
+.upgrade-arrow { color:var(--cyan); font-size:18px; }
+
+/* ── DESKTOP LAYOUT ── */
+@media(min-width:768px) {
+  .app { flex-direction:row; }
+  .bottom-nav {
+    display:flex;
+    flex-direction:column;
+    width:72px;
+    height:100%;
+    border-top:none;
+    border-right:1px solid var(--border);
+    grid-template-columns:unset;
+    padding-bottom:0;
+  }
+  .nav-tab { flex:none; padding:16px 0; width:100%; }
+  .nav-tab::after { display:none; }
+  .top-nav { display:none; }
+  .main-area { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+  .content { flex:1; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP NAV (mobile only) -->
+  <div class="top-nav">
+    <div class="top-logo">Paper<span class="logo-dot"></span></div>
+    <div class="top-actions">
+      <button class="top-btn" onclick="showSearch()">🔍</button>
+      <button class="top-btn accent" onclick="goTo('create')">+</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+
+    <!-- ── HOME ── -->
+    <div class="screen active" id="screen-home">
+      <div class="home-hero">
+        <div class="home-greeting">GOOD MORNING</div>
+        <div class="home-heading">What are<br>you <em>making</em>?</div>
+        <div class="home-sub">Your workspace. Your papers. Your mesh.</div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="qa-btn primary" onclick="goTo('create')">
+          <div class="qa-icon">✦</div>
+          <div class="qa-label">New Paper</div>
+          <div class="qa-desc">Start something from scratch</div>
+        </div>
+        <div class="qa-btn secondary" onclick="goTo('grove')">
+          <div class="qa-icon">🌿</div>
+          <div class="qa-label">The Grove</div>
+          <div class="qa-desc">Browse what others made</div>
+        </div>
+      </div>
+
+      <div class="mesh-bar">
+        <div class="mesh-stat"><div class="mesh-val c" id="node-count">5</div><div class="mesh-key">Nodes</div></div>
+        <div class="mesh-divider"></div>
+        <div class="mesh-stat"><div class="mesh-val v" id="paper-count">—</div><div class="mesh-key">Papers</div></div>
+        <div class="mesh-divider"></div>
+        <div class="mesh-stat"><div class="mesh-val g" id="coherence">—</div><div class="mesh-key">Coherence</div></div>
+        <div class="mesh-live"><span class="mesh-dot"></span>LIVE</div>
+      </div>
+
+      <div class="sec-header">
+        <div class="sec-title">Paper Types</div>
+        <div class="sec-more" onclick="goTo('create')">See all →</div>
+      </div>
+      <div class="types-scroll">
+        <div class="type-chip c-cyan" onclick="createPaper('seed')">
+          <div class="type-chip-icon">🌱</div>
+          <div class="type-chip-name">Paper Seed</div>
+          <div class="type-chip-tag">BOOTSTRAP</div>
+        </div>
+        <div class="type-chip c-violet" onclick="createPaper('worlds')">
+          <div class="type-chip-icon">🌐</div>
+          <div class="type-chip-name">Worlds</div>
+          <div class="type-chip-tag">SPATIAL</div>
+        </div>
+        <div class="type-chip c-rose" onclick="createPaper('evo')">
+          <div class="type-chip-icon">🧬</div>
+          <div class="type-chip-name">Paper Evo</div>
+          <div class="type-chip-tag">EVOLVING</div>
+        </div>
+        <div class="type-chip c-amber" onclick="createPaper('loom')">
+          <div class="type-chip-icon">🕸</div>
+          <div class="type-chip-name">Paper Loom</div>
+          <div class="type-chip-tag">WOVEN</div>
+        </div>
+        <div class="type-chip c-green" onclick="createPaper('companion')">
+          <div class="type-chip-icon">🤖</div>
+          <div class="type-chip-name">Companion</div>
+          <div class="type-chip-tag">AGENTS</div>
+        </div>
+        <div class="type-chip c-cyan" onclick="createPaper('notebook')">
+          <div class="type-chip-icon">📖</div>
+          <div class="type-chip-name">Notebook</div>
+          <div class="type-chip-tag">NARRATIVE</div>
+        </div>
+        <div class="type-chip c-violet" onclick="createPaper('cardstock')">
+          <div class="type-chip-icon">🃏</div>
+          <div class="type-chip-name">Cardstock</div>
+          <div class="type-chip-tag">TEMPLATES</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <div class="sec-title">Recent Papers</div>
+        <div class="sec-more">View all →</div>
+      </div>
+      <div class="papers-list">
+        <div class="paper-item">
+          <div class="paper-thumb" style="background:rgba(0,229,255,0.08)">🌐</div>
+          <div class="paper-info">
+            <div class="paper-name">My First World</div>
+            <div class="paper-meta"><span>Worlds</span><span>·</span><span>Draft</span></div>
+          </div>
+          <div class="paper-arrow">›</div>
+        </div>
+        <div class="paper-item">
+          <div class="paper-thumb" style="background:rgba(155,93,229,0.08)">📖</div>
+          <div class="paper-info">
+            <div class="paper-name">Dev Journal</div>
+            <div class="paper-meta"><span>Notebook</span><span>·</span><span>Active</span></div>
+          </div>
+          <div class="paper-arrow">›</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CREATE ── -->
+    <div class="screen" id="screen-create">
+      <div class="create-header">
+        <div class="create-heading">Pick a paper.<br><em>Start now.</em></div>
+        <div class="create-sub">Every paper opens immediately. No setup required.</div>
+      </div>
+
+      <div class="create-grid">
+        <div class="create-card seed-full c-cyan" onclick="createPaper('seed')">
+          <div class="seed-full-icon">🌱</div>
+          <div class="seed-full-text">
+            <div class="cc-name">Paper Seed</div>
+            <div class="cc-desc">No backend? Seed bootstraps everything automatically.</div>
+            <span class="cc-tag">FREE · BOOTSTRAP</span>
+          </div>
+        </div>
+
+        <div class="create-card c-violet" onclick="createPaper('worlds')">
+          <div class="cc-icon">🌐</div>
+          <div class="cc-name">Paper Worlds</div>
+          <div class="cc-desc">Build 3D spaces with living agents.</div>
+          <span class="cc-tag">SPATIAL</span>
+        </div>
+
+        <div class="create-card c-rose" onclick="createPaper('evo')">
+          <div class="cc-icon">🧬</div>
+          <div class="cc-name">Paper Evo</div>
+          <div class="cc-desc">Self-evolving papers that grow over time.</div>
+          <span class="cc-tag">EVOLVING</span>
+        </div>
+
+        <div class="create-card c-amber" onclick="createPaper('loom')">
+          <div class="cc-icon">🕸</div>
+          <div class="cc-name">Paper Loom</div>
+          <div class="cc-desc">Weave multiple paper types together.</div>
+          <span class="cc-tag">WOVEN</span>
+        </div>
+
+        <div class="create-card c-green" onclick="createPaper('companion')">
+          <div class="cc-icon">🤖</div>
+          <div class="cc-name">Paper Companion</div>
+          <div class="cc-desc">Deploy AI agents. Hire or build your own.</div>
+          <span class="cc-tag">AGENTS</span>
+        </div>
+
+        <div class="create-card c-cyan" onclick="createPaper('notebook')">
+          <div class="cc-icon">📖</div>
+          <div class="cc-name">Notebook</div>
+          <div class="cc-desc">Version-controlled narrative lab.</div>
+          <span class="cc-tag">NARRATIVE</span>
+        </div>
+
+        <div class="create-card c-violet" onclick="createPaper('cardstock')">
+          <div class="cc-icon">🃏</div>
+          <div class="cc-name">Cardstock</div>
+          <div class="cc-desc">Templates that earn while you sleep.</div>
+          <span class="cc-tag">TEMPLATES</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GROVE ── -->
+    <div class="screen" id="screen-grove">
+      <div class="grove-header">
+        <div class="grove-label"><span class="grove-label-dot"></span>THE GROVE</div>
+        <div class="grove-heading">Where papers<br><em>come alive</em></div>
+      </div>
+
+      <div style="padding:0 20px 16px;">
+        <div class="filter-row">
+          <button class="filter-pill active" onclick="setFilter(this,'all')">Everything</button>
+          <button class="filter-pill" onclick="setFilter(this,'free')">Free</button>
+          <button class="filter-pill" onclick="setFilter(this,'paid')">Paid</button>
+          <button class="filter-pill" onclick="setFilter(this,'worlds')">Worlds</button>
+          <button class="filter-pill" onclick="setFilter(this,'agents')">Agents</button>
+          <button class="filter-pill deep" onclick="setFilter(this,'deep')">✦ Go Deeper</button>
+        </div>
+      </div>
+
+      <!-- Stellar featured -->
+      <div class="stellar-featured" onclick="openStellar()">
+        <div class="sf-badge"><span class="sf-badge-dot"></span>STELLAR PROXIMOLOGY</div>
+        <div class="sf-title">The map that<br><em>finds you</em></div>
+        <div class="sf-desc">Your birth data is a dataset. Run experiments on your own field — not a reading, a lab.</div>
+        <button class="sf-enter">Enter ✦</button>
+      </div>
+
+      <!-- YOU-N-I-VERSE + Resonance -->
+      <div class="sec-header">
+        <div class="sec-title">Also in the Grove</div>
+      </div>
+      <div class="universe-row">
+        <div class="u-card u-cyan" onclick="openUniverse()">
+          <div class="u-icon">◈</div>
+          <div class="u-name">YOU·N·I·VERSE</div>
+          <div class="u-desc">Go inward. Your field, your agents, your signature.</div>
+          <div class="u-tag" style="color:var(--cyan);">SELF · FIELD</div>
+        </div>
+        <div class="u-card u-amber" onclick="openResonance()">
+          <div class="u-icon">⟡</div>
+          <div class="u-name">Resonance Network</div>
+          <div class="u-desc">Go outward. Find people whose fields align.</div>
+          <div class="u-tag" style="color:var(--amber);">CONNECT · MATCH</div>
+        </div>
+      </div>
+
+      <!-- Community papers -->
+      <div class="sec-header">
+        <div class="sec-title">Community Papers</div>
+        <div class="sec-more" onclick="goTo('store')">See all →</div>
+      </div>
+      <div class="store-scroll">
+        <div class="store-card-h">
+          <div class="sc-thumb" style="background:linear-gradient(135deg,#080818,#150830)">🌐</div>
+          <div class="sc-info">
+            <div class="sc-name">Crystal Forest</div>
+            <div class="sc-author">@axiom</div>
+            <div class="sc-price paid">$4.99</div>
+          </div>
+        </div>
+        <div class="store-card-h">
+          <div class="sc-thumb" style="background:linear-gradient(135deg,#080f08,#0a2010)">🧬</div>
+          <div class="sc-info">
+            <div class="sc-name">Evo Starter Kit</div>
+            <div class="sc-author">@foundry</div>
+            <div class="sc-price free">Free</div>
+          </div>
+        </div>
+        <div class="store-card-h">
+          <div class="sc-thumb" style="background:linear-gradient(135deg,#0f0808,#200810)">⚡</div>
+          <div class="sc-info">
+            <div class="sc-name">Portfolio Min.</div>
+            <div class="sc-author">@mira</div>
+            <div class="sc-price paid">$2.00</div>
+          </div>
+        </div>
+        <div class="store-card-h">
+          <div class="sc-thumb" style="background:linear-gradient(135deg,#0a0814,#160a28)">🤖</div>
+          <div class="sc-info">
+            <div class="sc-name">Resume Agent</div>
+            <div class="sc-author">@paper</div>
+            <div class="sc-price paid">$9.99/mo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Locked deeper items -->
+      <div class="sec-header">
+        <div class="sec-title">// The deeper grove</div>
+      </div>
+      <div class="locked-row">
+        <div class="locked-card">
+          <div class="locked-icon">◈</div>
+          <div class="locked-name">???</div>
+          <div class="locked-hint">// enter first</div>
+        </div>
+        <div class="locked-card">
+          <div class="locked-icon">◈</div>
+          <div class="locked-name">???</div>
+          <div class="locked-hint">// enter first</div>
+        </div>
+        <div class="locked-card">
+          <div class="locked-icon">◈</div>
+          <div class="locked-name">???</div>
+          <div class="locked-hint">// enter first</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STORE ── -->
+    <div class="screen" id="screen-store">
+      <div class="store-header">
+        <div class="store-heading">Made by real people.<br><em>Owned by them.</em></div>
+        <div class="store-sub">Browse, fork, and buy what others made.</div>
+      </div>
+
+      <div style="padding:0 20px 16px;">
+        <div class="filter-row">
+          <button class="filter-pill active">All</button>
+          <button class="filter-pill">Free</button>
+          <button class="filter-pill">Worlds</button>
+          <button class="filter-pill">Templates</button>
+          <button class="filter-pill">Agents</button>
+          <button class="filter-pill">Evo</button>
+        </div>
+      </div>
+
+      <div class="store-grid-main">
+        <div class="sg-card">
+          <div class="sg-thumb" style="background:linear-gradient(135deg,#080818,#150830)">🌐</div>
+          <div class="sg-info">
+            <div class="sg-name">Crystal Forest World</div>
+            <div class="sg-author">@axiom</div>
+            <div class="sg-row"><span class="sg-price paid">$4.99</span><div class="sg-stats"><span>↗240</span><span>⑂18</span></div></div>
+            <span class="sg-type">WORLDS</span>
+          </div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-thumb" style="background:linear-gradient(135deg,#080f08,#0a2010)">🧬</div>
+          <div class="sg-info">
+            <div class="sg-name">Evo Starter Kit</div>
+            <div class="sg-author">@foundry</div>
+            <div class="sg-row"><span class="sg-price free">Free</span><div class="sg-stats"><span>↗1.2k</span><span>⑂94</span></div></div>
+            <span class="sg-type">EVO</span>
+          </div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-thumb" style="background:linear-gradient(135deg,#0f0808,#200810)">⚡</div>
+          <div class="sg-info">
+            <div class="sg-name">Portfolio Minimal</div>
+            <div class="sg-author">@mira</div>
+            <div class="sg-row"><span class="sg-price paid">$2.00</span><div class="sg-stats"><span>↗580</span><span>⑂43</span></div></div>
+            <span class="sg-type">CARDSTOCK</span>
+          </div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-thumb" style="background:linear-gradient(135deg,#0a0814,#160a28)">🤖</div>
+          <div class="sg-info">
+            <div class="sg-name">Resume Agent Pro</div>
+            <div class="sg-author">@paper</div>
+            <div class="sg-row"><span class="sg-price paid">$9.99/mo</span><div class="sg-stats"><span>↗340</span><span>⑂12</span></div></div>
+            <span class="sg-type">COMPANION</span>
+          </div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-thumb" style="background:linear-gradient(135deg,#0a0f0a,#0a1a14)">📖</div>
+          <div class="sg-info">
+            <div class="sg-name">Dev Journey Log</div>
+            <div class="sg-author">@nori</div>
+            <div class="sg-row"><span class="sg-price free">Free</span><div class="sg-stats"><span>↗820</span><span>⑂67</span></div></div>
+            <span class="sg-type">NOTEBOOK</span>
+          </div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-thumb" style="background:linear-gradient(135deg,#06080f,#080f1a)">🌱</div>
+          <div class="sg-info">
+            <div class="sg-name">Seed Boilerplate</div>
+            <div class="sg-author">@paper</div>
+            <div class="sg-row"><span class="sg-price free">Free</span><div class="sg-stats"><span>↗2.1k</span><span>⑂188</span></div></div>
+            <span class="sg-type">SEED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div class="screen" id="screen-profile">
+      <div class="profile-header">
+        <div class="profile-avatar">C</div>
+        <div class="profile-name">Celestial</div>
+        <div class="profile-handle">@celestial · paper.mesh</div>
+        <div class="profile-plan">✦ BUILDER PLAN</div>
+      </div>
+
+      <div class="profile-stats">
+        <div><div class="ps-val" style="color:var(--cyan)">7</div><div class="ps-key">Papers</div></div>
+        <div><div class="ps-val" style="color:var(--violet)">3</div><div class="ps-key">Published</div></div>
+        <div><div class="ps-val" style="color:var(--amber)">$0</div><div class="ps-key">Earned</div></div>
+      </div>
+
+      <div class="upgrade-banner">
+        <div class="upgrade-icon">⚡</div>
+        <div class="upgrade-text">
+          <div class="upgrade-title">Upgrade to Team</div>
+          <div class="upgrade-sub">Unlock team workspaces, model training, and Foundry access</div>
+        </div>
+        <div class="upgrade-arrow">›</div>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-icon">📄</div>
+          <div class="menu-text"><div class="menu-name">My Papers</div><div class="menu-sub">7 papers · 3 published</div></div>
+          <div class="menu-arrow">›</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">💰</div>
+          <div class="menu-text"><div class="menu-name">Revenue</div><div class="menu-sub">Dashboard & payouts</div></div>
+          <div class="menu-arrow">›</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🤖</div>
+          <div class="menu-text"><div class="menu-name">My Agents</div><div class="menu-sub">Paper Companion agents</div></div>
+          <div class="menu-arrow">›</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🔗</div>
+          <div class="menu-text"><div class="menu-name">Mesh Identity</div><div class="menu-sub">Your federated node address</div></div>
+          <div class="menu-arrow">›</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">⚙️</div>
+          <div class="menu-text"><div class="menu-name">Settings</div><div class="menu-sub">Account, privacy, billing</div></div>
+          <div class="menu-arrow">›</div>
+        </div>
+      </div>
+
+      <!-- quiet foundry link — just for you -->
+      <div style="padding:32px 20px 8px;text-align:center;">
+        <a href="/foundry.html" style="font-family:var(--font-mono);font-size:9px;color:var(--dim);letter-spacing:2px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--muted)'" onmouseout="this.style.color='var(--dim)'">// foundry</a>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-tab tab-home active" onclick="goTo('home')">
+      <span class="tab-icon">⌂</span>
+      <span class="tab-label">Home</span>
+    </button>
+    <button class="nav-tab tab-create" onclick="goTo('create')">
+      <span class="tab-icon">✦</span>
+      <span class="tab-label">Create</span>
+    </button>
+    <button class="nav-tab tab-grove" onclick="goTo('grove')">
+      <span class="tab-icon">🌿</span>
+      <span class="tab-label">Grove</span>
+    </button>
+    <button class="nav-tab tab-store" onclick="goTo('store')">
+      <span class="tab-icon">◈</span>
+      <span class="tab-label">Store</span>
+    </button>
+    <button class="nav-tab tab-profile" onclick="goTo('profile')">
+      <span class="tab-icon">◎</span>
+      <span class="tab-label">Profile</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<script>
+// ── NAVIGATION ──
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  document.querySelector('.tab-' + screen).classList.add('active');
+  document.getElementById('content').scrollTo(0, 0);
+}
+
+function createPaper(type) {
+  // Wire to create flow
+  alert('Opening ' + type + ' paper...\n\n(Wire to create.html?type=' + type + ')');
+}
+
+function openStellar() {
+  window.location.href = '/stellar.html';
+}
+function openUniverse() {
+  alert('YOU-N-I-VERSE coming soon');
+}
+function openResonance() {
+  alert('Resonance Network coming soon');
+}
+function showSearch() {
+  alert('Search coming soon');
+}
+
+function setFilter(btn, type) {
+  btn.closest('.filter-row').querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── MESH PULSE (wire to paper-mesh-1.js) ──
+// PaperMesh.connect('paper-app', {
+//   onPulse: (data) => {
+//     document.getElementById('node-count').textContent = data.active_users || 5;
+//     document.getElementById('coherence').textContent = Math.round(data.coherence_score * 100) + '%';
+//   }
+// });
+</script>
+<a href="/settings.html" style="position:fixed;top:calc(env(safe-area-inset-top,0px)+12px);right:16px;z-index:200;width:36px;height:36px;border-radius:50%;background:rgba(9,9,26,.88);border:1px solid rgba(155,93,229,.2);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;backdrop-filter:blur(12px)" title="Settings">⚙</a>
+</body>
+</html>

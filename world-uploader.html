@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- THEME SYSTEM — injected at startup before any render -->
+<script>
+(function(){
+  const T={default:{v:{'--void':'#04040c','--surface':'#09091a','--surface2':'#0e0e22','--accent':'#9b5de5','--accent2':'#b06ff0','--accent3':'#00e5ff','--border':'rgba(155,93,229,0.1)','--border2':'rgba(155,93,229,0.22)','--text':'#e8e4f0','--muted':'#5a5570','--dim':'#2a2840','--glow':'155,93,229'}},
+  venom:{v:{'--void':'#050005','--surface':'#0f0208','--surface2':'#18030d','--accent':'#dc143c','--accent2':'#ff1a4a','--accent3':'#ff4444','--border':'rgba(220,20,60,0.12)','--border2':'rgba(220,20,60,0.28)','--text':'#f0e4e6','--muted':'#6b4048','--dim':'#3a1520','--glow':'220,20,60'}},
+  echo:{v:{'--void':'#020f0c','--surface':'#051a14','--surface2':'#09251c','--accent':'#14b8a6','--accent2':'#2dd4c0','--accent3':'#6ee7df','--border':'rgba(20,184,166,0.12)','--border2':'rgba(20,184,166,0.28)','--text':'#e4f0ee','--muted':'#3d6b63','--dim':'#193d36','--glow':'20,184,166'}},
+  prime:{v:{'--void':'#020810','--surface':'#04101e','--surface2':'#07182b','--accent':'#3b82f6','--accent2':'#60a5fa','--accent3':'#00e5ff','--border':'rgba(59,130,246,0.12)','--border2':'rgba(59,130,246,0.28)','--text':'#e4ecf0','--muted':'#3d5a70','--dim':'#172638','--glow':'59,130,246'}},
+  softcore:{v:{'--void':'#100408','--surface':'#1a080e','--surface2':'#250d14','--accent':'#fb7185','--accent2':'#f9a8d4','--accent3':'#fdba74','--border':'rgba(251,113,133,0.12)','--border2':'rgba(251,113,133,0.28)','--text':'#f0e8ea','--muted':'#7a4a52','--dim':'#3d1a22','--glow':'251,113,133'}}};
+  const n=localStorage.getItem('yuni_theme')||'default';
+  const t=T[n]||T.default;
+  const r=document.documentElement;
+  Object.entries(t.v).forEach(([k,v])=>r.style.setProperty(k,v));
+  r.style.setProperty('--violet',t.v['--accent']);
+  r.style.setProperty('--vbright',t.v['--accent2']);
+  r.style.setProperty('--cyan',t.v['--accent3']);
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04040c">
+<title>YOU·N·I·VERSE — World Uploader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #04040c; --surface: #09091a; --surface2: #0e0e22;
+  --border: rgba(155,93,229,0.1); --border2: rgba(155,93,229,0.25);
+  --text: #e8e4f0; --muted: #5a5570; --dim: #2a2840;
+  --violet: #9b5de5; --vbright: #b06ff0;
+  --cyan: #00e5ff; --amber: #ffbe0b; --green: #06d6a0; --rose: #ff006e;
+  --font-d: 'Instrument Serif', serif;
+  --font-u: 'Syne', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--void);color:var(--text);font-family:var(--font-u);min-height:100vh;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5;}
+
+.top-nav{position:sticky;top:0;z-index:100;background:rgba(4,4,12,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:var(--font-d);font-size:18px;}
+.nav-logo em{font-style:italic;color:var(--violet);}
+.nav-links{display:flex;gap:16px;}
+.nav-link{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;border:1px solid transparent;}
+.nav-link:hover{color:var(--text);border-color:var(--border);}
+.nav-link.active{color:var(--cyan);border-color:rgba(0,229,255,0.2);}
+
+.container{max-width:1100px;margin:0 auto;padding:32px 24px;}
+
+/* Hero */
+.hero{text-align:center;padding:48px 0 40px;}
+.hero-label{font-family:var(--font-m);font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;}
+.hero-title{font-family:var(--font-d);font-size:48px;letter-spacing:-2px;line-height:1.0;margin-bottom:12px;}
+.hero-title em{font-style:italic;color:var(--violet);}
+.hero-sub{font-size:14px;color:var(--muted);line-height:1.7;max-width:500px;margin:0 auto;}
+
+/* Drop zone */
+.drop-zone{margin:32px 0;border:2px dashed var(--border2);border-radius:24px;padding:60px 40px;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(155,93,229,0.02);position:relative;overflow:hidden;}
+.drop-zone::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(155,93,229,0.06),transparent 70%);opacity:0;transition:opacity 0.3s;}
+.drop-zone:hover::before,.drop-zone.dragover::before{opacity:1;}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--violet);background:rgba(155,93,229,0.05);}
+.dz-icon{font-size:48px;margin-bottom:16px;}
+.dz-title{font-family:var(--font-d);font-size:24px;letter-spacing:-0.5px;margin-bottom:8px;}
+.dz-title em{font-style:italic;color:var(--violet);}
+.dz-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+.dz-types{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.dz-type{font-family:var(--font-m);font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;border:1px solid var(--border);}
+input[type="file"]{display:none;}
+
+/* Classification legend */
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:32px;}
+.leg-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.leg-glyph{font-size:22px;margin-bottom:6px;}
+.leg-name{font-size:11px;font-weight:700;margin-bottom:2px;}
+.leg-desc{font-size:10px;color:var(--muted);line-height:1.4;}
+
+/* Upload queue */
+.queue-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.queue-title{font-family:var(--font-m);font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.queue-clear{font-family:var(--font-m);font-size:9px;color:var(--muted);background:transparent;border:1px solid var(--border);padding:5px 12px;border-radius:6px;cursor:pointer;transition:all 0.2s;}
+.queue-clear:hover{color:var(--text);border-color:var(--border2);}
+
+.upload-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;}
+.upload-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;transition:all 0.3s;}
+.upload-item.processing{border-color:rgba(0,229,255,0.2);background:rgba(0,229,255,0.02);}
+.upload-item.placed{border-color:rgba(6,214,160,0.2);background:rgba(6,214,160,0.02);}
+.upload-item.error{border-color:rgba(255,0,110,0.2);}
+.ui-glyph{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ui-info{flex:1;min-width:0;}
+.ui-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;}
+.ui-meta{font-family:var(--font-m);font-size:9px;color:var(--muted);letter-spacing:1px;}
+.ui-status{flex-shrink:0;text-align:right;}
+.ui-status-text{font-family:var(--font-m);font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:3px;}
+.status-pending{color:var(--muted);background:rgba(255,255,255,0.04);}
+.status-classifying{color:var(--amber);background:rgba(255,190,11,0.08);}
+.status-placing{color:var(--cyan);background:rgba(0,229,255,0.08);}
+.status-live{color:var(--green);background:rgba(6,214,160,0.08);}
+.status-error{color:var(--rose);background:rgba(255,0,110,0.08);}
+
+/* Building result */
+.building-result{background:linear-gradient(135deg,rgba(155,93,229,0.08),rgba(0,229,255,0.04));border:1px solid var(--border2);border-radius:16px;padding:16px;margin-top:10px;display:none;}
+.br-title{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--violet);text-transform:uppercase;margin-bottom:8px;}
+.br-name{font-family:var(--font-d);font-size:18px;letter-spacing:-0.3px;margin-bottom:4px;}
+.br-meta{font-size:11px;color:var(--muted);line-height:1.6;}
+.br-sentence{font-size:12px;color:var(--text);line-height:1.7;font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+
+/* World map preview */
+.world-map{margin:32px 0;}
+.world-map-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.wm-title{font-family:var(--font-d);font-size:22px;letter-spacing:-0.5px;}
+.wm-title em{font-style:italic;color:var(--violet);}
+.city-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.city-col{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;}
+.city-name{font-family:var(--font-m);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;font-weight:700;}
+.city-Mind .city-name{color:var(--cyan);}
+.city-Body .city-name{color:var(--green);}
+.city-Heart .city-name{color:var(--rose);}
+.city-Soul .city-name{color:var(--violet);}
+.city-Spirit .city-name{color:var(--amber);}
+.city-buildings{display:flex;flex-direction:column;gap:6px;}
+.city-building{font-size:10px;color:var(--muted);padding:6px 8px;background:rgba(255,255,255,0.02);border-radius:6px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;}
+.city-building:hover{color:var(--text);border-color:var(--border2);}
+.city-building.new{border-color:var(--violet);color:var(--violet);background:rgba(155,93,229,0.06);animation:pulse-new 2s infinite;}
+@keyframes pulse-new{0%,100%{opacity:1}50%{opacity:0.6}}
+.city-empty{font-size:10px;color:var(--dim);font-style:italic;}
+
+/* Upload all button */
+.upload-all-row{display:flex;gap:10px;margin-bottom:32px;}
+.btn-primary{padding:13px 28px;background:var(--violet);color:white;border:none;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;font-family:var(--font-u);letter-spacing:0.3px;transition:all 0.2s;}
+.btn-primary:active{background:var(--vbright);transform:scale(0.97);}
+.btn-secondary{padding:13px 20px;background:transparent;color:var(--muted);border:1px solid var(--border2);border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font-u);transition:all 0.2s;}
+.btn-secondary:hover{color:var(--text);border-color:var(--violet);}
+
+/* Status bar */
+.status-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(4,4,12,0.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:12px;font-family:var(--font-m);font-size:10px;z-index:100;}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+.sb-text{color:var(--muted);}
+.sb-count{margin-left:auto;color:var(--violet);}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-logo">YOU·N·I·<em>VERSE</em></div>
+  <div class="nav-links">
+    <a href="/younivverse-v2.html" class="nav-link">← Verse</a>
+    <a href="#" class="nav-link active">World Upload</a>
+    <a href="/stellar-app.html" class="nav-link">Stellar</a>
+    <a href="/foundry.html" class="nav-link">Foundry</a>
+  </div>
+<a href="/settings.html" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:200;width:38px;height:38px;border-radius:50%;background:rgba(9,9,26,0.85);border:1px solid rgba(var(--glow,155,93,229),0.2);display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;backdrop-filter:blur(12px)" title="Settings">⚙</a></nav>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label">World Upload System</div>
+    <div class="hero-title">Drop files.<br><em>Build worlds.</em></div>
+    <div class="hero-sub">Everything you upload becomes a building in your Indyverse. The system classifies it, places it in the right city, and connects it to the gate it resonates with.</div>
+  </div>
+
+  <!-- Drop Zone -->
+  <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+    <input type="file" id="file-input" multiple accept="*/*">
+    <div class="dz-icon">⬡</div>
+    <div class="dz-title">Drop files into the <em>verse</em></div>
+    <div class="dz-sub">Anything you drop here gets classified, placed in a city, and becomes a building.<br>Code → Engine temples. Docs → Knowledge libraries. Data → World nodes. Agents → Living gnomes.</div>
+    <div class="dz-types">
+      <span class="dz-type" style="color:var(--violet)">◈ .py .ts .js</span>
+      <span class="dz-type" style="color:var(--cyan)">◯ .html .jsx .tsx</span>
+      <span class="dz-type" style="color:var(--amber)">◆ .json agents</span>
+      <span class="dz-type" style="color:var(--green)">⬡ .md docs</span>
+      <span class="dz-type" style="color:var(--muted)">◉ .csv data</span>
+      <span class="dz-type" style="color:var(--rose)">📦 .zip worlds</span>
+    </div>
+  </div>
+
+  <!-- Classification Legend -->
+  <div class="legend">
+    <div class="leg-item">
+      <div class="leg-glyph">◈</div>
+      <div class="leg-name" style="color:var(--violet)">ENGINE</div>
+      <div class="leg-desc">Core mechanics & logic. Goes to Mind City.</div>
+    </div>
+    <div class="leg-item">
+      <div class="leg-glyph">◯</div>
+      <div class="leg-name" style="color:var(--cyan)">INTERFACE</div>
+      <div class="leg-desc">UI components. Goes to Spirit/Throat.</div>
+    </div>
+    <div class="leg-item">
+      <div class="leg-glyph">◆</div>
+      <div class="leg-name" style="color:var(--amber)">AGENT</div>
+      <div class="leg-desc">Autonomous entities. Goes to Heart City.</div>
+    </div>
+    <div class="leg-item">
+      <div class="leg-glyph">⬡</div>
+      <div class="leg-name" style="color:var(--green)">WORLD</div>
+      <div class="leg-desc">Spatial systems. Goes to Body City.</div>
+    </div>
+    <div class="leg-item">
+      <div class="leg-glyph">◉</div>
+      <div class="leg-name" style="color:var(--muted)">KNOWLEDGE</div>
+      <div class="leg-desc">Docs & data. Goes to Soul City.</div>
+    </div>
+  </div>
+
+  <!-- Upload Queue -->
+  <div id="queue-section" style="display:none;">
+    <div class="queue-header">
+      <div class="queue-title">Upload Queue</div>
+      <button class="queue-clear" onclick="clearQueue()">Clear</button>
+    </div>
+    <div class="upload-grid" id="upload-grid"></div>
+    <div class="upload-all-row">
+      <button class="btn-primary" onclick="processAll()">⬡ Place All in World</button>
+      <button class="btn-secondary" onclick="classifyOnly()">◈ Classify Only</button>
+    </div>
+  </div>
+
+  <!-- World Map -->
+  <div class="world-map">
+    <div class="world-map-header">
+      <div class="wm-title">Your <em>Indyverse</em></div>
+      <button class="btn-secondary" onclick="loadBuildings()" style="font-size:10px;padding:8px 14px;">⟳ Refresh</button>
+    </div>
+    <div class="city-grid" id="city-grid">
+      <div class="city-col city-Mind">
+        <div class="city-name">Mind</div>
+        <div class="city-buildings" id="city-Mind"><div class="city-empty">No buildings yet</div></div>
+      </div>
+      <div class="city-col city-Body">
+        <div class="city-name">Body</div>
+        <div class="city-buildings" id="city-Body"><div class="city-empty">No buildings yet</div></div>
+      </div>
+      <div class="city-col city-Heart">
+        <div class="city-name">Heart</div>
+        <div class="city-buildings" id="city-Heart"><div class="city-empty">No buildings yet</div></div>
+      </div>
+      <div class="city-col city-Soul">
+        <div class="city-name">Soul</div>
+        <div class="city-buildings" id="city-Soul"><div class="city-empty">No buildings yet</div></div>
+      </div>
+      <div class="city-col city-Spirit">
+        <div class="city-name">Spirit</div>
+        <div class="city-buildings" id="city-Spirit"><div class="city-empty">No buildings yet</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <div class="sb-dot"></div>
+  <div class="sb-text" id="sb-text">World Uploader ready</div>
+  <div class="sb-count" id="sb-count"></div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════
+const SUPABASE_URL = 'https://idtictmmcahtmonnwstz.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkdGljdG1tY2FodG1vbm53c3R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk2OTI5NzgsImV4cCI6MjA1NTI2ODk3OH0.Bx3dRuLkfCXGnEhkfSnMCFGo65VXNaR_Niy6SQBW9sE';
+const SYNTHIA = 'https://synthia-server.onrender.com';
+
+const playerId = localStorage.getItem('yuni_player_id') || 'player_' + Math.random().toString(36).slice(2,10);
+localStorage.setItem('yuni_player_id', playerId);
+
+// ════════════════════════════════════════
+// LEGACY BUILDER CLASSIFICATION
+// Mirrors legacy_builder.py logic in JS
+// ════════════════════════════════════════
+
+const CATEGORIES = {
+  ENGINE:    { glyph:'◈', color:'var(--violet)', keywords:['engine','core','system','calculator','state','manager','daemon','server'], extensions:['.py','.ts','.js','.cs','.go'], city:'Mind' },
+  INTERFACE: { glyph:'◯', color:'var(--cyan)',   keywords:['component','widget','ui','view','screen','display','dashboard','frontend'], extensions:['.jsx','.tsx','.html','.css','.vue'], city:'Spirit' },
+  AGENT:     { glyph:'◆', color:'var(--amber)',  keywords:['agent','ai','bot','oracle','assistant','gnome','cynthia'], extensions:['.json','.yaml'], city:'Heart' },
+  WORLD:     { glyph:'⬡', color:'var(--green)',  keywords:['spatial','location','world','map','universe','navigation','map','city','building'], extensions:['.glb','.gltf','.obj'], city:'Body' },
+  KNOWLEDGE: { glyph:'◉', color:'var(--muted)',  keywords:['context','knowledge','data','memory','doc','readme','notes','spec'], extensions:['.md','.txt','.csv','.pdf','.docx'] , city:'Soul' },
+};
+
+// Gate affinities for file categories
+const CATEGORY_GATES = {
+  ENGINE: [4, 17, 43, 47, 64, 63, 11],    // Mind/Ajna gates
+  INTERFACE: [8, 20, 31, 33, 45, 16, 23],  // Throat/Expression gates
+  AGENT: [29, 34, 3, 5, 9, 14, 27],        // Sacral/Generator gates
+  WORLD: [57, 48, 18, 32, 50, 28, 44],     // Spleen/Instinct gates
+  KNOWLEDGE: [1, 2, 7, 13, 10, 15, 25, 46], // G Center/Soul gates
+};
+
+// Building name templates
+const BUILDING_NAMES = {
+  ENGINE: (name) => `${name} Engine Temple`,
+  INTERFACE: (name) => `${name} Expression Hub`,
+  AGENT: (name) => `${name} Gnome Quarters`,
+  WORLD: (name) => `${name} World Node`,
+  KNOWLEDGE: (name) => `${name} Knowledge Library`,
+};
+
+// Building type styles (from city_module.py)
+const BUILDING_STYLES = {
+  ENGINE: 'kinetic', INTERFACE: 'ethereal',
+  AGENT: 'spiral', WORLD: 'crystalline', KNOWLEDGE: 'geometric',
+};
+
+function classifyFile(file) {
+  const name = file.name.toLowerCase();
+  const ext = '.' + name.split('.').pop();
+  const nameBase = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+
+  let bestCategory = 'KNOWLEDGE';
+  let bestScore = 0;
+
+  for (const [cat, config] of Object.entries(CATEGORIES)) {
+    let score = 0;
+    // Extension match
+    if (config.extensions.includes(ext)) score += 0.4;
+    // Keyword match in filename
+    for (const kw of config.keywords) {
+      if (name.includes(kw)) { score += 0.3; break; }
+    }
+    if (score > bestScore) { bestScore = score; bestCategory = cat; }
+  }
+
+  // ZIP files — classify by name
+  if (ext === '.zip') {
+    if (/agent|gnome|cynthia/.test(name)) bestCategory = 'AGENT';
+    else if (/world|city|map|verse|indyverse/.test(name)) bestCategory = 'WORLD';
+    else if (/engine|core|system/.test(name)) bestCategory = 'ENGINE';
+    else if (/ui|front|component|interface/.test(name)) bestCategory = 'INTERFACE';
+    else bestCategory = 'KNOWLEDGE';
+  }
+
+  const config = CATEGORIES[bestCategory];
+  const gates = CATEGORY_GATES[bestCategory];
+  const gate = gates[Math.floor(Math.random() * gates.length)];
+
+  return {
+    category: bestCategory,
+    glyph: config.glyph,
+    color: config.color,
+    city: config.city,
+    gate,
+    confidence: Math.min(0.99, 0.5 + bestScore),
+    building_name: BUILDING_NAMES[bestCategory](
+      nameBase.split(' ').slice(0,2).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+    ),
+    style: BUILDING_STYLES[bestCategory],
+  };
+}
+
+// ════════════════════════════════════════
+// UPLOAD QUEUE
+// ════════════════════════════════════════
+
+let queue = [];
+
+function addFilesToQueue(files) {
+  for (const file of files) {
+    const classification = classifyFile(file);
+    const item = { id: Date.now() + Math.random(), file, classification, status: 'pending' };
+    queue.push(item);
+    renderQueueItem(item);
+  }
+  document.getElementById('queue-section').style.display = 'block';
+  updateStatus(`${queue.length} file${queue.length !== 1 ? 's' : ''} queued`);
+  updateCount();
+}
+
+function renderQueueItem(item) {
+  const grid = document.getElementById('upload-grid');
+  const el = document.createElement('div');
+  el.className = 'upload-item';
+  el.id = `qi-${item.id}`;
+  const c = item.classification;
+  el.innerHTML = `
+    <div class="ui-glyph" style="background:${c.color}18;color:${c.color}">${c.glyph}</div>
+    <div class="ui-info">
+      <div class="ui-name">${item.file.name}</div>
+      <div class="ui-meta">${c.category} · Gate ${c.gate} · ${c.city} City · ${(item.file.size/1024).toFixed(1)}KB</div>
+      <div class="building-result" id="br-${item.id}">
+        <div class="br-title">Building Created</div>
+        <div class="br-name" id="brn-${item.id}"></div>
+        <div class="br-meta" id="brm-${item.id}"></div>
+        <div class="br-sentence" id="brs-${item.id}"></div>
+      </div>
+    </div>
+    <div class="ui-status">
+      <div class="ui-status-text status-pending" id="qs-${item.id}">QUEUED</div>
+    </div>
+  `;
+  grid.appendChild(el);
+}
+
+function updateItemStatus(item, status, text) {
+  item.status = status;
+  const el = document.getElementById(`qi-${item.id}`);
+  const st = document.getElementById(`qs-${item.id}`);
+  if (el) el.className = `upload-item ${status === 'placed' ? 'placed' : status === 'error' ? 'error' : status === 'placing' || status === 'classifying' ? 'processing' : ''}`;
+  if (st) { st.className = `ui-status-text status-${status === 'placed' ? 'live' : status}`; st.textContent = text.toUpperCase(); }
+}
+
+function showBuildingResult(item, building) {
+  const br = document.getElementById(`br-${item.id}`);
+  const brn = document.getElementById(`brn-${item.id}`);
+  const brm = document.getElementById(`brm-${item.id}`);
+  const brs = document.getElementById(`brs-${item.id}`);
+  if (!br) return;
+  br.style.display = 'block';
+  if (brn) brn.textContent = building.name;
+  if (brm) brm.textContent = `${building.city} City · ${building.center} Center · Gate ${building.gate}`;
+  if (brs) brs.textContent = building.ai_sentence || '';
+}
+
+function clearQueue() {
+  queue = [];
+  document.getElementById('upload-grid').innerHTML = '';
+  document.getElementById('queue-section').style.display = 'none';
+  updateStatus('Queue cleared');
+  updateCount();
+}
+
+// ════════════════════════════════════════
+// PROCESSING — classify → place → build
+// ════════════════════════════════════════
+
+async function processAll() {
+  const pending = queue.filter(i => i.status === 'pending');
+  if (!pending.length) { updateStatus('Nothing pending to place'); return; }
+  updateStatus(`Placing ${pending.length} files in the world...`);
+  for (const item of pending) {
+    await processItem(item);
+    await new Promise(r => setTimeout(r, 200)); // small delay between items
+  }
+  updateStatus('All files placed ✦');
+  loadBuildings();
+}
+
+function classifyOnly() {
+  queue.filter(i => i.status === 'pending').forEach(item => {
+    updateItemStatus(item, 'classifying', 'Classified');
+    setTimeout(() => updateItemStatus(item, 'pending', 'Ready'), 500);
+  });
+}
+
+async function processItem(item) {
+  updateItemStatus(item, 'classifying', 'Classifying');
+  await new Promise(r => setTimeout(r, 300));
+
+  const c = item.classification;
+
+  // Try to get AI sentence from Synthia server
+  let aiSentence = '';
+  try {
+    const res = await fetch(`${SYNTHIA}/stellar/sentence`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gate: c.gate, line: 1, intensity: 'balanced', physicsLens: 'classical' }),
+    });
+    const data = await res.json();
+    aiSentence = data.sentence || '';
+  } catch(e) {
+    // Local fallback
+    const GATE_THEMES = {4:'Understanding',17:'Opinion',43:'Insight',8:'Contribution',20:'The Now',31:'Influence',29:'Perseverance',34:'Power',57:'Intuition',48:'Depth',1:'Creativity',13:'Fellowship'};
+    const theme = GATE_THEMES[c.gate] || `Gate ${c.gate}`;
+    aiSentence = `${theme} — ${c.category.toLowerCase()} energy crystallizes here, holding the pattern of what was uploaded.`;
+  }
+
+  updateItemStatus(item, 'placing', 'Placing');
+  await new Promise(r => setTimeout(r, 200));
+
+  // Build the building object
+  const buildingId = `${c.category.toLowerCase()}_gate${c.gate}_${Date.now()}`;
+  const building = {
+    id: buildingId,
+    player_id: playerId,
+    name: c.building_name,
+    building_type: c.style,
+    gate: c.gate,
+    planet: 'User',
+    center: getCenterForGate(c.gate),
+    city: c.city,
+    street: getStreetForCity(c.city),
+    purpose: c.category,
+    rooms: [{ name: 'Main Hall', purpose: 'Upload storage' }],
+    residents: [],
+    uploads: [{ filename: item.file.name, size: item.file.size, uploaded_at: new Date().toISOString() }],
+    glow_color: c.color.replace('var(--','').replace(')','') === 'violet' ? '#9b5de5'
+              : c.color.replace('var(--','').replace(')','') === 'cyan' ? '#00e5ff'
+              : c.color.replace('var(--','').replace(')','') === 'amber' ? '#ffbe0b'
+              : c.color.replace('var(--','').replace(')','') === 'green' ? '#06d6a0'
+              : '#e8e4f0',
+    style: c.style,
+    ai_friend_outputs: { coach: { tier_2: aiSentence } },
+    position_x: (Math.random() - 0.5) * 20,
+    position_y: 0,
+    position_z: (Math.random() - 0.5) * 20,
+    active: true,
+    constructed_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+
+  // Save to Supabase
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/indyverse_buildings`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify(building),
+    });
+
+    // Also log the upload
+    await fetch(`${SUPABASE_URL}/rest/v1/world_uploads`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({
+        player_id: playerId,
+        filename: item.file.name,
+        file_type: c.category.toLowerCase(),
+        file_size_bytes: item.file.size,
+        content_summary: `${c.category} — ${c.building_name}`,
+        glyph: c.glyph,
+        category: c.category,
+        building_id: buildingId,
+        city: c.city,
+        center: building.center,
+        gate: c.gate,
+        status: 'live',
+      }),
+    });
+
+    // Log in build registry
+    await fetch(`${SUPABASE_URL}/rest/v1/build_registry`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({
+        glyph: c.glyph, category: c.category,
+        component_name: item.file.name,
+        source_universe: 'user', target_universe: c.city,
+        confidence: c.confidence,
+        tags: [c.category.toLowerCase(), c.city.toLowerCase(), `gate_${c.gate}`],
+        meta: { building_id: buildingId, original_filename: item.file.name },
+      }),
+    });
+
+    building.ai_sentence = aiSentence;
+    updateItemStatus(item, 'placed', 'Live ✦');
+    showBuildingResult(item, building);
+    addBuildingToMap(building);
+
+  } catch(e) {
+    updateItemStatus(item, 'error', 'Error');
+    console.error('Upload failed:', e);
+  }
+}
+
+// ════════════════════════════════════════
+// WORLD MAP
+// ════════════════════════════════════════
+
+const buildingMap = { Mind: [], Body: [], Heart: [], Soul: [], Spirit: [] };
+
+function addBuildingToMap(building) {
+  const city = building.city;
+  if (!buildingMap[city]) return;
+  buildingMap[city].push(building);
+  renderCityBuildings(city);
+}
+
+function renderCityBuildings(city) {
+  const el = document.getElementById(`city-${city}`);
+  if (!el) return;
+  const buildings = buildingMap[city];
+  if (!buildings.length) { el.innerHTML = '<div class="city-empty">No buildings yet</div>'; return; }
+  el.innerHTML = buildings.slice(-6).map(b => `
+    <div class="city-building ${b._isNew ? 'new' : ''}" onclick="selectBuilding('${b.id}')">
+      ${b.name.length > 28 ? b.name.slice(0,28)+'...' : b.name}
+    </div>
+  `).join('');
+}
+
+async function loadBuildings() {
+  updateStatus('Loading world...');
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/indyverse_buildings?player_id=eq.${playerId}&order=constructed_at.desc&limit=50`,
+      { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    );
+    const buildings = await res.json();
+    if (!Array.isArray(buildings)) return;
+
+    // Clear and repopulate map
+    Object.keys(buildingMap).forEach(k => buildingMap[k] = []);
+    buildings.forEach(b => { if (buildingMap[b.city]) buildingMap[b.city].push(b); });
+    Object.keys(buildingMap).forEach(renderCityBuildings);
+
+    const total = buildings.length;
+    updateStatus(`World loaded — ${total} building${total !== 1 ? 's' : ''} across 5 cities`);
+    updateCount(total);
+  } catch(e) {
+    updateStatus('World offline — buildings will show when connected');
+  }
+}
+
+function selectBuilding(id) {
+  // Navigate to the building in the verse
+  window.location.href = `/younivverse-v2.html#building-${id}`;
+}
+
+// ════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════
+
+const CENTER_FOR_GATE = {
+  64:0,61:0,63:0,  // Head
+  47:1,24:1,4:1,17:1,43:1,11:1,  // Ajna
+  62:2,23:2,56:2,35:2,12:2,45:2,33:2,31:2,20:2,16:2,8:2,  // Throat
+  1:3,2:3,13:3,7:3,10:3,15:3,25:3,46:3,  // G
+  21:4,51:4,26:4,40:4,  // Heart/Will
+  18:5,48:5,57:5,32:5,50:5,28:5,44:5,  // Spleen
+  36:6,22:6,37:6,6:6,49:6,55:6,30:6,  // Solar Plexus
+  3:7,9:7,5:7,14:7,29:7,34:7,27:7,59:7,42:7,  // Sacral
+  53:8,60:8,52:8,19:8,39:8,41:8,58:8,38:8,54:8,  // Root
+};
+const CENTER_NAMES = ['Head','Ajna','Throat','G','Heart','Spleen','Solar Plexus','Sacral','Root'];
+
+function getCenterForGate(gate) {
+  const idx = CENTER_FOR_GATE[gate];
+  return idx !== undefined ? CENTER_NAMES[idx] : 'Unknown';
+}
+
+const CITY_STREETS = {
+  Mind: 'Mind Avenue', Body: 'Sacral Square / Instinct Way',
+  Heart: 'Solar Plexus Street', Soul: 'Identity Plaza',
+  Spirit: 'Expression Boulevard',
+};
+function getStreetForCity(city) { return CITY_STREETS[city] || city; }
+
+function updateStatus(text) { document.getElementById('sb-text').textContent = text; }
+function updateCount(n) {
+  const el = document.getElementById('sb-count');
+  const count = n !== undefined ? n : queue.length;
+  el.textContent = count > 0 ? `${count} building${count !== 1 ? 's' : ''} in world` : '';
+}
+
+// ════════════════════════════════════════
+// DRAG & DROP + FILE INPUT
+// ════════════════════════════════════════
+
+const dz = document.getElementById('drop-zone');
+
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('dragover');
+  addFilesToQueue([...e.dataTransfer.files]);
+});
+
+document.getElementById('file-input').addEventListener('change', e => {
+  addFilesToQueue([...e.target.files]);
+  e.target.value = '';
+});
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+
+loadBuildings();
+</script>
+</body>
+</html>

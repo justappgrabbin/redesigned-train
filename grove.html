@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grove — Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #06060e;
+  --surface: #0d0d18;
+  --surface2: #12121e;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --text: #ede9e0;
+  --muted: #5e5c72;
+  --dim: #2e2c40;
+  --cyan: #00e5ff;
+  --violet: #9b5de5;
+  --amber: #ffbe0b;
+  --rose: #ff006e;
+  --green: #06d6a0;
+  --font-display: 'Instrument Serif', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--text);font-family:var(--font-ui);overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.5;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;padding:0 48px;background:rgba(6,6,14,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:100;gap:36px;}
+.nav-logo{font-family:var(--font-display);font-size:26px;color:var(--text);text-decoration:none;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:3px;}
+.nav-logo-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block;margin-bottom:2px;animation:pulse-dot 3s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.3px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-active{color:var(--text) !important;}
+.nav-cta{padding:9px 22px;background:var(--cyan);color:var(--void);border-radius:6px;font-size:12px;font-weight:800;text-decoration:none;letter-spacing:0.8px;transition:all 0.2s;white-space:nowrap;}
+.nav-cta:hover{background:#33eaff;box-shadow:0 0 24px rgba(0,229,255,0.3);transform:translateY(-1px);}
+@media(max-width:768px){nav{padding:0 20px;}.nav-links{display:none;}}
+
+/* ── GROVE HERO ── */
+.grove-hero{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 48px 80px;position:relative;overflow:hidden;text-align:center;}
+
+/* deep forest atmosphere */
+.grove-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(155,93,229,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 100%, rgba(6,214,160,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(0,229,255,0.05) 0%, transparent 50%);
+  pointer-events:none;
+}
+
+/* floating particles */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;animation:float-up linear infinite;opacity:0;}
+@keyframes float-up{
+  0%{transform:translateY(100vh) scale(0);opacity:0;}
+  10%{opacity:0.6;}
+  90%{opacity:0.2;}
+  100%{transform:translateY(-10vh) scale(1.5);opacity:0;}
+}
+
+.grove-tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--violet);border:1px solid rgba(155,93,229,0.25);padding:7px 18px;border-radius:20px;margin-bottom:36px;background:rgba(155,93,229,0.05);}
+.grove-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--violet);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.15}}
+
+.grove-hero h1{font-family:var(--font-display);font-size:clamp(48px,8vw,88px);line-height:0.95;letter-spacing:-2.5px;margin-bottom:24px;}
+.grove-hero h1 em{font-style:italic;color:var(--violet);}
+.grove-sub{font-size:16px;color:var(--muted);max-width:440px;line-height:1.8;margin-bottom:48px;}
+
+/* filter bar */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.filter-btn{padding:8px 18px;border:1px solid var(--border2);border-radius:20px;font-size:11px;font-weight:600;color:var(--muted);background:transparent;cursor:pointer;transition:all 0.2s;font-family:var(--font-ui);letter-spacing:0.3px;}
+.filter-btn:hover{border-color:rgba(255,255,255,0.2);color:var(--text);}
+.filter-btn.active{background:var(--surface2);color:var(--text);border-color:var(--border2);}
+.filter-btn.grove-filter.active{background:rgba(155,93,229,0.1);color:var(--violet);border-color:rgba(155,93,229,0.3);}
+
+/* ── STELLAR — FEATURED ── */
+.stellar-section{padding:80px 48px;position:relative;overflow:hidden;}
+.stellar-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(155,93,229,0.08),transparent 70%);pointer-events:none;}
+
+.stellar-inner{max-width:1280px;margin:0 auto;}
+.section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+
+.stellar-card{
+  background:linear-gradient(135deg, rgba(155,93,229,0.08), rgba(0,229,255,0.04));
+  border:1px solid rgba(155,93,229,0.25);
+  border-radius:24px;
+  padding:56px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.3s;
+  text-decoration:none;
+  color:var(--text);
+}
+.stellar-card::before{
+  content:'';position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(155,93,229,0.12),transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.stellar-card:hover{border-color:rgba(155,93,229,0.45);transform:translateY(-4px);box-shadow:0 24px 60px rgba(155,93,229,0.12);}
+
+.stellar-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--violet);background:rgba(155,93,229,0.1);border:1px solid rgba(155,93,229,0.2);padding:5px 14px;border-radius:10px;margin-bottom:24px;}
+.stellar-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--violet);animation:blink 1.5s infinite;}
+
+.stellar-card h2{font-family:var(--font-display);font-size:clamp(36px,4vw,52px);letter-spacing:-1.5px;line-height:1.0;margin-bottom:16px;}
+.stellar-card h2 em{font-style:italic;color:var(--violet);}
+.stellar-card p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px;max-width:420px;}
+
+.stellar-enter{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--violet);color:white;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;transition:all 0.2s;letter-spacing:0.3px;}
+.stellar-enter:hover{background:#b06ff0;transform:translateY(-2px);box-shadow:0 8px 30px rgba(155,93,229,0.35);}
+.stellar-enter-ghost{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:1px solid rgba(155,93,229,0.3);color:var(--muted);border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.2s;margin-left:10px;}
+.stellar-enter-ghost:hover{border-color:rgba(155,93,229,0.5);color:var(--text);}
+
+/* stellar visual */
+.stellar-visual{position:relative;height:280px;display:flex;align-items:center;justify-content:center;}
+.stellar-ring{position:absolute;border-radius:50%;border:1px solid rgba(155,93,229,0.15);animation:spin linear infinite;}
+.stellar-ring:nth-child(1){width:240px;height:240px;animation-duration:30s;}
+.stellar-ring:nth-child(2){width:180px;height:180px;animation-duration:20s;animation-direction:reverse;border-color:rgba(0,229,255,0.12);}
+.stellar-ring:nth-child(3){width:120px;height:120px;animation-duration:15s;border-color:rgba(155,93,229,0.2);}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.stellar-core{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,rgba(155,93,229,0.6),rgba(0,229,255,0.3));box-shadow:0 0 40px rgba(155,93,229,0.4),0 0 80px rgba(155,93,229,0.15);animation:core-pulse 3s infinite;}
+@keyframes core-pulse{0%,100%{transform:scale(1);box-shadow:0 0 40px rgba(155,93,229,0.4),0 0 80px rgba(155,93,229,0.15);}50%{transform:scale(1.1);box-shadow:0 0 60px rgba(155,93,229,0.6),0 0 120px rgba(155,93,229,0.2);}}
+.stellar-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--violet);box-shadow:0 0 8px var(--violet);}
+
+@media(max-width:900px){.stellar-card{grid-template-columns:1fr;padding:36px;}.stellar-visual{display:none;}}
+
+/* ── YOUNIVVERSE + RESONANCE ── */
+.universe-section{padding:0 48px 80px;max-width:1280px;margin:0 auto;}
+.universe-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:768px){.universe-grid{grid-template-columns:1fr;}}
+
+.univ-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;text-decoration:none;color:var(--text);transition:all 0.3s;position:relative;overflow:hidden;display:block;}
+.univ-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.35s;}
+.univ-card:hover{transform:translateY(-5px);}
+.univ-card:hover::before{opacity:1;}
+
+.u-cyan::before{background:radial-gradient(ellipse at 0 0,rgba(0,229,255,0.07),transparent 60%);}
+.u-cyan:hover{border-color:rgba(0,229,255,0.2);}
+.u-amber::before{background:radial-gradient(ellipse at 0 0,rgba(255,190,11,0.07),transparent 60%);}
+.u-amber:hover{border-color:rgba(255,190,11,0.2);}
+
+.univ-icon{font-size:32px;margin-bottom:20px;}
+.univ-name{font-family:var(--font-display);font-size:28px;letter-spacing:-0.8px;margin-bottom:12px;line-height:1.1;}
+.univ-name em{font-style:italic;}
+.univ-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:24px;max-width:380px;}
+.univ-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 10px;border-radius:4px;display:inline-block;font-weight:600;}
+.u-cyan .univ-tag{color:var(--cyan);background:rgba(0,229,255,0.07);}
+.u-amber .univ-tag{color:var(--amber);background:rgba(255,190,11,0.07);}
+.univ-enter{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:20px;transition:gap 0.2s;}
+.univ-card:hover .univ-enter{gap:12px;}
+.u-cyan .univ-enter{color:var(--cyan);}
+.u-amber .univ-enter{color:var(--amber);}
+
+/* ── STORE GRID ── */
+.store-section{padding:0 48px 80px;max-width:1280px;margin:0 auto;}
+.store-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+.view-all{font-size:12px;color:var(--muted);text-decoration:none;font-family:var(--font-mono);letter-spacing:1px;transition:color 0.2s;}
+.view-all:hover{color:var(--text);}
+
+.store-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:1100px){.store-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.store-grid{grid-template-columns:1fr;}}
+
+.store-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.25s;cursor:pointer;text-decoration:none;color:var(--text);display:block;}
+.store-card:hover{transform:translateY(-4px);border-color:var(--border2);}
+
+.store-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;}
+.store-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--surface) 100%);}
+
+.store-info{padding:16px;}
+.store-name{font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:-0.2px;}
+.store-author{font-size:10px;color:var(--muted);margin-bottom:12px;font-family:var(--font-mono);}
+.store-meta{display:flex;align-items:center;justify-content:space-between;}
+.store-price{font-family:var(--font-mono);font-size:12px;font-weight:600;}
+.free{color:var(--green);}
+.paid{color:var(--amber);}
+.store-stats{display:flex;gap:10px;font-size:10px;color:var(--dim);}
+.store-type-tag{display:inline-block;margin-top:8px;font-family:var(--font-mono);font-size:8px;letter-spacing:1px;padding:3px 7px;border-radius:3px;color:var(--muted);background:var(--surface2);}
+
+/* ── AGENTS IN GROVE ── */
+.agents-section{padding:0 48px 80px;max-width:1280px;margin:0 auto;}
+.agents-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;}
+.agent-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;transition:all 0.2s;cursor:pointer;text-decoration:none;color:var(--text);}
+.agent-pill:hover{border-color:rgba(155,93,229,0.3);background:rgba(155,93,229,0.04);}
+.agent-pill-icon{font-size:18px;}
+.agent-pill-name{font-size:12px;font-weight:600;}
+.agent-pill-price{font-family:var(--font-mono);font-size:10px;color:var(--muted);}
+
+/* ── MESH PULSE BAND ── */
+.pulse-band{margin:0 48px 80px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 40px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+.pulse-label{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.pulse-val{font-family:var(--font-display);font-size:36px;letter-spacing:-1px;}
+.pulse-val.cyan{color:var(--cyan);}
+.pulse-val.violet{color:var(--violet);}
+.pulse-val.green{color:var(--green);}
+.pulse-stat{flex:1;min-width:120px;}
+.pulse-divider{width:1px;height:50px;background:var(--border);}
+.pulse-live{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-left:auto;}
+.pulse-live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.5s infinite;}
+
+/* ── FOOTER ── */
+footer{padding:60px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:var(--font-display);font-size:22px;letter-spacing:-0.5px;}
+.footer-logo-dot{color:var(--cyan);}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{font-family:var(--font-mono);font-size:10px;color:var(--dim);}
+@media(max-width:640px){footer{padding:40px 20px;flex-direction:column;}.stellar-section,.universe-section,.store-section,.agents-section,.pulse-band{padding-left:20px;padding-right:20px;}.pulse-band{margin-left:20px;margin-right:20px;}}
+
+/* reveals */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/index.html" class="nav-logo">Paper<span class="nav-logo-dot"></span></a>
+  <div class="nav-links">
+    <a href="/grove.html" class="nav-active">Grove</a>
+    <a href="/store.html">Store</a>
+    <a href="/create.html">Create</a>
+    <a href="/index.html#pricing">Pricing</a>
+  </div>
+  <a href="/signup.html" class="nav-cta">START MAKING</a>
+</nav>
+
+<!-- GROVE HERO -->
+<section class="grove-hero">
+  <!-- particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="grove-tag"><span class="grove-tag-dot"></span>THE GROVE</div>
+  <h1>Where papers<br><em>come alive</em></h1>
+  <p class="grove-sub">Browse what others made. Fork it, buy it, build on it. And the deeper you go — the more you find.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this,'all')">Everything</button>
+    <button class="filter-btn" onclick="setFilter(this,'free')">Free</button>
+    <button class="filter-btn" onclick="setFilter(this,'paid')">Paid</button>
+    <button class="filter-btn" onclick="setFilter(this,'worlds')">Worlds</button>
+    <button class="filter-btn" onclick="setFilter(this,'agents')">Agents</button>
+    <button class="filter-btn" onclick="setFilter(this,'templates')">Templates</button>
+    <button class="filter-btn grove-filter" onclick="setFilter(this,'deep')">✦ Go Deeper</button>
+  </div>
+</section>
+
+<!-- MESH PULSE -->
+<div class="pulse-band reveal" style="max-width:1280px;margin:0 auto 0;margin-bottom:0;padding-bottom:0;">
+  <div class="pulse-stat">
+    <div class="pulse-label">Mesh Nodes</div>
+    <div class="pulse-val cyan" id="node-count">5</div>
+  </div>
+  <div class="pulse-divider"></div>
+  <div class="pulse-stat">
+    <div class="pulse-label">Active Papers</div>
+    <div class="pulse-val violet" id="paper-count">—</div>
+  </div>
+  <div class="pulse-divider"></div>
+  <div class="pulse-stat">
+    <div class="pulse-label">Coherence</div>
+    <div class="pulse-val green" id="coherence">—</div>
+  </div>
+  <div class="pulse-live"><span class="pulse-live-dot"></span>MESH LIVE</div>
+</div>
+
+<!-- STELLAR PROXIMOLOGY — FEATURED -->
+<section class="stellar-section">
+  <div class="stellar-inner">
+    <div class="section-label reveal">Featured in the Grove</div>
+
+    <a href="/stellar.html" class="stellar-card reveal">
+      <div class="stellar-text">
+        <div class="stellar-badge"><span class="stellar-badge-dot"></span>STELLAR PROXIMOLOGY</div>
+        <h2>The map that<br>finds <em>you</em></h2>
+        <p>Some things you discover. Some things discover you. Stellar Proximology is the first layer of something much deeper — a system that reads the patterns you were born into and tells you what they mean.</p>
+        <div>
+          <span class="stellar-enter">Enter ✦</span>
+          <span class="stellar-enter-ghost">Learn more →</span>
+        </div>
+      </div>
+      <div class="stellar-visual">
+        <div class="stellar-ring"></div>
+        <div class="stellar-ring"></div>
+        <div class="stellar-ring"></div>
+        <div class="stellar-core"></div>
+        <!-- orbital dots -->
+        <div class="stellar-dot" style="top:20px;left:50%;transform:translateX(-50%)"></div>
+        <div class="stellar-dot" style="bottom:30px;right:60px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></div>
+        <div class="stellar-dot" style="top:50%;left:15px;transform:translateY(-50%);background:var(--amber);box-shadow:0 0 8px var(--amber)"></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- YOU-N-I-VERSE + RESONANCE NETWORK -->
+<section class="universe-section">
+  <div class="section-label reveal" style="margin-bottom:24px;">Also in the Grove</div>
+  <div class="universe-grid">
+
+    <a href="/younivverse.html" class="univ-card u-cyan reveal">
+      <div class="univ-icon">◈</div>
+      <div class="univ-name">YOU·N·I·<em>VERSE</em></div>
+      <div class="univ-desc">Go inward. Your consciousness signature, your agents, your field — encoded and alive. For people who want to understand the architecture of themselves.</div>
+      <span class="univ-tag">SELF · AGENTS · FIELD</span>
+      <div class="univ-enter">Enter the universe <span>→</span></div>
+    </a>
+
+    <a href="/resonance.html" class="univ-card u-amber reveal">
+      <div class="univ-icon">⟡</div>
+      <div class="univ-name">Resonance<br><em>Network</em></div>
+      <div class="univ-desc">Go outward. Find people whose fields align with yours. The network that connects through coherence, not algorithm. Not everyone wants to play — but those who do, feel it.</div>
+      <span class="univ-tag">CONNECT · MATCH · PULSE</span>
+      <div class="univ-enter">Enter the network <span>→</span></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- STORE — COMMUNITY PAPERS -->
+<section class="store-section">
+  <div class="store-header">
+    <div>
+      <div class="section-label">Community papers</div>
+      <h3 style="font-family:var(--font-display);font-size:32px;letter-spacing:-1px;" class="reveal">Made by real people</h3>
+    </div>
+    <a href="/store.html" class="view-all">View all →</a>
+  </div>
+
+  <div class="store-grid" id="store-grid">
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#080818,#150830)">🌐</div>
+      <div class="store-info">
+        <div class="store-name">Crystal Forest World</div>
+        <div class="store-author">@axiom</div>
+        <div class="store-meta">
+          <span class="store-price paid">$4.99</span>
+          <div class="store-stats"><span>↗ 240</span><span>⑂ 18</span></div>
+        </div>
+        <span class="store-type-tag">WORLDS</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#080f08,#0a2010)">🧬</div>
+      <div class="store-info">
+        <div class="store-name">Evo Starter Kit</div>
+        <div class="store-author">@foundry</div>
+        <div class="store-meta">
+          <span class="store-price free">Free</span>
+          <div class="store-stats"><span>↗ 1.2k</span><span>⑂ 94</span></div>
+        </div>
+        <span class="store-type-tag">EVO</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#0f0808,#200810)">⚡</div>
+      <div class="store-info">
+        <div class="store-name">Portfolio Minimal</div>
+        <div class="store-author">@mira</div>
+        <div class="store-meta">
+          <span class="store-price paid">$2.00</span>
+          <div class="store-stats"><span>↗ 580</span><span>⑂ 43</span></div>
+        </div>
+        <span class="store-type-tag">CARDSTOCK</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#080a14,#0a1028)">🌀</div>
+      <div class="store-info">
+        <div class="store-name">Morph Dashboard</div>
+        <div class="store-author">@velox</div>
+        <div class="store-meta">
+          <span class="store-price paid">$7.00</span>
+          <div class="store-stats"><span>↗ 160</span><span>⑂ 22</span></div>
+        </div>
+        <span class="store-type-tag">LOOM</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#0a0814,#160a28)">🤖</div>
+      <div class="store-info">
+        <div class="store-name">Resume Agent Pro</div>
+        <div class="store-author">@paper</div>
+        <div class="store-meta">
+          <span class="store-price paid">$9.99/mo</span>
+          <div class="store-stats"><span>↗ 340</span><span>⑂ 12</span></div>
+        </div>
+        <span class="store-type-tag">COMPANION</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#0a0f0a,#0a1a14)">📖</div>
+      <div class="store-info">
+        <div class="store-name">Dev Journey Log</div>
+        <div class="store-author">@nori</div>
+        <div class="store-meta">
+          <span class="store-price free">Free</span>
+          <div class="store-stats"><span>↗ 820</span><span>⑂ 67</span></div>
+        </div>
+        <span class="store-type-tag">NOTEBOOK</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#0f0a06,#1a1206)">🃏</div>
+      <div class="store-info">
+        <div class="store-name">SaaS Landing Kit</div>
+        <div class="store-author">@draft</div>
+        <div class="store-meta">
+          <span class="store-price paid">$14.00</span>
+          <div class="store-stats"><span>↗ 440</span><span>⑂ 38</span></div>
+        </div>
+        <span class="store-type-tag">CARDSTOCK</span>
+      </div>
+    </a>
+    <a href="#" class="store-card reveal">
+      <div class="store-thumb" style="background:linear-gradient(135deg,#06080f,#080f1a)">🌱</div>
+      <div class="store-info">
+        <div class="store-name">Seed Boilerplate</div>
+        <div class="store-author">@paper</div>
+        <div class="store-meta">
+          <span class="store-price free">Free</span>
+          <div class="store-stats"><span>↗ 2.1k</span><span>⑂ 188</span></div>
+        </div>
+        <span class="store-type-tag">SEED</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section class="agents-section">
+  <div class="section-label reveal">Paper Companion</div>
+  <h3 style="font-family:var(--font-display);font-size:32px;letter-spacing:-1px;margin-bottom:8px;" class="reveal">Hire an agent.<br><em>Or build your own.</em></h3>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:0;" class="reveal">36 specialized agents available. Pay per use or subscribe.</p>
+
+  <div class="agents-row reveal">
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">✍️</span><span class="agent-pill-name">Resume Maker</span><span class="agent-pill-price">$4.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">⚖️</span><span class="agent-pill-name">Legal Contract</span><span class="agent-pill-price">$7.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">📈</span><span class="agent-pill-name">Stock Analyzer</span><span class="agent-pill-price">$9.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">🎨</span><span class="agent-pill-name">Brand Generator</span><span class="agent-pill-price">$4.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">✈️</span><span class="agent-pill-name">Travel Assistant</span><span class="agent-pill-price">Free</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">🔍</span><span class="agent-pill-name">Deep Research</span><span class="agent-pill-price">$9.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">🏠</span><span class="agent-pill-name">Real Estate</span><span class="agent-pill-price">$6.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">📣</span><span class="agent-pill-name">Ad Creative</span><span class="agent-pill-price">$4.99/mo</span></a>
+    <a href="#" class="agent-pill"><span class="agent-pill-icon">+28</span><span class="agent-pill-name">More agents</span><span class="agent-pill-price">Browse all</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Paper<span class="footer-logo-dot">.</span></div>
+  <div class="footer-links">
+    <a href="/grove.html">Grove</a>
+    <a href="/store.html">Store</a>
+    <a href="/create.html">Create</a>
+    <a href="/index.html#pricing">Pricing</a>
+    <a href="#">Docs</a>
+  </div>
+  <div class="footer-copy">© 2026 Paper — Built on the mesh</div>
+</footer>
+
+<script>
+// Scroll reveals
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), i*70);
+  });
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Floating particles
+const pc = document.getElementById('particles');
+const colors = ['#9b5de5','#00e5ff','#06d6a0','#ffbe0b'];
+for(let i=0;i<20;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random()*4+2;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${Math.random()*15+10}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  pc.appendChild(p);
+}
+
+// Filter buttons
+function setFilter(btn, type){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  // in real version this filters the store grid via Supabase
+}
+
+// Connect to real mesh via paper-mesh-1.js
+// PaperMesh.connect('grove', {
+//   onPulse: (data) => {
+//     document.getElementById('node-count').textContent = data.active_users || '—';
+//     document.getElementById('coherence').textContent = (data.coherence_score*100).toFixed(0)+'%';
+//   }
+// });
+</script>
+</body>
+</html>

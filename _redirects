@@ -1,0 +1,19 @@
+# YOU·N·I·VERSE — Netlify routing
+/verse              /younivverse-v2.html    200
+/resonance          /resonance-network.html 200
+/stellar            /stellar-app.html       200
+/world              /world-uploader.html    200
+/classroom          /classroom.html         200
+/agents             /agent-hub.html         200
+/settings           /settings.html          200
+/foundry            /foundry.html           200
+/paper              /paper-app.html         200
+
+# Legacy/alternate names
+/network            /resonance-network.html 200
+/gnomes             /agent-hub.html         200
+/upload             /world-uploader.html    200
+/learn              /classroom.html         200
+
+# Fallback
+/*                  /index.html             200

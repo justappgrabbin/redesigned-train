@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04040c">
+<title>YOU·N·I·VERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #04040c;
+  --surface: #09091a;
+  --border: rgba(155,93,229,0.12);
+  --text: #e8e4f0;
+  --muted: #5a5570;
+  --violet: #9b5de5;
+  --cyan: #00e5ff;
+  --amber: #ffbe0b;
+  --green: #06d6a0;
+  --font-d: 'Instrument Serif', serif;
+  --font-u: 'Syne', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--void);color:var(--text);font-family:var(--font-u);}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5;}
+
+/* ── THE WORLD ITSELF ── */
+#world-container {
+  position:fixed;
+  inset:0;
+  z-index:1;
+  background:var(--void);
+}
+
+/* Godot iframe — fills everything */
+#godot-frame {
+  width:100%;
+  height:100%;
+  border:none;
+  display:none; /* shown after load */
+}
+
+/* Fallback canvas when Godot not deployed yet */
+#world-canvas {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* ── PORTAL HUD ── */
+#hud {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
+}
+
+/* Top bar — identity */
+#top-bar {
+  position:absolute;
+  top:0;left:0;right:0;
+  height:52px;
+  padding:0 20px;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,rgba(4,4,12,0.9),transparent);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:auto;
+}
+.top-logo {
+  font-family:var(--font-d);
+  font-size:18px;
+  letter-spacing:-0.5px;
+}
+.top-logo em { font-style:italic; color:var(--violet); }
+.top-id {
+  font-family:var(--font-m);
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.id-dot { width:5px; height:5px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); animation:blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+
+/* Bottom HUD — agent speech + controls */
+#bottom-bar {
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:0 20px;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
+  background:linear-gradient(0deg,rgba(4,4,12,0.9) 60%,transparent);
+  pointer-events:auto;
+}
+
+/* Speech bubble */
+#speech-bubble {
+  background:rgba(9,9,26,0.85);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px 18px;
+  margin-bottom:12px;
+  backdrop-filter:blur(12px);
+  display:none;
+}
+#speech-agent { font-family:var(--font-m); font-size:9px; letter-spacing:2px; color:var(--violet); margin-bottom:6px; }
+#speech-text { font-size:13px; line-height:1.7; color:var(--text); }
+
+/* Input row */
+#input-row {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+#verse-input {
+  flex:1;
+  background:rgba(9,9,26,0.85);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 16px;
+  color:var(--text);
+  font-size:13px;
+  font-family:var(--font-u);
+  outline:none;
+  backdrop-filter:blur(12px);
+}
+#verse-input:focus { border-color:rgba(155,93,229,0.3); }
+#verse-input::placeholder { color:var(--muted); }
+#send-btn {
+  width:44px;height:44px;
+  border-radius:12px;
+  background:var(--violet);
+  border:none;color:white;
+  font-size:18px;cursor:pointer;
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+#send-btn:active { background:#b06ff0; transform:scale(0.95); }
+
+/* Portal button */
+#portal-btn {
+  position:absolute;
+  top:50%;right:16px;
+  transform:translateY(-50%);
+  width:44px;height:44px;
+  border-radius:50%;
+  background:rgba(155,93,229,0.15);
+  border:1px solid rgba(155,93,229,0.3);
+  color:var(--violet);
+  font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  pointer-events:auto;
+  transition:all 0.2s;
+  backdrop-filter:blur(10px);
+}
+#portal-btn:active { background:rgba(155,93,229,0.3); transform:translateY(-50%) scale(0.95); }
+
+/* Coherence indicator */
+#coherence-pill {
+  position:absolute;
+  top:60px;left:50%;
+  transform:translateX(-50%);
+  font-family:var(--font-m);
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--green);
+  background:rgba(6,214,160,0.08);
+  border:1px solid rgba(6,214,160,0.2);
+  padding:5px 14px;
+  border-radius:20px;
+  pointer-events:none;
+  display:none;
+}
+
+/* Agent cards — shown when tapping agents */
+#agent-panel {
+  position:absolute;
+  bottom:120px;left:20px;
+  right:20px;
+  background:rgba(9,9,26,0.92);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+  backdrop-filter:blur(20px);
+  display:none;
+  pointer-events:auto;
+}
+#agent-panel-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+#agent-panel-avatar { width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:18px; }
+#agent-panel-name { font-family:var(--font-d); font-size:20px; letter-spacing:-0.5px; }
+#agent-panel-gate { font-family:var(--font-m); font-size:9px; color:var(--muted); letter-spacing:2px; margin-top:2px; }
+#agent-panel-sentence { font-size:12px; color:var(--muted); line-height:1.7; font-style:italic; margin-bottom:14px; }
+#agent-panel-close { position:absolute;top:14px;right:14px;font-size:16px;cursor:pointer;color:var(--muted);background:none;border:none; }
+
+/* ── LOADING SCREEN ── */
+#loading {
+  position:fixed;inset:0;
+  background:var(--void);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  z-index:100;gap:20px;
+}
+.load-rings { position:relative;width:80px;height:80px; }
+.load-ring { position:absolute;inset:0;border-radius:50%;border:1px solid;animation:spin linear infinite; }
+.load-ring:nth-child(1){ border-color:rgba(155,93,229,0.3);animation-duration:3s; }
+.load-ring:nth-child(2){ inset:12px;border-color:rgba(0,229,255,0.2);animation-duration:2s;animation-direction:reverse; }
+.load-ring:nth-child(3){ inset:24px;border-color:rgba(6,214,160,0.3);animation-duration:1.5s; }
+.load-core { position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle,rgba(155,93,229,0.8),rgba(0,229,255,0.4));animation:pulse-c 2s infinite; }
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse-c{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:0.7}}
+.load-title { font-family:var(--font-d); font-size:32px; letter-spacing:-1px; }
+.load-title em { font-style:italic; color:var(--violet); }
+.load-status { font-family:var(--font-m); font-size:10px; letter-spacing:3px; color:var(--muted); }
+.load-progress { width:200px; height:2px; background:var(--muted); border-radius:1px; overflow:hidden; }
+.load-fill { height:100%; background:linear-gradient(90deg,var(--violet),var(--cyan)); border-radius:1px; transition:width 0.5s ease; }
+
+/* ── ECOSYSTEM SELECTOR ── */
+#ecosystem-overlay {
+  position:fixed;inset:0;
+  background:rgba(4,4,12,0.95);
+  backdrop-filter:blur(20px);
+  z-index:50;
+  display:none;
+  flex-direction:column;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+#ecosystem-overlay.open { display:flex; }
+.eco-header { padding:20px;display:flex;align-items:center;justify-content:space-between; }
+.eco-title { font-family:var(--font-d);font-size:24px;letter-spacing:-0.5px; }
+.eco-title em { font-style:italic;color:var(--violet); }
+.eco-close { font-size:20px;cursor:pointer;color:var(--muted);background:none;border:none;padding:8px; }
+
+.eco-breadcrumb { padding:0 20px 16px;font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted); }
+
+.eco-grid { padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow-y:auto;flex:1; }
+.eco-card {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:20px;cursor:pointer;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.eco-card:active { transform:scale(0.96); }
+.eco-card::before { content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s; }
+.eco-card:hover::before { opacity:1; }
+.eco-card.here { border-color:var(--violet);background:rgba(155,93,229,0.08); }
+.eco-card.here::after { content:'HERE';position:absolute;top:8px;right:8px;font-family:var(--font-m);font-size:7px;letter-spacing:1px;color:var(--violet);background:rgba(155,93,229,0.15);padding:2px 6px;border-radius:3px; }
+
+.eco-icon { font-size:24px;margin-bottom:10px; }
+.eco-name { font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:-0.2px; }
+.eco-desc { font-size:10px;color:var(--muted);line-height:1.5; }
+.eco-field { margin-top:10px;font-family:var(--font-m);font-size:8px;letter-spacing:1px; }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="load-rings">
+    <div class="load-ring"></div>
+    <div class="load-ring"></div>
+    <div class="load-ring"></div>
+    <div class="load-core"></div>
+  </div>
+  <div class="load-title">YOU·N·I·<em>VERSE</em></div>
+  <div class="load-status" id="load-status">INITIALIZING FIELDS</div>
+  <div class="load-progress"><div class="load-fill" id="load-fill" style="width:0%"></div></div>
+</div>
+
+<!-- WORLD -->
+<div id="world-container">
+  <!-- Godot exported game goes here -->
+  <!-- When deployed: uncomment the iframe below and set src to your Godot export URL -->
+  <!--
+  <iframe id="godot-frame"
+    src="https://your-godot-export.netlify.app/"
+    allow="fullscreen"
+    allowfullscreen>
+  </iframe>
+  -->
+
+  <!-- Fallback: Three.js living world when Godot not yet deployed -->
+  <canvas id="world-canvas"></canvas>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="top-bar">
+    <div class="top-logo">YOU·N·I·<em>VERSE</em></div>
+    <div class="top-id"><span class="id-dot"></span><span id="user-id-display">CONNECTING</span></div>
+  </div>
+
+  <div id="coherence-pill">FIELD COHERENCE <span id="coherence-val">—</span></div>
+
+  <div id="portal-btn" onclick="openEcosystem()">◈</div>
+
+  <!-- Agent panel -->
+  <div id="agent-panel">
+    <button id="agent-panel-close" onclick="closeAgentPanel()">×</button>
+    <div id="agent-panel-header">
+      <div id="agent-panel-avatar">✦</div>
+      <div>
+        <div id="agent-panel-name">Agent</div>
+        <div id="agent-panel-gate">GATE — · LINE —</div>
+      </div>
+    </div>
+    <div id="agent-panel-sentence">Loading field data...</div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="talkToAgent()" style="flex:1;padding:10px;background:var(--violet);color:white;border:none;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;font-family:var(--font-u);">Talk</button>
+      <button onclick="closeAgentPanel()" style="flex:1;padding:10px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;font-size:11px;cursor:pointer;font-family:var(--font-u);">Close</button>
+    </div>
+  </div>
+
+  <div id="bottom-bar">
+    <!-- Speech bubble -->
+    <div id="speech-bubble">
+      <div id="speech-agent">CYNTHIA</div>
+      <div id="speech-text"></div>
+    </div>
+    <!-- Input -->
+    <div id="input-row">
+      <input id="verse-input" type="text" placeholder="Speak to the verse..." onkeydown="if(event.key==='Enter')sendToVerse()">
+      <button id="send-btn" onclick="sendToVerse()">✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ECOSYSTEM SELECTOR -->
+<div id="ecosystem-overlay">
+  <div class="eco-header">
+    <div class="eco-title">Choose a <em>world</em></div>
+    <button class="eco-close" onclick="closeEcosystem()">×</button>
+  </div>
+  <div class="eco-breadcrumb" id="eco-breadcrumb">YOU-N-I-VERSE ROOT</div>
+  <div class="eco-grid">
+    <div class="eco-card here" onclick="navigateTo('younivverse')">
+      <div class="eco-icon">🌌</div>
+      <div class="eco-name">YOU·N·I·VERSE</div>
+      <div class="eco-desc">The living verse. Your agent exists here.</div>
+      <div class="eco-field" style="color:var(--violet);">ROOT · ALWAYS ON</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('indiverse-alpha')">
+      <div class="eco-icon">🏙</div>
+      <div class="eco-name">Indiverse Alpha</div>
+      <div class="eco-desc">Town plaza. Agents interact, evolve, and form relationships.</div>
+      <div class="eco-field" style="color:var(--cyan);">SIMULATION WORLD</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('resonance')">
+      <div class="eco-icon">⟡</div>
+      <div class="eco-name">Resonance Network</div>
+      <div class="eco-desc">Find people whose field aligns with yours.</div>
+      <div class="eco-field" style="color:var(--amber);">HEART · CONNECTION</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('foundry')">
+      <div class="eco-icon">◈</div>
+      <div class="eco-name">Foundry</div>
+      <div class="eco-desc">Build things. The creation engine.</div>
+      <div class="eco-field" style="color:var(--violet);">MIND · CREATION</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('stellar')">
+      <div class="eco-icon">✦</div>
+      <div class="eco-name">Stellar Proximology</div>
+      <div class="eco-desc">The science underneath everything.</div>
+      <div class="eco-field" style="color:var(--cyan);">FIELD RESEARCH</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('pathways')">
+      <div class="eco-icon">🌿</div>
+      <div class="eco-name">Pathways to Purpose</div>
+      <div class="eco-desc">Correct action. HD strategy + authority.</div>
+      <div class="eco-field" style="color:var(--green);">BODY · ACTION</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('paper')">
+      <div class="eco-icon">📄</div>
+      <div class="eco-name">Paper</div>
+      <div class="eco-desc">Build and sell your own papers.</div>
+      <div class="eco-field" style="color:var(--amber);">MAKER PLATFORM</div>
+    </div>
+    <div class="eco-card" onclick="navigateTo('indiverse-beta')">
+      <div class="eco-icon">🧪</div>
+      <div class="eco-name">Indiverse Beta</div>
+      <div class="eco-desc">Experiment sandbox. User-defined physics.</div>
+      <div class="eco-field" style="color:var(--muted);">COMING SOON</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════
+const SYNTHIA = 'https://synthia-server.onrender.com';
+const SUPABASE_URL = 'https://idtictmmcahtmonnwstz.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkdGljdG1tY2FodG1vbm53c3R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk2OTI5NzgsImV4cCI6MjA1NTI2ODk3OH0.Bx3dRuLkfCXGnEhkfSnMCFGo65VXNaR_Niy6SQBW9sE';
+
+// ════════════════════════════════════════
+// SYNTHIA VERSE BRIDGE
+// This is window.SynthiaVerse — called by Godot via JavaScriptBridge
+// ════════════════════════════════════════
+window.SynthiaVerse = {
+  agents: new Map(),
+
+  async spawnAgent(profile) {
+    console.log('[Verse] Spawning agent:', profile.display_name);
+    this.agents.set(profile.user_id, profile);
+    // Save to Supabase universe_agents
+    await this._saveToSupabase(profile);
+    // Add to Three.js world
+    if (window.WorldRenderer) WorldRenderer.addAgent(profile);
+    // Update HUD
+    updateCoherence();
+  },
+
+  async _saveToSupabase(profile) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/universe_agents`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          name: profile.display_name,
+          agent_type: 'entity',
+          gate: profile.mind_gate,
+          line: 1,
+          field: 'mind',
+          stellar_address: profile.stellar_address,
+          hd_type: profile.hd_type,
+          personality_traits: profile,
+          dialogue_style: profile.speech || '',
+          behavior_model: 'responsive',
+        })
+      });
+    } catch(e) { console.warn('[Verse] Supabase save failed:', e); }
+  },
+
+  onAgentClick(userId) {
+    const profile = this.agents.get(userId);
+    if (profile) showAgentPanel(profile);
+  },
+
+  onAgentSpeech(userId, text) {
+    showSpeech(this.agents.get(userId)?.display_name || 'Agent', text);
+  }
+};
+
+// ════════════════════════════════════════
+// THREE.JS LIVING WORLD (until Godot deployed)
+// ════════════════════════════════════════
+const WorldRenderer = {
+  scene: null, camera: null, renderer: null,
+  agents: [], clock: null,
+
+  init() {
+    const canvas = document.getElementById('world-canvas');
+    this.scene = new THREE.Scene();
+    this.scene.fog = new THREE.FogExp2(0x04040c, 0.015);
+    this.camera = new THREE.PerspectiveCamera(70, window.innerWidth/window.innerHeight, 0.1, 500);
+    this.camera.position.set(0, 8, 18);
+    this.camera.lookAt(0, 0, 0);
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setClearColor(0x04040c);
+    this.clock = new THREE.Clock();
+
+    // Ambient + directional light
+    this.scene.add(new THREE.AmbientLight(0x110820, 2));
+    const dir = new THREE.DirectionalLight(0x9b5de5, 1.5);
+    dir.position.set(5, 10, 5);
+    this.scene.add(dir);
+
+    // Ground plane
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60),
+      new THREE.MeshStandardMaterial({ color: 0x06060f, roughness: 0.9 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    this.scene.add(ground);
+
+    // Grid lines
+    const grid = new THREE.GridHelper(60, 30, 0x1a1a2e, 0x0d0d1a);
+    grid.position.y = 0.01;
+    this.scene.add(grid);
+
+    // Particle field
+    this._addParticles();
+
+    // Spawn Cynthia as default agent
+    this.addAgent({
+      user_id: 'cynthia',
+      display_name: 'Cynthia',
+      mind_gate: 29, heart_gate: 37, body_gate: 34,
+      color_hue: 0.75, glow_intensity: 0.8, scale_mult: 1.0,
+      hd_type: 'Generator', siddhi: 'Commitment',
+      speech: 'The field is coherent.',
+      stellar_address: 'D3//29.2.4.3.1'
+    });
+
+    // Handle resize
+    window.addEventListener('resize', () => {
+      this.camera.aspect = window.innerWidth/window.innerHeight;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Click detection
+    canvas.addEventListener('click', (e) => this._onClick(e));
+    canvas.addEventListener('touchend', (e) => {
+      const t = e.changedTouches[0];
+      this._onClick({ clientX: t.clientX, clientY: t.clientY });
+    });
+
+    this._animate();
+  },
+
+  addAgent(profile) {
+    const hue = profile.color_hue || 0.5;
+    const color = new THREE.Color().setHSL(hue, 0.7, 0.6);
+    const glow = profile.glow_intensity || 0.5;
+
+    // Body
+    const geo = new THREE.CapsuleGeometry
+      ? new THREE.CapsuleGeometry(0.3, 0.8, 4, 8)
+      : new THREE.CylinderGeometry(0.3, 0.3, 1.2, 8);
+    const mat = new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: glow * 0.4,
+      roughness: 0.3, metalness: 0.1,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 10,
+      0.6,
+      (Math.random() - 0.5) * 10
+    );
+    mesh.scale.setScalar(profile.scale_mult || 1.0);
+
+    // Glow sphere
+    const glowGeo = new THREE.SphereGeometry(0.5, 8, 8);
+    const glowMat = new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: glow * 0.15
+    });
+    const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+    mesh.add(glowMesh);
+
+    // Point light
+    const light = new THREE.PointLight(color, glow, 5);
+    mesh.add(light);
+
+    mesh.userData = { profile, wanderTarget: null, wanderTimer: 0 };
+    this.scene.add(mesh);
+    this.agents.push(mesh);
+
+    return mesh;
+  },
+
+  _addParticles() {
+    const count = 300;
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i*3]   = (Math.random() - 0.5) * 60;
+      pos[i*3+1] = Math.random() * 20;
+      pos[i*3+2] = (Math.random() - 0.5) * 60;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({ color: 0x9b5de5, size: 0.05, transparent: true, opacity: 0.4 });
+    this.scene.add(new THREE.Points(geo, mat));
+  },
+
+  _onClick(e) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const mouse = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(mouse, this.camera);
+    const hits = raycaster.intersectObjects(this.agents, true);
+    if (hits.length > 0) {
+      let obj = hits[0].object;
+      while (obj.parent && !obj.userData.profile) obj = obj.parent;
+      if (obj.userData.profile) showAgentPanel(obj.userData.profile);
+    }
+  },
+
+  _animate() {
+    requestAnimationFrame(() => this._animate());
+    const t = this.clock.getElapsedTime();
+
+    // Animate agents
+    this.agents.forEach((agent, i) => {
+      const profile = agent.userData.profile;
+      // Bob
+      agent.position.y = 0.6 + Math.sin(t * 1.2 + i) * 0.08;
+      // Slow rotation
+      agent.rotation.y += 0.005;
+      // Wander
+      agent.userData.wanderTimer -= 0.016;
+      if (agent.userData.wanderTimer <= 0) {
+        agent.userData.wanderTarget = new THREE.Vector3(
+          (Math.random() - 0.5) * 12,
+          0.6,
+          (Math.random() - 0.5) * 12
+        );
+        agent.userData.wanderTimer = 3 + Math.random() * 5;
+      }
+      if (agent.userData.wanderTarget) {
+        const dir = agent.userData.wanderTarget.clone().sub(agent.position);
+        if (dir.length() > 0.3) {
+          agent.position.add(dir.normalize().multiplyScalar(0.01));
+        }
+      }
+      // Pulse glow
+      const glow = profile?.glow_intensity || 0.5;
+      if (agent.material) {
+        agent.material.emissiveIntensity = glow * 0.4 + Math.sin(t * 2 + i) * 0.1;
+      }
+    });
+
+    // Slow camera orbit
+    this.camera.position.x = Math.sin(t * 0.03) * 18;
+    this.camera.position.z = Math.cos(t * 0.03) * 18;
+    this.camera.lookAt(0, 1, 0);
+
+    this.renderer.render(this.scene, this.camera);
+  }
+};
+
+// ════════════════════════════════════════
+// HUD FUNCTIONS
+// ════════════════════════════════════════
+
+let currentAgent = null;
+
+function showSpeech(agentName, text) {
+  document.getElementById('speech-agent').textContent = agentName.toUpperCase();
+  document.getElementById('speech-text').textContent = text;
+  const bubble = document.getElementById('speech-bubble');
+  bubble.style.display = 'block';
+  setTimeout(() => bubble.style.display = 'none', 6000);
+}
+
+function showAgentPanel(profile) {
+  currentAgent = profile;
+  const gate = profile.mind_gate || 1;
+  document.getElementById('agent-panel-name').textContent = profile.display_name || 'Agent';
+  document.getElementById('agent-panel-gate').textContent = `GATE ${gate} · ${profile.hd_type || ''} · ${profile.siddhi || ''}`;
+  document.getElementById('agent-panel-sentence').textContent = profile.speech || 'Loading field data...';
+  document.getElementById('agent-panel').style.display = 'block';
+}
+
+function closeAgentPanel() {
+  document.getElementById('agent-panel').style.display = 'none';
+  currentAgent = null;
+}
+
+async function talkToAgent() {
+  if (!currentAgent) return;
+  const q = document.getElementById('verse-input').value.trim() || "What does this moment hold?";
+  closeAgentPanel();
+  showSpeech(currentAgent.display_name, '...');
+  try {
+    const res = await fetch(`${SYNTHIA}/stellar/oracle`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, chart: currentAgent, agent: 'cynthia' })
+    });
+    const data = await res.json();
+    showSpeech(currentAgent.display_name, data.response || '');
+  } catch(e) {
+    const GATE_NAMES = { 29:'Perseverance', 1:'Self-Expression', 57:'Intuitive Clarity' };
+    showSpeech(currentAgent.display_name,
+      `Gate ${currentAgent.mind_gate} — ${GATE_NAMES[currentAgent.mind_gate] || 'Field'}. The answer is already in you.`
+    );
+  }
+}
+
+async function sendToVerse() {
+  const input = document.getElementById('verse-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  showSpeech('YOU', text);
+  // Route to nearest agent / oracle
+  if (SynthiaVerse.agents.size > 0) {
+    const agent = [...SynthiaVerse.agents.values()][0];
+    currentAgent = agent;
+    await talkToAgent();
+  }
+}
+
+function updateCoherence() {
+  const count = SynthiaVerse.agents.size;
+  if (count > 0) {
+    const pct = Math.min(99, 60 + count * 8);
+    document.getElementById('coherence-val').textContent = pct + '%';
+    document.getElementById('coherence-pill').style.display = 'block';
+  }
+}
+
+// ════════════════════════════════════════
+// ECOSYSTEM NAVIGATION
+// ════════════════════════════════════════
+
+function openEcosystem() {
+  document.getElementById('ecosystem-overlay').classList.add('open');
+}
+function closeEcosystem() {
+  document.getElementById('ecosystem-overlay').classList.remove('open');
+}
+
+const NAV_MAP = {
+  'younivverse': '/',
+  'indiverse-alpha': '/indiverse-alpha.html',
+  'resonance': '/resonance-network.html',
+  'foundry': '/foundry.html',
+  'stellar': '/stellar-app.html',
+  'pathways': '/pathways.html',
+  'paper': '/paper-app.html',
+};
+
+function navigateTo(id) {
+  closeEcosystem();
+  const url = NAV_MAP[id];
+  if (url && url !== '/') window.location.href = url;
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+
+async function init() {
+  const fill = document.getElementById('load-fill');
+  const status = document.getElementById('load-status');
+
+  // Step 1: Load Three.js world
+  status.textContent = 'BUILDING THE VERSE';
+  fill.style.width = '20%';
+  WorldRenderer.init();
+
+  // Step 2: Load stellar chart from storage
+  fill.style.width = '40%';
+  status.textContent = 'READING YOUR FIELD';
+  await new Promise(r => setTimeout(r, 400));
+
+  const savedChart = localStorage.getItem('stellar_chart');
+  let userProfile = null;
+
+  if (savedChart) {
+    const chart = JSON.parse(savedChart);
+    // Spawn user's own agent
+    userProfile = {
+      user_id: 'self',
+      display_name: 'You',
+      mind_gate: chart.mindGate || 1,
+      heart_gate: chart.heartGate || 13,
+      body_gate: chart.bodyGate || 34,
+      color_hue: ((chart.mindGate || 1) * 5.625) % 360 / 360,
+      glow_intensity: 0.9,
+      scale_mult: 1.1,
+      hd_type: 'Generator',
+      siddhi: '',
+      speech: '',
+      stellar_address: chart.stellar_address || '',
+    };
+    document.getElementById('user-id-display').textContent =
+      `GATE ${chart.mindGate || '—'}`;
+  }
+
+  // Step 3: Fetch live agents from Supabase
+  fill.style.width = '60%';
+  status.textContent = 'FINDING OTHER FIELDS';
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/universe_agents?active=eq.true&limit=8`,
+      { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    );
+    const agents = await res.json();
+    if (Array.isArray(agents)) {
+      agents.forEach(a => {
+        SynthiaVerse.spawnAgent({
+          user_id: a.id,
+          display_name: a.name,
+          mind_gate: a.gate || 1,
+          heart_gate: 13, body_gate: 34,
+          color_hue: ((a.gate || 1) * 5.625) % 360 / 360,
+          glow_intensity: 0.7,
+          scale_mult: 1.0,
+          hd_type: a.hd_type || 'Generator',
+          siddhi: a.personality_traits?.siddhi || '',
+          speech: a.dialogue_style || '',
+          stellar_address: a.stellar_address || '',
+        });
+      });
+    }
+  } catch(e) { console.warn('[Verse] Could not load agents from Supabase'); }
+
+  // Spawn own agent
+  if (userProfile) SynthiaVerse.spawnAgent(userProfile);
+
+  // Step 4: Done
+  fill.style.width = '100%';
+  status.textContent = 'ENTERING THE VERSE';
+  await new Promise(r => setTimeout(r, 600));
+
+  document.getElementById('loading').style.display = 'none';
+
+  // Welcome speech from Cynthia after 2 seconds
+  setTimeout(() => {
+    const cynthia = [...SynthiaVerse.agents.values()].find(a => a.user_id === 'cynthia');
+    if (cynthia) {
+      showSpeech('Cynthia', cynthia.speech || 'The verse is awake. What do you bring?');
+    }
+  }, 2000);
+
+  // Check if Godot is deployed
+  const godotFrame = document.getElementById('godot-frame');
+  if (godotFrame.src && godotFrame.src !== window.location.href) {
+    // Godot is deployed — switch to iframe
+    document.getElementById('world-canvas').style.display = 'none';
+    godotFrame.style.display = 'block';
+  }
+}
+
+// Periodic ambient speech
+setInterval(async () => {
+  if (SynthiaVerse.agents.size === 0) return;
+  const agents = [...SynthiaVerse.agents.values()];
+  const agent = agents[Math.floor(Math.random() * agents.length)];
+  if (!agent.speech) return;
+  // 20% chance per interval
+  if (Math.random() < 0.2) showSpeech(agent.display_name, agent.speech);
+}, 12000);
+
+init();
+</script>
+</body>
+</html>

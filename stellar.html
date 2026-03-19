@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stellar Proximology — Field Research Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #04040c;
+  --surface: #0a0a16;
+  --surface2: #0f0f1e;
+  --border: rgba(155,93,229,0.08);
+  --border2: rgba(155,93,229,0.18);
+  --text: #e8e4f0;
+  --muted: #5a5570;
+  --dim: #2a2840;
+  --violet: #9b5de5;
+  --violet-bright: #b06ff0;
+  --cyan: #00e5ff;
+  --amber: #ffbe0b;
+  --rose: #ff006e;
+  --green: #06d6a0;
+  --font-display: 'Instrument Serif', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--text);font-family:var(--font-ui);overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.6;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;padding:0 48px;background:rgba(4,4,12,0.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:100;}
+.nav-back{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--muted);text-decoration:none;transition:color 0.2s;margin-right:auto;}
+.nav-back:hover{color:var(--text);}
+.nav-logo{font-family:var(--font-display);font-size:18px;letter-spacing:-0.5px;color:var(--text);position:absolute;left:50%;transform:translateX(-50%);}
+.nav-logo span{color:var(--violet);font-style:italic;}
+.nav-actions{display:flex;gap:12px;align-items:center;}
+.nav-btn{padding:8px 18px;border:1px solid var(--border2);border-radius:6px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted);text-decoration:none;transition:all 0.2s;font-family:var(--font-ui);}
+.nav-btn:hover{color:var(--text);border-color:rgba(155,93,229,0.4);}
+.nav-btn.primary{background:var(--violet);color:white;border-color:transparent;}
+.nav-btn.primary:hover{background:var(--violet-bright);box-shadow:0 0 20px rgba(155,93,229,0.3);}
+@media(max-width:640px){nav{padding:0 20px;}.nav-actions .nav-btn:first-child{display:none;}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 48px 80px;position:relative;overflow:hidden;text-align:center;}
+
+/* Star field */
+.starfield{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:0.1}50%{opacity:0.8}}
+
+/* Orbital system */
+.orbital{position:absolute;top:50%;left:50%;pointer-events:none;}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid;transform:translate(-50%,-50%);animation:orbit-spin linear infinite;}
+.orbit-ring:nth-child(1){width:600px;height:600px;border-color:rgba(155,93,229,0.06);animation-duration:60s;}
+.orbit-ring:nth-child(2){width:440px;height:440px;border-color:rgba(0,229,255,0.05);animation-duration:40s;animation-direction:reverse;}
+.orbit-ring:nth-child(3){width:300px;height:300px;border-color:rgba(155,93,229,0.08);animation-duration:25s;}
+.orbit-ring:nth-child(4){width:180px;height:180px;border-color:rgba(255,190,11,0.06);animation-duration:15s;animation-direction:reverse;}
+@keyframes orbit-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:9px;letter-spacing:4px;color:var(--violet);border:1px solid rgba(155,93,229,0.2);padding:7px 18px;border-radius:20px;margin-bottom:36px;background:rgba(155,93,229,0.04);position:relative;z-index:1;}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--violet);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+
+h1{font-family:var(--font-display);font-size:clamp(52px,8vw,100px);line-height:0.92;letter-spacing:-3px;margin-bottom:28px;max-width:900px;position:relative;z-index:1;}
+h1 em{font-style:italic;color:var(--violet);}
+h1 .dim-word{color:var(--muted);}
+
+.hero-sub{font-size:16px;color:var(--muted);max-width:480px;line-height:1.85;margin-bottom:52px;font-weight:400;position:relative;z-index:1;}
+
+/* Chart entry form */
+.chart-entry{background:rgba(10,10,22,0.9);border:1px solid var(--border2);border-radius:20px;padding:36px;max-width:480px;width:100%;position:relative;z-index:1;backdrop-filter:blur(20px);}
+.chart-entry-label{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--violet);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.chart-entry-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.form-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.form-input{background:rgba(155,93,229,0.04);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-size:13px;font-family:var(--font-ui);outline:none;transition:all 0.2s;width:100%;}
+.form-input:focus{border-color:var(--border2);background:rgba(155,93,229,0.07);box-shadow:0 0 0 3px rgba(155,93,229,0.08);}
+.form-input::placeholder{color:var(--muted);}
+
+.generate-btn{width:100%;padding:14px;background:var(--violet);color:white;border:none;border-radius:10px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer;font-family:var(--font-ui);transition:all 0.2s;margin-top:6px;}
+.generate-btn:hover{background:var(--violet-bright);box-shadow:0 8px 30px rgba(155,93,229,0.35);transform:translateY(-1px);}
+.generate-btn:active{transform:translateY(0);}
+
+.form-note{font-family:var(--font-mono);font-size:9px;color:var(--muted);text-align:center;margin-top:12px;letter-spacing:0.5px;}
+
+/* ── WHAT IT IS ── */
+.what-section{padding:120px 48px;max-width:1280px;margin:0 auto;}
+.section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.section-h{font-family:var(--font-display);font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:60px;}
+.section-h em{font-style:italic;color:var(--violet);}
+
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+@media(max-width:900px){.what-grid{grid-template-columns:1fr;gap:40px;}}
+
+.what-text p{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px;}
+.what-text p strong{color:var(--text);font-weight:600;}
+
+.what-specs{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;}
+.spec-row{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);}
+.spec-row:last-child{border-bottom:none;}
+.spec-key{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);width:100px;flex-shrink:0;margin-top:2px;text-transform:uppercase;}
+.spec-val{font-size:12px;color:var(--text);line-height:1.6;}
+.spec-val span{color:var(--violet);}
+
+/* ── 20 FEATURES ── */
+.features-section{padding:0 48px 120px;max-width:1280px;margin:0 auto;}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:50px;}
+@media(max-width:1100px){.features-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.features-grid{grid-template-columns:1fr;}}
+
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all 0.25s;cursor:pointer;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s;}
+.feat-card:hover{transform:translateY(-3px);}
+.feat-card:hover::before{opacity:1;}
+.feat-card.violet::before{background:radial-gradient(ellipse at 0 0,rgba(155,93,229,0.09),transparent 60%);}
+.feat-card.violet:hover{border-color:rgba(155,93,229,0.2);}
+.feat-card.cyan::before{background:radial-gradient(ellipse at 0 0,rgba(0,229,255,0.08),transparent 60%);}
+.feat-card.cyan:hover{border-color:rgba(0,229,255,0.15);}
+.feat-card.amber::before{background:radial-gradient(ellipse at 0 0,rgba(255,190,11,0.08),transparent 60%);}
+.feat-card.amber:hover{border-color:rgba(255,190,11,0.15);}
+.feat-card.green::before{background:radial-gradient(ellipse at 0 0,rgba(6,214,160,0.08),transparent 60%);}
+.feat-card.green:hover{border-color:rgba(6,214,160,0.15);}
+
+/* Trinity Lab — featured */
+.feat-card.lab-featured{grid-column:span 2;background:linear-gradient(135deg,rgba(155,93,229,0.07),rgba(0,229,255,0.04));border-color:rgba(155,93,229,0.2);}
+.feat-card.lab-featured:hover{border-color:rgba(155,93,229,0.35);}
+@media(max-width:600px){.feat-card.lab-featured{grid-column:span 1;}}
+
+.feat-num{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--dim);margin-bottom:14px;}
+.feat-icon{font-size:22px;margin-bottom:12px;display:block;}
+.feat-name{font-size:13px;font-weight:700;letter-spacing:-0.2px;margin-bottom:8px;}
+.feat-desc{font-size:11px;color:var(--muted);line-height:1.65;}
+.feat-tag{margin-top:14px;font-family:var(--font-mono);font-size:8px;letter-spacing:1.5px;padding:3px 8px;border-radius:3px;display:inline-block;font-weight:600;}
+.violet .feat-tag{color:var(--violet);background:rgba(155,93,229,0.08);}
+.cyan .feat-tag{color:var(--cyan);background:rgba(0,229,255,0.07);}
+.amber .feat-tag{color:var(--amber);background:rgba(255,190,11,0.07);}
+.green .feat-tag{color:var(--green);background:rgba(6,214,160,0.07);}
+
+/* ── TRINITY FIELDS ── */
+.fields-section{padding:0 48px 120px;max-width:1280px;margin:0 auto;}
+.fields-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
+@media(max-width:768px){.fields-grid{grid-template-columns:1fr;}}
+
+.field-card{border-radius:18px;padding:36px;border:1px solid;position:relative;overflow:hidden;}
+.field-card.mind{background:linear-gradient(135deg,rgba(0,229,255,0.05),transparent);border-color:rgba(0,229,255,0.15);}
+.field-card.heart{background:linear-gradient(135deg,rgba(255,0,110,0.05),transparent);border-color:rgba(255,0,110,0.15);}
+.field-card.body{background:linear-gradient(135deg,rgba(6,214,160,0.05),transparent);border-color:rgba(6,214,160,0.15);}
+
+.field-name{font-family:var(--font-display);font-size:32px;letter-spacing:-1px;margin-bottom:8px;}
+.field-card.mind .field-name{color:var(--cyan);}
+.field-card.heart .field-name{color:var(--rose);}
+.field-card.body .field-name{color:var(--green);}
+
+.field-framework{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:16px;}
+.field-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
+.field-props{display:flex;flex-direction:column;gap:6px;}
+.field-prop{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;color:var(--dim);}
+.field-prop-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.field-card.mind .field-prop-dot{background:var(--cyan);}
+.field-card.heart .field-prop-dot{background:var(--rose);}
+.field-card.body .field-prop-dot{background:var(--green);}
+
+/* ── CTA ── */
+.cta-section{padding:100px 48px;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;width:800px;height:800px;background:radial-gradient(circle,rgba(155,93,229,0.07),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.cta-section h2{font-family:var(--font-display);font-size:clamp(40px,6vw,72px);letter-spacing:-2px;line-height:1.0;margin-bottom:20px;position:relative;z-index:1;}
+.cta-section h2 em{font-style:italic;color:var(--violet);}
+.cta-section p{font-size:16px;color:var(--muted);margin-bottom:40px;position:relative;z-index:1;}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.btn-violet{padding:15px 36px;background:var(--violet);color:white;border-radius:8px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;}
+.btn-violet:hover{background:var(--violet-bright);transform:translateY(-2px);box-shadow:0 12px 40px rgba(155,93,229,0.3);}
+.btn-ghost{padding:15px 36px;border:1px solid rgba(155,93,229,0.25);color:var(--muted);border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(155,93,229,0.5);color:var(--text);}
+
+/* ── FOOTER ── */
+footer{padding:48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:var(--font-display);font-size:18px;letter-spacing:-0.5px;}
+.footer-logo span{color:var(--violet);font-style:italic;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:11px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-paper{font-family:var(--font-mono);font-size:9px;color:var(--dim);letter-spacing:1px;}
+@media(max-width:640px){footer{padding:32px 20px;flex-direction:column;}.what-section,.features-section,.fields-section,.cta-section{padding-left:20px;padding-right:20px;}}
+
+/* reveals */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/grove.html" class="nav-back">← Grove</a>
+  <div class="nav-logo">Stellar <span>Proximology</span></div>
+  <div class="nav-actions">
+    <a href="/stellar-lab.html" class="nav-btn">Trinity Lab</a>
+    <a href="#chart" class="nav-btn primary">Run Your Chart</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="chart">
+  <!-- Star field -->
+  <div class="starfield" id="starfield"></div>
+
+  <!-- Orbital rings -->
+  <div class="orbital">
+    <div class="orbit-ring"></div>
+    <div class="orbit-ring"></div>
+    <div class="orbit-ring"></div>
+    <div class="orbit-ring"></div>
+  </div>
+
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>FIELD RESEARCH INSTITUTE</div>
+
+  <h1>Your birth data<br>is a <em>dataset</em></h1>
+  <p class="hero-sub">Stellar Proximology maps the electromagnetic, gravitational, and plasma fields encoded in your birth moment — and gives you a lab to study them.</p>
+
+  <!-- Chart Entry -->
+  <div class="chart-entry">
+    <div class="chart-entry-label">GENERATE TRINITY CHART</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Birth Date</label>
+        <input class="form-input" type="date" id="birth-date" placeholder="YYYY-MM-DD">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Birth Time</label>
+        <input class="form-input" type="time" id="birth-time" placeholder="HH:MM">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Birth Location</label>
+      <input class="form-input" type="text" id="birth-location" placeholder="City, Country">
+    </div>
+
+    <button class="generate-btn" onclick="generateChart()">
+      ✦ GENERATE TRINITY CHART
+    </button>
+    <div class="form-note">Your data stays yours. Encrypted. Sovereign.</div>
+  </div>
+</section>
+
+<!-- WHAT IT IS -->
+<section class="what-section">
+  <div class="section-label reveal">The Research</div>
+  <h2 class="section-h reveal">Not your horoscope.<br><em>Your field map.</em></h2>
+
+  <div class="what-grid reveal">
+    <div class="what-text">
+      <p>Most systems give you a reading. Stellar Proximology gives you a <strong>research environment</strong>. Your birth moment encodes a specific configuration of electromagnetic, gravitational, and plasma fields — what we call the Trinity.</p>
+      <p>The Trinity Chart is your baseline dataset. From there you run experiments, track field states over time, correlate planetary transits with your actual experience, and build a longitudinal record of your own consciousness patterns.</p>
+      <p>You can customize your lab however you want. Study what matters to you. Your instrument, your methodology, your findings. <strong>The lab belongs to you.</strong></p>
+    </div>
+
+    <div class="what-specs">
+      <div class="spec-row">
+        <span class="spec-key">Framework</span>
+        <span class="spec-val">Trinity Model — <span>Mind / Heart / Body</span></span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Astro Systems</span>
+        <span class="spec-val"><span>Sidereal</span> · <span>Tropical</span> · <span>Draconic</span></span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">HD Layer</span>
+        <span class="spec-val">Gates · Lines · Channels · Type · Authority</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Address Format</span>
+        <span class="spec-val font-mono" style="font-family:var(--font-mono);font-size:11px;"><span>D3//gate.line.color.tone.base//degree°zodiac//house</span></span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Data Layer</span>
+        <span class="spec-val">Time-series field states · Pattern recognition · A/B experiments</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Biofeedback</span>
+        <span class="spec-val">HRV · EEG · GSR via Web Bluetooth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="section-label reveal">20 Research Tools</div>
+  <h2 class="section-h reveal">Every instrument<br><em>you need.</em></h2>
+
+  <div class="features-grid">
+
+    <!-- Trinity Lab — featured -->
+    <div class="feat-card lab-featured violet reveal">
+      <div class="feat-num">14 / CORE</div>
+      <span class="feat-icon">🧪</span>
+      <div class="feat-name">Trinity Lab — Your Science Lab</div>
+      <div class="feat-desc">A/B test your field configurations. Run hypothesis experiments on your own data. Plotly visualizations, statistical analysis, Jupyter-style interactive computing. Customize it however you want — it's yours.</div>
+      <span class="feat-tag">CUSTOMIZE · EXPERIMENT · OWN IT</span>
+    </div>
+
+    <div class="feat-card violet reveal">
+      <div class="feat-num">01</div>
+      <span class="feat-icon">🌐</span>
+      <div class="feat-name">Consciousness Simulator</div>
+      <div class="feat-desc">3D field visualization with live planetary position updates. WebGL shaders for real-time field energy.</div>
+      <span class="feat-tag">3D · LIVE</span>
+    </div>
+
+    <div class="feat-card cyan reveal">
+      <div class="feat-num">03</div>
+      <span class="feat-icon">◈</span>
+      <div class="feat-name">Trinity Chart & Reports</div>
+      <div class="feat-desc">Swiss ephemeris precision. Full HD chart generation. PDF export. The baseline dataset everything builds from.</div>
+      <span class="feat-tag">CHART · EXPORT</span>
+    </div>
+
+    <div class="feat-card amber reveal">
+      <div class="feat-num">04</div>
+      <span class="feat-icon">⟡</span>
+      <div class="feat-name">Live Sentence Stream</div>
+      <div class="feat-desc">Real-time AI-generated consciousness sentences derived from your exact field configuration. Not generic — yours.</div>
+      <span class="feat-tag">AI · REAL-TIME</span>
+    </div>
+
+    <div class="feat-card violet reveal">
+      <div class="feat-num">06</div>
+      <span class="feat-icon">🗄</span>
+      <div class="feat-name">Resonance Memory Vault</div>
+      <div class="feat-desc">Time-series pattern tracking. Machine learning detects recurring signatures in your field states over time.</div>
+      <span class="feat-tag">PATTERNS · ML</span>
+    </div>
+
+    <div class="feat-card green reveal">
+      <div class="feat-num">09</div>
+      <span class="feat-icon">🌤</span>
+      <div class="feat-name">Field Weather</div>
+      <div class="feat-desc">Your field forecast. Planetary transits rendered as weather patterns for your specific configuration.</div>
+      <span class="feat-tag">FORECAST</span>
+    </div>
+
+    <div class="feat-card cyan reveal">
+      <div class="feat-num">02</div>
+      <span class="feat-icon">⚡</span>
+      <div class="feat-name">Electromagnetic Recalibrator</div>
+      <div class="feat-desc">Biofeedback integration. EEG, HRV, GSR via Web Bluetooth. Your body data meets your field data.</div>
+      <span class="feat-tag">BIOFEEDBACK</span>
+    </div>
+
+    <div class="feat-card amber reveal">
+      <div class="feat-num">12</div>
+      <span class="feat-icon">◎</span>
+      <div class="feat-name">Multi-User Resonance Overlay</div>
+      <div class="feat-desc">Real-time P2P field comparison. See where your Trinity aligns with others. Collaborative live session.</div>
+      <span class="feat-tag">P2P · COMPARE</span>
+    </div>
+
+    <div class="feat-card violet reveal">
+      <div class="feat-num">11</div>
+      <span class="feat-icon">🧬</span>
+      <div class="feat-name">Genetic Resonance Decoder</div>
+      <div class="feat-desc">Codon-to-gate mapping. DNA sequence analysis meets the 64-gate system. The deepest layer.</div>
+      <span class="feat-tag">DNA · CODONS</span>
+    </div>
+
+    <div class="feat-card green reveal">
+      <div class="feat-num">05</div>
+      <span class="feat-icon">🔮</span>
+      <div class="feat-name">Oracle & Resonance Advisor</div>
+      <div class="feat-desc">I Ching consultation wired to your current field state. Cryptographically secure divination logic.</div>
+      <span class="feat-tag">ORACLE</span>
+    </div>
+
+    <div class="feat-card cyan reveal">
+      <div class="feat-num">15</div>
+      <span class="feat-icon">◌</span>
+      <div class="feat-name">Soul Echo Navigator</div>
+      <div class="feat-desc">Karmic pattern tracking. Timeline of recurring cycles detected across your longitudinal field data.</div>
+      <span class="feat-tag">CYCLES · TIMELINE</span>
+    </div>
+
+    <div class="feat-card amber reveal">
+      <div class="feat-num">07</div>
+      <span class="feat-icon">🫀</span>
+      <div class="feat-name">Somatic Translator</div>
+      <div class="feat-desc">Body symptoms mapped to field coordinates. Medical NLP cross-references your gate configuration.</div>
+      <span class="feat-tag">BODY · FIELD</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRINITY FIELDS -->
+<section class="fields-section">
+  <div class="section-label reveal">The Trinity</div>
+  <h2 class="section-h reveal">Three fields.<br><em>One system.</em></h2>
+
+  <div class="fields-grid">
+    <div class="field-card mind reveal">
+      <div class="field-name">Mind</div>
+      <div class="field-framework">SIDEREAL · ELECTROMAGNETIC · DESIGN CRYSTAL</div>
+      <div class="field-desc">The cognitive field. Standards, constraints, and the architecture of how you process reality. Mapped through Sidereal astrology and the electromagnetic spectrum.</div>
+      <div class="field-props">
+        <div class="field-prop"><div class="field-prop-dot"></div>Sidereal planetary positions</div>
+        <div class="field-prop"><div class="field-prop-dot"></div>Gate/line/color/tone/base encoding</div>
+        <div class="field-prop"><div class="field-prop-dot"></div>Ayanamsha calibration</div>
+      </div>
+    </div>
+
+    <div class="field-card heart reveal">
+      <div class="field-name">Heart</div>
+      <div class="field-framework">DRACONIC · PLASMA · MAGNETIC MONOPOLE</div>
+      <div class="field-desc">The relational field. Emotional gravity, soul-level patterns, and what draws you toward your purpose. Mapped through Draconic astrology and plasma dynamics.</div>
+      <div class="field-props">
+        <div class="field-prop"><div class="field-prop-dot"></div>Draconic north node baseline</div>
+        <div class="field-prop"><div class="field-prop-dot"></div>Relational resonance scoring</div>
+        <div class="field-prop"><div class="field-prop-dot"></div>HRV coherence correlation</div>
+      </div>
+    </div>
+
+    <div class="field-card body reveal">
+      <div class="field-name">Body</div>
+      <div class="field-framework">TROPICAL · GRAVITATIONAL · PERSONALITY CRYSTAL</div>
+      <div class="field-desc">The physical field. Movement, breath, autonomic response, and the gravitational signature of your design. Mapped through Tropical astrology.</div>
+      <div class="field-props">
+        <div class="field-prop"><div class="field-prop-dot"></div>Tropical solar positions</div>
+        <div class="field-prop"><div class="field-prop-dot"></div>Somatic field mapping</div>
+        <div class="field-prop"><div class="field-prop-dot"></div>Biometric integration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="reveal">Start with<br><em>your chart.</em></h2>
+  <p class="reveal">Everything else unlocks from there.</p>
+  <div class="cta-actions reveal">
+    <a href="#chart" class="btn-violet">✦ Generate My Chart</a>
+    <a href="/stellar-lab.html" class="btn-ghost">Enter the Lab →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Stellar <span>Proximology</span></div>
+  <div class="footer-links">
+    <a href="/stellar-lab.html">Trinity Lab</a>
+    <a href="#">Docs</a>
+    <a href="#">Research</a>
+    <a href="/grove.html">Back to Grove</a>
+  </div>
+  <div class="footer-paper">// Found in the Grove · Built on Paper</div>
+</footer>
+
+<script>
+// Star field
+const sf = document.getElementById('starfield');
+for(let i=0;i<120;i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random()*2+0.5;
+  s.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    animation-duration:${Math.random()*4+2}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  sf.appendChild(s);
+}
+
+// Scroll reveals
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), i*70);
+  });
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Chart generation
+async function generateChart() {
+  const date = document.getElementById('birth-date').value;
+  const time = document.getElementById('birth-time').value;
+  const location = document.getElementById('birth-location').value;
+
+  if(!date || !location) {
+    alert('Birth date and location required');
+    return;
+  }
+
+  const btn = document.querySelector('.generate-btn');
+  btn.textContent = '⟳ CALCULATING FIELDS...';
+  btn.disabled = true;
+
+  // Store locally for now, wire to Supabase + server
+  const chartData = { date, time, location, generated: new Date().toISOString() };
+  localStorage.setItem('stellar_pending_chart', JSON.stringify(chartData));
+
+  // Redirect to chart view
+  setTimeout(() => {
+    window.location.href = `/stellar-chart.html?date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}&location=${encodeURIComponent(location)}`;
+  }, 1200);
+}
+
+// Enter key on location
+document.getElementById('birth-location').addEventListener('keydown', e => {
+  if(e.key === 'Enter') generateChart();
+});
+</script>
+</body>
+</html>

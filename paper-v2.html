@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper — Make Anything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #06060e;
+  --surface: #0d0d18;
+  --surface2: #12121e;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --text: #ede9e0;
+  --muted: #5e5c72;
+  --dim: #2e2c40;
+  --cyan: #00e5ff;
+  --violet: #9b5de5;
+  --amber: #ffbe0b;
+  --rose: #ff006e;
+  --green: #06d6a0;
+  --font-display: 'Instrument Serif', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--text);font-family:var(--font-ui);overflow-x:hidden;}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.5;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;padding:0 48px;background:rgba(6,6,14,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:100;gap:36px;}
+.nav-logo{font-family:var(--font-display);font-size:26px;color:var(--text);text-decoration:none;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:3px;}
+.nav-logo-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block;margin-bottom:2px;animation:pulse-dot 3s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.3px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-grove{color:var(--cyan) !important;position:relative;}
+.nav-grove::after{content:'NEW';position:absolute;top:-8px;right:-28px;font-size:8px;font-weight:800;letter-spacing:1px;color:var(--cyan);background:rgba(0,229,255,0.1);padding:2px 5px;border-radius:3px;}
+.nav-cta{padding:9px 22px;background:var(--cyan);color:var(--void);border-radius:6px;font-size:12px;font-weight:800;text-decoration:none;letter-spacing:0.8px;transition:all 0.2s;white-space:nowrap;}
+.nav-cta:hover{background:#33eaff;box-shadow:0 0 24px rgba(0,229,255,0.3);transform:translateY(-1px);}
+@media(max-width:768px){nav{padding:0 20px;}.nav-links{display:none;}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 40px 100px;position:relative;overflow:hidden;text-align:center;}
+.hero-orb-1{position:absolute;width:900px;height:900px;background:radial-gradient(circle,rgba(0,229,255,0.055) 0%,transparent 65%);top:-300px;left:50%;transform:translateX(-50%);pointer-events:none;}
+.hero-orb-2{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(155,93,229,0.05) 0%,transparent 65%);bottom:-100px;right:-50px;pointer-events:none;}
+.hero-orb-3{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(255,190,11,0.04) 0%,transparent 65%);bottom:100px;left:-50px;pointer-events:none;}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--cyan);border:1px solid rgba(0,229,255,0.2);padding:7px 18px;border-radius:20px;margin-bottom:40px;background:rgba(0,229,255,0.04);}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.15}}
+
+h1{font-family:var(--font-display);font-size:clamp(56px,9vw,108px);line-height:0.95;letter-spacing:-3px;margin-bottom:32px;max-width:1000px;}
+h1 em{font-style:italic;color:var(--cyan);}
+
+.hero-sub{font-size:18px;color:var(--muted);max-width:480px;line-height:1.8;margin-bottom:52px;font-weight:400;}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:80px;}
+.btn-primary{padding:15px 36px;background:var(--cyan);color:var(--void);border-radius:8px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;}
+.btn-primary:hover{background:#33eaff;transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,229,255,0.25);}
+.btn-ghost{padding:15px 36px;border:1px solid var(--border2);color:var(--muted);border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.2);color:var(--text);}
+
+/* ticker */
+.ticker-wrap{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);}
+.ticker{display:flex;gap:10px;animation:ticker 30s linear infinite;width:max-content;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--border);border-radius:20px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;background:var(--surface);letter-spacing:0.3px;}
+.tick-dot{width:5px;height:5px;border-radius:50%;}
+
+/* ── PRODUCTS ── */
+.products{padding:120px 48px;max-width:1280px;margin:0 auto;}
+.label{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.section-h{font-family:var(--font-display);font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:64px;}
+.section-h em{font-style:italic;}
+
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:1100px){.products-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.products-grid{grid-template-columns:1fr;}}
+
+.prod-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:30px;cursor:pointer;text-decoration:none;color:var(--text);transition:all 0.3s;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.prod-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.35s;}
+.prod-card:hover{transform:translateY(-5px);}
+.prod-card:hover::before{opacity:1;}
+
+/* color variants */
+.c-cyan::before{background:radial-gradient(ellipse at 0 0,rgba(0,229,255,0.09),transparent 60%);}
+.c-cyan:hover{border-color:rgba(0,229,255,0.2);}
+.c-violet::before{background:radial-gradient(ellipse at 0 0,rgba(155,93,229,0.09),transparent 60%);}
+.c-violet:hover{border-color:rgba(155,93,229,0.2);}
+.c-amber::before{background:radial-gradient(ellipse at 0 0,rgba(255,190,11,0.09),transparent 60%);}
+.c-amber:hover{border-color:rgba(255,190,11,0.2);}
+.c-rose::before{background:radial-gradient(ellipse at 0 0,rgba(255,0,110,0.09),transparent 60%);}
+.c-rose:hover{border-color:rgba(255,0,110,0.2);}
+.c-green::before{background:radial-gradient(ellipse at 0 0,rgba(6,214,160,0.09),transparent 60%);}
+.c-green:hover{border-color:rgba(6,214,160,0.2);}
+
+.prod-icon{font-size:28px;margin-bottom:20px;display:block;}
+.prod-name{font-size:16px;font-weight:700;letter-spacing:-0.3px;margin-bottom:10px;}
+.prod-desc{font-size:12px;color:var(--muted);line-height:1.7;flex:1;}
+.prod-tag{margin-top:20px;font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 10px;border-radius:4px;display:inline-block;font-weight:600;}
+.c-cyan .prod-tag{color:var(--cyan);background:rgba(0,229,255,0.07);}
+.c-violet .prod-tag{color:var(--violet);background:rgba(155,93,229,0.07);}
+.c-amber .prod-tag{color:var(--amber);background:rgba(255,190,11,0.07);}
+.c-rose .prod-tag{color:var(--rose);background:rgba(255,0,110,0.07);}
+.c-green .prod-tag{color:var(--green);background:rgba(6,214,160,0.07);}
+
+/* seed card — spans 2 */
+.prod-card.seed-card{grid-column:span 2;flex-direction:row;align-items:center;gap:32px;background:linear-gradient(135deg,rgba(0,229,255,0.04),rgba(155,93,229,0.04));}
+.prod-card.seed-card::before{background:radial-gradient(ellipse at 0 50%,rgba(0,229,255,0.07),transparent 60%);}
+.prod-card.seed-card:hover{border-color:rgba(0,229,255,0.15);}
+.seed-icon-wrap{flex-shrink:0;width:80px;height:80px;border-radius:20px;background:rgba(0,229,255,0.07);display:flex;align-items:center;justify-content:center;font-size:36px;}
+.seed-text .prod-name{font-size:20px;}
+.seed-text .prod-desc{font-size:13px;max-width:400px;}
+@media(max-width:1100px){.prod-card.seed-card{grid-column:span 2;}}
+@media(max-width:600px){.prod-card.seed-card{grid-column:span 1;flex-direction:column;}}
+
+/* ── GROVE TEASER ── */
+.grove-band{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:120px 48px;position:relative;overflow:hidden;}
+.grove-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(155,93,229,0.06),transparent 60%);}
+.grove-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;}
+@media(max-width:900px){.grove-inner{grid-template-columns:1fr;gap:48px;}}
+
+.grove-text .section-h{margin-bottom:20px;}
+.grove-sub{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:36px;max-width:440px;}
+.grove-hint{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--violet);opacity:0.7;}
+
+.grove-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.grove-card{background:var(--void);border:1px solid var(--border);border-radius:12px;padding:20px;transition:all 0.2s;cursor:pointer;}
+.grove-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.grove-card.featured{border-color:rgba(155,93,229,0.25);background:rgba(155,93,229,0.04);}
+.grove-card-icon{font-size:24px;margin-bottom:12px;}
+.grove-card-name{font-size:13px;font-weight:700;margin-bottom:4px;}
+.grove-card-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+.grove-card-badge{margin-top:12px;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--violet);background:rgba(155,93,229,0.08);padding:3px 8px;border-radius:3px;display:inline-block;}
+.grove-card.locked{opacity:0.4;cursor:default;}
+.grove-card.locked:hover{transform:none;}
+.grove-lock{font-size:10px;color:var(--dim);margin-top:10px;font-family:var(--font-mono);}
+
+/* ── HOW IT WORKS ── */
+.how{padding:120px 48px;max-width:1280px;margin:0 auto;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px;}
+@media(max-width:768px){.steps{grid-template-columns:1fr;}}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:36px;}
+.step-num{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--dim);margin-bottom:20px;}
+.step-title{font-family:var(--font-display);font-size:28px;letter-spacing:-0.5px;margin-bottom:14px;line-height:1.1;}
+.step-title em{font-style:italic;color:var(--cyan);}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.75;}
+
+/* ── PRICING ── */
+.pricing{padding:120px 48px;background:var(--surface);border-top:1px solid var(--border);}
+.pricing-inner{max-width:980px;margin:0 auto;text-align:center;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px;text-align:left;}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr;}}
+
+.plan{background:var(--void);border:1px solid var(--border);border-radius:18px;padding:36px;position:relative;transition:all 0.25s;}
+.plan:hover{transform:translateY(-4px);}
+.plan.hot{border-color:rgba(0,229,255,0.3);background:rgba(0,229,255,0.02);}
+.plan.hot::before{content:'POPULAR';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--cyan);color:var(--void);font-size:8px;font-weight:800;letter-spacing:2px;padding:4px 12px;border-radius:10px;}
+.plan-label{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:14px;text-transform:uppercase;}
+.plan-price{font-family:var(--font-display);font-size:52px;letter-spacing:-2px;line-height:1;}
+.plan-price sup{font-size:22px;vertical-align:top;margin-top:10px;display:inline-block;}
+.plan-period{font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:30px;}
+.plan-list{list-style:none;margin-bottom:32px;}
+.plan-list li{font-size:12px;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.plan-list li.on{color:var(--text);}
+.plan-list li.on::before{content:'✓';color:var(--cyan);font-size:11px;font-weight:800;}
+.plan-list li.off::before{content:'—';color:var(--dim);font-size:11px;}
+.plan-btn{display:block;width:100%;padding:13px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;border:none;transition:all 0.2s;font-family:var(--font-ui);letter-spacing:0.5px;}
+.plan-btn.solid{background:var(--cyan);color:var(--void);}
+.plan-btn.solid:hover{background:#33eaff;}
+.plan-btn.line{background:transparent;border:1px solid var(--border2);color:var(--muted);}
+.plan-btn.line:hover{border-color:rgba(255,255,255,0.2);color:var(--text);}
+
+/* ── FEDERATED BADGE ── */
+.fed-band{padding:60px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.fed-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--dim);border:1px solid var(--border);padding:10px 20px;border-radius:20px;}
+.fed-badge span{color:var(--cyan);}
+
+/* ── FOOTER ── */
+footer{padding:60px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:var(--font-display);font-size:22px;letter-spacing:-0.5px;}
+.footer-logo-dot{color:var(--cyan);}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{font-family:var(--font-mono);font-size:10px;color:var(--dim);}
+@media(max-width:640px){footer{padding:40px 20px;flex-direction:column;}.products{padding:80px 20px;}.grove-band{padding:80px 20px;}.how{padding:80px 20px;}.pricing{padding:80px 20px;}}
+
+/* ── SCROLL REVEALS ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Paper<span class="nav-logo-dot"></span></a>
+  <div class="nav-links">
+    <a href="/grove.html" class="nav-grove">Grove</a>
+    <a href="/store.html">Store</a>
+    <a href="/create.html">Create</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="/signup.html" class="nav-cta">START MAKING</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+  <div class="hero-orb-3"></div>
+
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>FEDERATED · OPEN · YOURS</div>
+
+  <h1>The platform<br>that <em>makes</em> things<br>with you</h1>
+  <p class="hero-sub">Build websites, worlds, apps, agents — and sell what you make. Paper is the substrate everything grows from.</p>
+
+  <div class="hero-actions">
+    <a href="/signup.html" class="btn-primary">Start for free</a>
+    <a href="/grove.html" class="btn-ghost">Enter the Grove →</a>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="tick"><span class="tick-dot" style="background:var(--cyan)"></span>Paper Worlds</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--violet)"></span>Paper Loom</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--amber)"></span>Paper Evo</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--rose)"></span>Paper Companion</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--green)"></span>Notebook</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--cyan)"></span>Cardstock</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--violet)"></span>Paper Seed</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--amber)"></span>The Grove</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--cyan)"></span>Paper Worlds</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--violet)"></span>Paper Loom</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--amber)"></span>Paper Evo</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--rose)"></span>Paper Companion</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--green)"></span>Notebook</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--cyan)"></span>Cardstock</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--violet)"></span>Paper Seed</span>
+      <span class="tick"><span class="tick-dot" style="background:var(--amber)"></span>The Grove</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="label">What you can make</div>
+  <h2 class="section-h reveal">Eight ways to make<br><em>one kind of thing</em></h2>
+
+  <div class="products-grid">
+
+    <!-- Seed — featured wide -->
+    <a href="/create.html?type=seed" class="prod-card seed-card c-cyan reveal">
+      <div class="seed-icon-wrap">🌱</div>
+      <div class="seed-text">
+        <div class="prod-name">Paper Seed</div>
+        <div class="prod-desc">No backend? No problem. Drop Seed into any project and it bootstraps itself — auth, database, storage, all self-configuring. Your idea, running, without touching a server.</div>
+        <span class="prod-tag">BOOTSTRAP · FREE</span>
+      </div>
+    </a>
+
+    <a href="/create.html?type=worlds" class="prod-card c-violet reveal">
+      <span class="prod-icon">🌐</span>
+      <div class="prod-name">Paper Worlds</div>
+      <div class="prod-desc">Build and inhabit 3D spaces. Living environments with agents, physics, and real presence.</div>
+      <span class="prod-tag">SPATIAL</span>
+    </a>
+
+    <a href="/create.html?type=evo" class="prod-card c-rose reveal">
+      <span class="prod-icon">🧬</span>
+      <div class="prod-name">Paper Evo</div>
+      <div class="prod-desc">Papers that learn and adapt over time. Set the initial rules and watch it grow into something you didn't expect.</div>
+      <span class="prod-tag">EVOLVING</span>
+    </a>
+
+    <a href="/create.html?type=loom" class="prod-card c-amber reveal">
+      <span class="prod-icon">🕸</span>
+      <div class="prod-name">Paper Loom</div>
+      <div class="prod-desc">Weave multiple paper types together into one living system. The connective tissue between everything you make.</div>
+      <span class="prod-tag">WOVEN</span>
+    </a>
+
+    <a href="/create.html?type=companion" class="prod-card c-green reveal">
+      <span class="prod-icon">🤖</span>
+      <div class="prod-name">Paper Companion</div>
+      <div class="prod-desc">Deploy specialized AI agents. Hire one to do the work, or build your own and sell access to others.</div>
+      <span class="prod-tag">AGENTS</span>
+    </a>
+
+    <a href="/create.html?type=notebook" class="prod-card c-cyan reveal">
+      <span class="prod-icon">📖</span>
+      <div class="prod-name">Notebook</div>
+      <div class="prod-desc">Version-controlled narrative. Your work evolves and the story tells itself — every change, captured.</div>
+      <span class="prod-tag">NARRATIVE</span>
+    </a>
+
+    <a href="/create.html?type=cardstock" class="prod-card c-violet reveal">
+      <span class="prod-icon">🃏</span>
+      <div class="prod-name">Cardstock</div>
+      <div class="prod-desc">Design reusable templates others can fork and build from. Templates that earn while you sleep.</div>
+      <span class="prod-tag">TEMPLATES</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- GROVE TEASER -->
+<div class="grove-band">
+  <div class="grove-inner">
+    <div class="grove-text">
+      <div class="label">The Grove</div>
+      <h2 class="section-h reveal">Where papers<br><em>find their people</em></h2>
+      <p class="grove-sub">The Grove is Paper's marketplace — browse, fork, and buy what others made. Free and paid. And the deeper you go, the more you find.</p>
+      <a href="/grove.html" class="btn-primary" style="display:inline-block;margin-bottom:20px;">Enter the Grove</a>
+      <div class="grove-hint">// something waits inside</div>
+    </div>
+
+    <div class="grove-preview reveal">
+      <div class="grove-card featured">
+        <div class="grove-card-icon">✦</div>
+        <div class="grove-card-name">Stellar Proximology</div>
+        <div class="grove-card-desc">The first thing you find when you go deeper. Some say it changes how you see everything.</div>
+        <span class="grove-card-badge">FEATURED</span>
+      </div>
+      <div class="grove-card locked">
+        <div class="grove-card-icon">◈</div>
+        <div class="grove-card-name">???</div>
+        <div class="grove-card-desc">Unlocks when you're ready.</div>
+        <div class="grove-lock">// enter grove first</div>
+      </div>
+      <div class="grove-card locked">
+        <div class="grove-card-icon">◈</div>
+        <div class="grove-card-name">???</div>
+        <div class="grove-card-desc">Unlocks when you're ready.</div>
+        <div class="grove-lock">// enter grove first</div>
+      </div>
+      <div class="grove-card locked">
+        <div class="grove-card-icon">◈</div>
+        <div class="grove-card-name">???</div>
+        <div class="grove-card-desc">Unlocks when you're ready.</div>
+        <div class="grove-lock">// enter grove first</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="label">How it works</div>
+  <h2 class="section-h reveal">Make it.<br><em>Ship it. Own it.</em></h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01 / MAKE</div>
+      <div class="step-title">Pick a paper<br><em>type. Start.</em></div>
+      <div class="step-desc">Every paper type opens immediately. No setup, no config. Paper Seed handles the backend automatically if you need one. Your workspace is ready the moment you choose.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02 / PUBLISH</div>
+      <div class="step-title">Put it in<br><em>the store.</em></div>
+      <div class="step-desc">Free or paid. Forkable or locked. You set the terms. Papers you publish live in the store and in the Grove — discoverable by everyone on the federated mesh.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03 / EARN</div>
+      <div class="step-title">Get paid<br><em>when it moves.</em></div>
+      <div class="step-desc">Every sale, fork, and subscription puts money in your account. Paper takes a small cut. The rest is yours. The mesh grows the reach. You keep the value.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="label">Pricing</div>
+    <h2 class="section-h reveal">Start free.<br><em>Scale when you're ready.</em></h2>
+    <div class="pricing-grid">
+
+      <div class="plan reveal">
+        <div class="plan-label">Seed</div>
+        <div class="plan-price"><sup>$</sup>0</div>
+        <div class="plan-period">free forever</div>
+        <ul class="plan-list">
+          <li class="on">3 active papers</li>
+          <li class="on">Paper Seed (bootstrap)</li>
+          <li class="on">Browse & fork the store</li>
+          <li class="on">Community agents</li>
+          <li class="off">Publish to store</li>
+          <li class="off">Custom domains</li>
+          <li class="off">Grove access</li>
+        </ul>
+        <a href="/signup.html" class="plan-btn line">Get started free</a>
+      </div>
+
+      <div class="plan hot reveal">
+        <div class="plan-label">Builder</div>
+        <div class="plan-price"><sup>$</sup>12</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-list">
+          <li class="on">Unlimited papers</li>
+          <li class="on">Publish & sell in store</li>
+          <li class="on">Full agent access</li>
+          <li class="on">Custom domains</li>
+          <li class="on">Grove access</li>
+          <li class="on">Revenue dashboard</li>
+          <li class="off">Team workspaces</li>
+        </ul>
+        <a href="/signup.html?plan=builder" class="plan-btn solid">Start building</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="plan-label">Team</div>
+        <div class="plan-price"><sup>$</sup>39</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-list">
+          <li class="on">Everything in Builder</li>
+          <li class="on">Team workspaces</li>
+          <li class="on">Collaborative papers</li>
+          <li class="on">Federated node priority</li>
+          <li class="on">Model training</li>
+          <li class="on">Advanced analytics</li>
+          <li class="on">Foundry access</li>
+        </ul>
+        <a href="/signup.html?plan=team" class="plan-btn line">Start a team</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEDERATED BAND -->
+<div class="fed-band">
+  <div class="fed-badge">Built on a <span>federated mesh</span> — no single point of failure</div>
+  <div class="fed-badge">Powered by <span>Trident</span> — intelligent routing across nodes</div>
+  <div class="fed-badge">Your data <span>stays yours</span> — sovereign by design</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Paper<span class="footer-logo-dot">.</span></div>
+  <div class="footer-links">
+    <a href="/grove.html">Grove</a>
+    <a href="/store.html">Store</a>
+    <a href="/create.html">Create</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#">Docs</a>
+    <a href="#">Blog</a>
+  </div>
+  <div class="footer-copy">© 2026 Paper — Built on the mesh</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 80);
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
